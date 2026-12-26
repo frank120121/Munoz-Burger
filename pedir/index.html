@@ -59,8 +59,10 @@ select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.50
 .pop{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;margin-left:4px}.all{grid-column:1/-1}
 .add:disabled{background:var(--soft);color:var(--ink);cursor:default}.off{cursor:default}.off span{color:#5A667A}.off input{opacity:.5}.hoy{margin:14px 0;padding:10px 12px;background:var(--soft);border-left:4px solid var(--navy);font-weight:600;font-size:16px}
 .step button:disabled{opacity:.35;cursor:default}
+.salsa{margin:-4px 0 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-details{margin-top:12px;border-top:1px solid var(--rule)}.sep{margin:0;border:0}.sep .menu{border-top:1px solid var(--rule)}
+details{margin-top:12px;border-top:1px solid var(--rule)}.sep{margin:0;border:0}.sep .menu{border-top:1px solid var(--rule);margin-bottom:16px}.sep summary{font-size:15px;font-weight:500;color:var(--ink);width:fit-content}
+.triple{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;background:var(--soft);border:2px solid var(--navy);border-radius:4px;cursor:pointer;line-height:1.35}.triple input{width:24px;height:24px;flex:none;accent-color:var(--red)}.triple span{flex:1;font-size:15.500px}.triple b{display:block;font-size:18px;font-weight:800;color:var(--navy);line-height:1.25}.triple em{font-style:normal;font-weight:800;color:var(--navy)}.triple:has(:checked){background:var(--navy);color:#fff}.triple:has(:checked) b,.triple:has(:checked) em{color:#fff}.triple.off{border-color:var(--rule)}
 summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(--navy)}
 .acts{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
 .link{background:none;border:0;padding:0;min-height:44px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -87,16 +89,16 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <h2>¿Qué te preparamos?</h2>
 <p class="hoy" id="sinpapas" hidden>Hoy ya no hay papas. Los combos van sin papas y cuestan $50 menos.</p>
 <ul class="menu" id="menu"></ul>
-<details class="sep"><summary>Pedir algo por separado</summary><ul class="menu" id="solo"></ul></details>
 <p class="err" id="aviso" role="status"></p>
 <section id="yours" hidden><h2>Tu pedido</h2><div id="items"></div>
-<h2>¿Salsas aparte?</h2><ul class="menu" id="sides"></ul>
+<h2 id="salsaT"></h2><p class="sub salsa" id="salsaD"></p><ul class="menu" id="sides"></ul>
 <h2>Para recoger</h2>
 <div class="f"><label for="name">¿A nombre de quién?</label><input type="text" id="name" autocomplete="given-name" maxlength="40"><p class="err" id="nameErr" hidden>Escribe tu nombre para identificar tu pedido.</p></div>
 <div class="f"><label for="time">¿A qué hora?</label><select id="time"></select></div>
 <div class="f"><label for="extra">¿Algo más? (opcional)</label><input type="text" id="extra" maxlength="160"></div>
 </section>
 <p class="chat">¿Tienes una pregunta? <a data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20tengo%20una%20pregunta">Escríbenos por WhatsApp</a></p>
+<details class="sep"><summary>¿No quieres combo? Pide por separado</summary><ul class="menu" id="solo"></ul></details>
 <p class="priv">Muñoz Burger usa tu nombre y tu pedido para prepararlo. La página usa cookies de Google y Meta para medir y mostrar anuncios, y las puedes apagar. Detalles en el <a href="/privacidad/">aviso de privacidad</a>.</p>
 </main>
 <div class="bar" id="bar" hidden><div class="wrap"><p class="tot" aria-live="polite">Total<b id="total">$0</b></p><button class="send" id="send" type="button">Mandar por WhatsApp</button></div></div>
@@ -132,7 +134,7 @@ const OPCIONES = {
 };
 const PAR = { lechuga: 'tomate', tomate: 'lechuga' };   // lechuga, tomate o las dos: un solo cargo
 const ORDEN_BEBIDAS = [0, 1, 3, 2, 5, 4, 6, 7, 8], ORDEN_PAPAS = [1, 0, 2], ORDEN_VASOS = [1, 0, 2];   // de lo más pedido a lo menos pedido
-const VASOS = [['Vaso de queso', 20], ['Vaso de aderezo', 20], ['Vaso de ranch', 20]];
+const VASOS = [['Vaso de queso', 20, 'El queso de nuestras Cheese Fries.'], ['Vaso de aderezo', 20, 'El aderezo de nuestras Papas Con Todo.'], ['Vaso de ranch', 20, 'Cremoso y fresco.']];
 const TEL = '526313208279', ETIQUETA = 'AW-18483619743/dEe6CMbH89QdEJ_P1u1E';
 
 const $ = id => document.getElementById(id), H = HORARIO, KEY = 'munoz-pedido';
@@ -163,7 +165,7 @@ function ajustar() {   // quita del pedido lo que se agotó y lo explica
     if (p.b && i.d >= 0 && no(BEBIDAS[i.d])) { a.push(BEBIDAS[i.d]); i.d = -1; }
     if (p.f && i.f >= 0 && noPapa(PAPAS[i.f][0])) { if (!sinPapasHoy()) a.push(PAPAS[i.f][0]); i.f = -1; }
     if (i.m && no('Agua mineral')) { a.push('Agua mineral'); i.m = false; }
-    i.x = i.x.filter(e => { if (noExtra(e)) a.push(EXTRAS[e][0]); return !noExtra(e); });
+    i.x = i.x.filter(e => { if (noExtra(e)) a.push(e === 'carne' ? 'carne extra' : EXTRAS[e][0]); return !noExtra(e); });
     i.av = [...new Set(a)]; });
   const v = VASOS.filter(([t], k) => sides[k] && no(t)).map(([t]) => t); sides = sides.map((q, k) => no(VASOS[k][0]) ? 0 : q);
   $('aviso').textContent = v.length ? 'Se agotó: ' + v.join(', ') + '. Lo quitamos de tu pedido.' : '';
@@ -183,6 +185,7 @@ function hora() {
 }
 hora();
 
+const cambios = i => i.x.filter(e => e !== 'carne').length + i.s.length;   // la carne extra tiene su propio lugar
 function draw() {
   const has = items.length > 0; $('yours').hidden = $('bar').hidden = !has; $('total').textContent = pesos(total());
   $('items').innerHTML = items.map((i, n) => {
@@ -191,12 +194,17 @@ function draw() {
 ${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${ORDEN_BEBIDAS.map(x => `<option value="${x}"${x === i.d ? ' selected' : ''}${dis(no(BEBIDAS[x]))}>${BEBIDAS[x]}${no(BEBIDAS[x]) ? AG : ''}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
 ${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt${no('Agua mineral') ? ' off' : ''}"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}${dis(no('Agua mineral'))}><span>Con mineral${no('Agua mineral') ? AG : ''}</span><em>+${pesos(MINERAL)}</em></label>`}<label class="opt"><input type="checkbox" data-f="h"${i.h ? ' checked' : ''}><span>Sin hielo</span></label></div>` : ''}
 ${p.f ? `<fieldset class="f"><legend>Papas</legend>${tried && sinPapas(i) ? `<p class="err">Elige tus papas.</p>` : ''}${ORDEN_PAPAS.map(x => [...PAPAS[x], x]).map(([t, c, x]) => `<label class="opt${noPapa(t) ? ' off' : ''}"><input type="radio"name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}${dis(noPapa(t))}><span>${t}${noPapa(t) ? AG : ''}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}${x === 1 && p.elige && !noPapa(t) ? ' <strong class="pop">Las más pedidas</strong>' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
-${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${i.x.length + i.s.length ? ' (' + (i.x.length + i.s.length) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.filter(t => !no(t)).map(t => `<label class="opt${t === SOLO ? ' all' : ''}"><input type="checkbox" value="${t}" data-f="s"${i.s.includes(t) ? ' checked' : ''}><span>${t === SOLO ? t : 'Sin ' + t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt${noExtra(e) ? ' off' : ''}"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}${dis(noExtra(e))}><span>${t[0].toUpperCase() + t.slice(1)}${noExtra(e) ? AG : ''}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
+${p.e ? `<label class="triple${noExtra('carne') ? ' off' : ''}"><input type="checkbox" value="carne" data-f="x"${i.x.includes('carne') ? ' checked' : ''}${dis(noExtra('carne'))}><span><b>¿Mucha hambre? Hazla triple</b>${noExtra('carne') ? 'Hoy ya no hay carne extra.' : 'Una carne más, 100% Sonorense y prensada al momento.'}</span><em>+${pesos(EXTRAS.carne[1])}</em></label>` : ''}
+${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${cambios(i) ? ' (' + cambios(i) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.filter(t => !no(t)).map(t => `<label class="opt${t === SOLO ? ' all' : ''}"><input type="checkbox" value="${t}" data-f="s"${i.s.includes(t) ? ' checked' : ''}><span>${t === SOLO ? t : 'Sin ' + t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].filter(e => e !== 'carne').map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt${noExtra(e) ? ' off' : ''}"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}${dis(noExtra(e))}><span>${t[0].toUpperCase() + t.slice(1)}${noExtra(e) ? AG : ''}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
 <div class="f"><label for="c${n}">Otro cambio</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>`}
 <div class="acts"><button class="link" type="button" data-dup>Agregar otro igual</button><button class="link" type="button" data-del>Quitar</button></div></article>`;
   }).join('');
   items.forEach((i, n) => { if ($('c' + n)) $('c' + n).value = i.c; });
-  $('sides').innerHTML = ORDEN_VASOS.map(k => [...VASOS[k], k]).map(([t, c, k]) => `<li><h3>${t}, ${pesos(c)}${no(t) ? AG : ''}</h3><div class="step"><button type="button" data-side="${k}" data-by="-1" aria-label="Quitar ${t}">−</button><output>${sides[k]}</output><button type="button" data-side="${k}" data-by="1" aria-label="Agregar ${t}"${dis(no(t))}>+</button></div></li>`).join('');
+  // el texto de las salsas cambia según las papas que pidieron
+  const f = sinPapasHoy() ? [] : items.filter(i => PRODUCTOS[i.k].f && !noHay(i.k)).map(i => i.f), simple = f.length && f.every(x => x === 0);
+  $('salsaT').textContent = f.length ? 'Sumerge tus papas' : 'Dale un baño de sabor';
+  $('salsaD').textContent = !f.length ? 'Un vaso para que cada mordida lleve más salsa.' : simple && !no('Vaso de queso') ? 'Unas papas sencillas y un vaso de queso: no necesitas más.' : 'Un vaso para que ninguna papa se quede sin salsa.';
+  $('sides').innerHTML = ORDEN_VASOS.map(k => [...VASOS[k], k]).map(([t, c, d, k]) => `<li><div><h3>${t}, ${pesos(c)}${no(t) ? AG : ''}</h3><p>${d}</p></div><div class="step"><button type="button" data-side="${k}" data-by="-1" aria-label="Quitar ${t}">−</button><output>${sides[k]}</output><button type="button" data-side="${k}" data-by="1" aria-label="Agregar ${t}"${dis(no(t))}>+</button></div></li>`).join('');
 }
 function redraw(sel) { draw(); const e = sel && document.querySelector(sel); if (e) e.focus({ preventScroll: true }); }
 const see = e => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
