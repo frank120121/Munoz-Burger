@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18483619743"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18483619743');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Muñoz Burger | Hamburguesas en Nogales, Sonora</title>
@@ -133,9 +141,9 @@ body{padding-bottom:0}.bar{display:none}header img{width:120px;height:120px}
 <script>
 /* ===== AJUSTES =====
    CERRADO: fechas especiales en que no abren, formato 'AAAA-MM-DD'.
-   GOOGLE: pega aquí los datos de Google Ads para contar los toques en cada botón. Vacío = apagado. */
+   GOOGLE: etiquetas de Google Ads para contar los toques en cada botón. Vacío = no se cuenta. */
 const CERRADO = ['2026-12-25', '2027-01-01'];
-const GOOGLE = { id: '', whatsapp: '', call: '', directions: '' };
+const GOOGLE = { id: 'AW-18483619743', whatsapp: '', call: '', directions: '' };
 
 (function () {
   const n = new Date(Date.now() - 7 * 3600e3);            // Nogales, Sonora: UTC-7 todo el año
@@ -154,16 +162,9 @@ const GOOGLE = { id: '', whatsapp: '', call: '', directions: '' };
   el.innerHTML = a + '<small>' + b + '</small>';
 })();
 
-if (GOOGLE.id) {
-  const s = document.createElement('script'); s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE.id; document.head.append(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date()); gtag('config', GOOGLE.id);
-  document.addEventListener('click', e => {
-    const l = e.target.closest('[data-t]'), label = l && GOOGLE[l.dataset.t];
-    if (label) gtag('event', 'conversion', { send_to: GOOGLE.id + '/' + label, transport_type: 'beacon' });
-  });
-}
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-t]'), label = l && GOOGLE[l.dataset.t];
+  if (label) gtag('event', 'conversion', { send_to: GOOGLE.id + '/' + label, value: 1, currency: 'MXN', transport_type: 'beacon' });
+});
 </script>
 </body></html>
