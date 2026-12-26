@@ -55,6 +55,7 @@ select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.50
 .opt{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;line-height:1.35;font-weight:500}
 .opt input{width:22px;height:22px;flex:none;accent-color:var(--red)}
 .opt span{flex:1}.opt em{font-style:normal;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.pop{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;margin-left:4px}.all{grid-column:1/-1}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 details{margin-top:12px;border-top:1px solid var(--rule)}.sep{margin:0;border:0}.sep .menu{border-top:1px solid var(--rule)}
 summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(--navy)}
@@ -95,15 +96,16 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <script src="/assets/js/horario.js"></script>
 <script>
 /* Menú y precios. Si cambian aquí, cambia también la página principal. */
-/* b: lleva bebida, f: lleva papas, e: acepta extras, q: lo que se puede quitar, solo: se pide por separado */
+const SOLO = 'Solo carne y queso';
+/* b: lleva bebida, f: lleva papas, e: acepta extras, q: lo que se puede quitar, elige: tiene que escoger papas, solo: se pide por separado */
 const PRODUCTOS = {
-  munoz:    { n: 'Combo Muñoz',    p: 220, b: 1, f: 1, e: 'munoz', q: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], d: 'Lechuga, tomate, cebolla y aderezo. Con papas y bebida.' },
-  original: { n: 'Combo Original', p: 220, b: 1, f: 1, e: 'original', q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza. Con papas y bebida.' },
-  jalapeno: { n: 'Combo Jalapeño', p: 220, b: 1, f: 1, e: 'jalapeno', q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo. Con papas y bebida.' },
+  munoz:    { n: 'Combo Muñoz',    p: 220, b: 1, f: 1, elige: 1, e: 'munoz', q: ['cebolla', 'tomate', 'aderezo', 'queso', 'lechuga', SOLO], d: 'Lechuga, tomate, cebolla y aderezo. Con papas y bebida.' },
+  original: { n: 'Combo Original', p: 220, b: 1, f: 1, elige: 1, e: 'original', q: ['pepinillos', 'cebolla', 'mostaza', 'queso', 'ketchup', SOLO], d: 'Cebolla, pepinillos, ketchup y mostaza. Con papas y bebida.' },
+  jalapeno: { n: 'Combo Jalapeño', p: 220, b: 1, f: 1, elige: 1, e: 'jalapeno', q: ['cebolla', 'aderezo', 'queso', 'jalapeño', SOLO], d: 'Jalapeño, cebolla y aderezo. Con papas y bebida.' },
   kids:     { n: 'Kids Meal',      p: 190, b: 1, f: 1, q: ['queso'], d: 'Solo pan, una carne y queso. Con papas y bebida.' },
-  munoz1:    { n: 'Hamburguesa Muñoz',    p: 120, e: 'munoz', solo: 1, q: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], d: 'Lechuga, tomate, cebolla y aderezo.' },
-  original1: { n: 'Hamburguesa Original', p: 120, e: 'original', solo: 1, q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza.' },
-  jalapeno1: { n: 'Hamburguesa Jalapeño', p: 120, e: 'jalapeno', solo: 1, q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo.' },
+  munoz1:    { n: 'Hamburguesa Muñoz',    p: 120, e: 'munoz', solo: 1, q: ['cebolla', 'tomate', 'aderezo', 'queso', 'lechuga', SOLO], d: 'Lechuga, tomate, cebolla y aderezo.' },
+  original1: { n: 'Hamburguesa Original', p: 120, e: 'original', solo: 1, q: ['pepinillos', 'cebolla', 'mostaza', 'queso', 'ketchup', SOLO], d: 'Cebolla, pepinillos, ketchup y mostaza.' },
+  jalapeno1: { n: 'Hamburguesa Jalapeño', p: 120, e: 'jalapeno', solo: 1, q: ['cebolla', 'aderezo', 'queso', 'jalapeño', SOLO], d: 'Jalapeño, cebolla y aderezo.' },
   papas:     { n: 'Papas',  p: 50, f: 1, solo: 1, d: 'Sencillas, Con Todo o Cheese Fries.' },
   bebida:    { n: 'Bebida', p: 50, b: 1, solo: 1, d: 'Limonadas, té helado o refresco.' }
 };
@@ -111,14 +113,15 @@ const BEBIDAS = ['Classic Lemonade', 'Strawberry Lemonade', 'Blackberry Lemonade
 const MINERAL = 10, SIN_MINERAL = [5, 7, 8];   // el Cold Brew Iced Tea y los refrescos no llevan mineral
 const PAPAS = [['Papas sencillas', 0], ['Papas Con Todo', 20], ['Cheese Fries', 20]];
 const EXTRAS = { carne: ['carne', 30], queso: ['queso', 10], onion: ['onion smash', 10], verdura: ['verdura', 10], lechuga: ['lechuga', 10], tomate: ['tomate', 10],
-  aderezo: ['aderezo', 10], pepinillos: ['pepinillos', 10], jalapeno: ['jalapeño', 10], ketchup: ['ketchup', 0], mostaza: ['mostaza', 0] };
+  aderezo: ['aderezo', 10], pepinillos: ['pepinillos', 10], jalapeno: ['jalapeño', 10], caramel: ['cebolla caramelizada', 0], ketchup: ['ketchup', 0], mostaza: ['mostaza', 0] };
 // "mas": porción extra de lo que ya lleva o acepta. "add": lo que esa hamburguesa no lleva.
 const OPCIONES = {
-  munoz:    { add: ['pepinillos', 'jalapeno', 'ketchup', 'mostaza'], mas: ['carne', 'queso', 'verdura', 'aderezo', 'onion'] },
-  original: { add: ['lechuga', 'tomate', 'aderezo', 'jalapeno'], mas: ['carne', 'queso', 'pepinillos', 'onion'] },
-  jalapeno: { add: ['lechuga', 'tomate', 'pepinillos', 'ketchup', 'mostaza'], mas: ['carne', 'queso', 'jalapeno', 'aderezo', 'onion'] }
+  munoz:    { add: ['caramel', 'pepinillos', 'jalapeno', 'ketchup', 'mostaza'], mas: ['carne', 'onion', 'queso', 'verdura', 'aderezo'] },
+  original: { add: ['caramel', 'lechuga', 'tomate', 'aderezo', 'jalapeno'], mas: ['carne', 'onion', 'queso', 'pepinillos'] },
+  jalapeno: { add: ['caramel', 'pepinillos', 'lechuga', 'tomate', 'ketchup', 'mostaza'], mas: ['carne', 'onion', 'queso', 'jalapeno', 'aderezo'] }
 };
 const PAR = { lechuga: 'tomate', tomate: 'lechuga' };   // lechuga, tomate o las dos: un solo cargo
+const ORDEN_BEBIDAS = [0, 1, 3, 2, 5, 4, 6, 7, 8], ORDEN_PAPAS = [1, 0, 2], ORDEN_VASOS = [1, 0, 2];   // de lo más pedido a lo menos pedido
 const VASOS = [['Vaso de queso', 20], ['Vaso de aderezo', 20], ['Vaso de ranch', 20]];
 const TEL = '526313208279', ETIQUETA = 'AW-18483619743/dEe6CMbH89QdEJ_P1u1E';
 
@@ -126,9 +129,9 @@ const $ = id => document.getElementById(id), H = HORARIO, KEY = 'munoz-pedido';
 const pesos = n => '$' + n.toLocaleString('es-MX');
 let items = [], sides = VASOS.map(() => 0), tried = false;
 const contar = () => gtag('event', 'conversion', { send_to: ETIQUETA, value: 1, currency: 'MXN', transport_type: 'beacon' });
-const price = i => PRODUCTOS[i.k].p + (i.m ? MINERAL : 0) + PAPAS[i.f][1] + i.x.reduce((s, e) => s + (e === 'tomate' && i.x.includes('lechuga') ? 0 : EXTRAS[e][1]), 0);
+const price = i => PRODUCTOS[i.k].p + (i.m ? MINERAL : 0) + (PAPAS[i.f] || [0, 0])[1] + i.x.reduce((s, e) => s + (e === 'tomate' && i.x.includes('lechuga') ? 0 : EXTRAS[e][1]), 0);
 const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q, k) => s + q * VASOS[k][1], 0);
-const nuevo = k => ({ k, d: -1, m: false, h: false, f: 0, x: [], s: [], c: '' });
+const nuevo = k => ({ k, d: -1, m: false, h: false, f: PRODUCTOS[k].elige ? -1 : 0, x: [], s: [], c: '' });
 
 $('status').innerHTML = H.estado().join('<small>') + '</small>';
 if (!H.abierto()) { $('closed').hidden = false; $('closed').textContent = 'Ahorita estamos cerrados. ' + H.estado()[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.'; }
@@ -136,7 +139,7 @@ else if (H.min(H.ahora()) >= H.CIERRA - 30) { $('closed').hidden = false; $('clo
 
 const lista = solo => Object.entries(PRODUCTOS).filter(([, p]) => !!p.solo === solo).map(([k, p]) => `<li><div><h3>${p.n}, ${pesos(p.p)}</h3><p>${p.d}</p></div><button class="add" type="button" data-add="${k}" aria-label="Agregar ${p.n}">Agregar</button></li>`).join('');
 $('menu').innerHTML = lista(false); $('solo').innerHTML = lista(true);
-const falta = i => PRODUCTOS[i.k].b && i.d < 0;
+const sinPapas = i => PRODUCTOS[i.k].elige && i.f < 0, sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i);
 
 function hora() {
   const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), o = [], f = t => { const h = Math.floor(t / 60), q = String(t % 60).padStart(2, '0'); return (h > 12 ? h - 12 : h) + ':' + q + (h >= 12 ? ' pm' : ' am'); };
@@ -152,17 +155,17 @@ hora();
 function draw() {
   const has = items.length > 0; $('yours').hidden = $('bar').hidden = !has; $('total').textContent = pesos(total());
   $('items').innerHTML = items.map((i, n) => {
-    const p = PRODUCTOS[i.k], miss = tried && falta(i);
+    const p = PRODUCTOS[i.k], miss = tried && sinBebida(i);
     return `<article class="item${miss ? ' miss' : ''}" data-n="${n}"><div class="top"><h3>${p.n}</h3><b>${pesos(price(i))}</b></div>
-${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${BEBIDAS.map((b, x) => `<option value="${x}"${x === i.d ? ' selected' : ''}>${b}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
+${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${ORDEN_BEBIDAS.map(x => `<option value="${x}"${x === i.d ? ' selected' : ''}>${BEBIDAS[x]}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
 ${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}><span>Con mineral</span><em>+${pesos(MINERAL)}</em></label>`}<label class="opt"><input type="checkbox" data-f="h"${i.h ? ' checked' : ''}><span>Sin hielo</span></label></div>` : ''}
-${p.f ? `<fieldset class="f"><legend>Papas</legend>${PAPAS.map(([t, c], x) => `<label class="opt"><input type="radio" name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}><span>${t}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
-${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${i.x.length + i.s.length ? ' (' + (i.x.length + i.s.length) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.map((t, x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="s"${i.s.includes(x) ? ' checked' : ''}><span>Sin ${t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}><span>${t[0].toUpperCase() + t.slice(1)}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
+${p.f ? `<fieldset class="f"><legend>Papas</legend>${p.elige && tried && i.f < 0 ? `<p class="err">Elige tus papas.</p>` : ''}${ORDEN_PAPAS.map(x => [...PAPAS[x], x]).map(([t, c, x]) => `<label class="opt"><input type="radio" name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}><span>${t}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}${x === 1 && p.elige ? ' <strong class="pop">Las más pedidas</strong>' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
+${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${i.x.length + i.s.length ? ' (' + (i.x.length + i.s.length) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.map(t => `<label class="opt${t === SOLO ? ' all' : ''}"><input type="checkbox" value="${t}" data-f="s"${i.s.includes(t) ? ' checked' : ''}><span>${t === SOLO ? t : 'Sin ' + t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}><span>${t[0].toUpperCase() + t.slice(1)}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
 <div class="f"><label for="c${n}">Otro cambio</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>`}
 <div class="acts"><button class="link" type="button" data-dup>Agregar otro igual</button><button class="link" type="button" data-del>Quitar</button></div></article>`;
   }).join('');
   items.forEach((i, n) => { if ($('c' + n)) $('c' + n).value = i.c; });
-  $('sides').innerHTML = VASOS.map(([t, c], k) => `<li><h3>${t}, ${pesos(c)}</h3><div class="step"><button type="button" data-side="${k}" data-by="-1" aria-label="Quitar ${t}">−</button><output>${sides[k]}</output><button type="button" data-side="${k}" data-by="1" aria-label="Agregar ${t}">+</button></div></li>`).join('');
+  $('sides').innerHTML = ORDEN_VASOS.map(k => [...VASOS[k], k]).map(([t, c, k]) => `<li><h3>${t}, ${pesos(c)}</h3><div class="step"><button type="button" data-side="${k}" data-by="-1" aria-label="Quitar ${t}">−</button><output>${sides[k]}</output><button type="button" data-side="${k}" data-by="1" aria-label="Agregar ${t}">+</button></div></li>`).join('');
 }
 function redraw(sel) { draw(); const e = sel && document.querySelector(sel); if (e) e.focus({ preventScroll: true }); }
 const see = e => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
@@ -178,14 +181,14 @@ document.addEventListener('click', e => {
   if ('del' in b.dataset) { items.splice(n, 1); redraw('[data-add]'); }
 });
 document.addEventListener('change', e => {
-  const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = f === 'x' ? e.target.value : +e.target.value, q = PRODUCTOS[i.k].q || [];
+  const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = f === 'x' || f === 's' ? e.target.value : +e.target.value;
   const det = c.querySelector('details'); i.open = !!det && det.open;
   if (f === 'd' || f === 'f') i[f] = v; if (SIN_MINERAL.includes(i.d)) i.m = false; if (f === 'm') i.m = e.target.checked; if (f === 'h') i.h = e.target.checked;
-  if (f === 's') i.s = e.target.checked ? [...i.s, v].sort() : i.s.filter(y => y !== v);
+  if (f === 's') i.s = !e.target.checked ? i.s.filter(y => y !== v) : v === SOLO ? [SOLO] : [...i.s.filter(y => y !== SOLO), v];
   if (f === 'x') i.x = e.target.checked ? [...i.x, v] : i.x.filter(y => y !== v);
   // no se puede pedir "sin queso" y "extra queso" a la vez: gana lo último que tocaron
-  if (e.target.checked && f === 'x') i.s = i.s.filter(y => q[y] !== EXTRAS[v][0]);
-  if (e.target.checked && f === 's') i.x = i.x.filter(y => EXTRAS[y][0] !== q[v]);
+  if (e.target.checked && f === 'x') i.s = i.s.filter(y => y !== EXTRAS[v][0]);
+  if (e.target.checked && f === 's') i.x = i.x.filter(y => EXTRAS[y][0] !== v);
   redraw(`[data-n="${n}"] [data-f="${f}"]` + (f === 'f' || f === 'x' || f === 's' ? `[value="${v}"]` : ''));
 });
 document.addEventListener('input', e => { if (e.target.dataset.f === 'c') items[+e.target.closest('.item').dataset.n].c = e.target.value; if (e.target.id === 'name' && e.target.value.trim()) { $('nameErr').hidden = true; e.target.classList.remove('need'); } });
@@ -194,7 +197,7 @@ function mensaje() {
   const g = new Map();
   items.forEach(i => { const p = PRODUCTOS[i.k], l = [];
     // primero lo de la hamburguesa, luego papas y bebida
-    if (i.s.length) l.push('Sin ' + i.s.map(e => p.q[e]).join(', sin ')); if (p.e) for (const [h, g] of [['Agregar: ', 'add'], ['Extra: ', 'mas']]) { const t = OPCIONES[p.e][g].filter(e => i.x.includes(e)).map(e => EXTRAS[e][0]); if (t.length) l.push(h + t.join(', ')); } if (i.c.trim()) l.push('Otro cambio: ' + i.c.trim());
+    if (i.s.includes(SOLO)) l.push(SOLO); else if (i.s.length) l.push('Sin ' + p.q.filter(e => i.s.includes(e)).join(', sin ')); if (p.e) for (const [h, g] of [['Agregar: ', 'add'], ['Extra: ', 'mas']]) { const t = OPCIONES[p.e][g].filter(e => i.x.includes(e)).map(e => EXTRAS[e][0]); if (t.length) l.push(h + t.join(', ')); } if (i.c.trim()) l.push('Otro cambio: ' + i.c.trim());
     if (p.f) l.push(PAPAS[i.f][0]); if (p.b) l.push(BEBIDAS[i.d] + (i.m ? ' con mineral' : '') + (i.h ? ', sin hielo' : ''));
     const k = i.k + '|' + l.join('|'), o = g.get(k) || { q: 0, i, l }; o.q++; g.set(k, o); });
   const out = ['*PEDIDO PARA RECOGER*', 'Nombre: ' + $('name').value.trim(), ''];
@@ -206,18 +209,19 @@ function mensaje() {
 }
 $('send').addEventListener('click', () => {
   tried = true; const bad = items.findIndex(falta);
-  if (bad >= 0) { draw(); see($('d' + bad)); return $('d' + bad).focus({ preventScroll: true }); }
+  if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return e.focus({ preventScroll: true }); }
   if (!$('name').value.trim()) { $('nameErr').hidden = false; $('name').classList.add('need'); see($('name')); return $('name').focus({ preventScroll: true }); }
   try { localStorage.setItem(KEY, JSON.stringify({ items: items.map(({ open, ...i }) => i), sides, name: $('name').value.trim() })); } catch (e) {}
   contar(); location.href = 'https://api.whatsapp.com/send/?phone=' + TEL + '&text=' + encodeURIComponent(mensaje());
 });
 
 const VIEJOS = ['carne', 'queso', 'pepinillos', 'jalapeno', 'onion', 'verdura'];   // pedidos guardados con la versión anterior
+const VIEJOS_Q = { munoz: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], original: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], jalapeno: ['jalapeño', 'cebolla', 'aderezo', 'queso'], kids: ['queso'] };
 const vale = i => { const p = PRODUCTOS[i.k], o = p.e ? [...OPCIONES[p.e].add, ...OPCIONES[p.e].mas] : []; return i.x.map(e => typeof e === 'number' ? VIEJOS[e] : e).filter(e => o.includes(e)); };
 let last = null; try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (last && Array.isArray(last.items) && last.items.length && last.items.every(i => PRODUCTOS[i.k] && PAPAS[i.f] && !falta(i) && Array.isArray(i.x))) {
   $('name').value = last.name || ''; $('again').hidden = false;
-  $('again').onclick = () => { items = last.items.map(i => ({ ...i, c: i.c || '', x: vale(i), s: (i.s || []).filter(e => (PRODUCTOS[i.k].q || [])[e]) })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
+  $('again').onclick = () => { items = last.items.map(i => ({ ...i, c: i.c || '', x: vale(i), s: (i.s || []).map(e => typeof e === 'number' ? (VIEJOS_Q[i.k.replace('1', '')] || [])[e] : e).filter(e => (PRODUCTOS[i.k].q || []).includes(e)) })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
 }
 const c = new URLSearchParams(location.search).get('c'); if (PRODUCTOS[c]) { items.push(nuevo(c)); draw(); $('yours').scrollIntoView({ block: 'start' }); }
 </script>
