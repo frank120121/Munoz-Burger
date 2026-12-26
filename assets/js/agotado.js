@@ -1,8 +1,8 @@
 /* Productos agotados. Se leen de una hoja de Google con las columnas Producto y Disponible (Sí o No).
-   HOJA: el identificador de la hoja, la parte del enlace entre /d/ y /edit. Vacío: todo disponible.
+   HOJA: el identificador de la hoja, la parte del enlace entre /d/ y /edit. Vacío: todo disponible. PESTANA: el número gid.
    Si la hoja no carga, el formulario muestra todo como disponible. */
 window.AGOTADO = (function () {
-  const HOJA = '';
+  const HOJA = '1msMPwdyjBV4AikarIUsLGgB8bPBlKx3OufZGbnkxC4M', PESTANA = '1127102450';
   const limpio = t => String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
   let fuera = new Set(), avisar = () => {}, ultima = 0;
   function poner(nombres) {
@@ -17,7 +17,7 @@ window.AGOTADO = (function () {
   function cargar() {
     if (!HOJA || Date.now() - ultima < 20e3) return; ultima = Date.now();
     const s = document.createElement('script'); s.async = true; s.onload = s.onerror = () => s.remove();
-    s.src = 'https://docs.google.com/spreadsheets/d/' + HOJA + '/gviz/tq?headers=1&tqx=responseHandler:munozHoja&t=' + Date.now();
+    s.src = 'https://docs.google.com/spreadsheets/d/' + HOJA + '/gviz/tq?gid=' + PESTANA + '&headers=1&tqx=responseHandler:munozHoja&t=' + Date.now();
     document.head.append(s);
   }
   return {
