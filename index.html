@@ -1,747 +1,159 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Muñoz Burger — Hamburguesas hechas al momento de manera tradicional en Heroica Nogales, Son. Carne molida fresca, nunca congelada. Ingredientes simples, frescos, de calidad. Horario de Lun–Dom 1pm–9pm.">
-  <meta name="keywords" content="burgers, hamburguesas, nogales, sonora, muñoz burger, papas fritas, carne fresca">
-  <meta name="author"  content="Muñoz Burger">
-  <meta name="robots"  content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="https://munozburger.com">
-
-  <title>Muñoz Burger | Burgers &amp; Fries · Heroica Nogales, Son.</title>
-
-  <meta property="og:type"        content="website">
-  <meta property="og:url"         content="https://munozburger.com">
-  <meta property="og:title"       content="Muñoz Burger | Burgers &amp; Fries · Heroica Nogales, Son.">
-  <meta property="og:description" content="Hamburguesas hechas al momento de manera tradicional en Heroica Nogales, Son. Carne molida fresca, nunca congelada. Ingredientes simples, frescos, de calidad. Horario de Lun–Dom 1pm–9pm.">
-  <meta property="og:image"       content="https://munozburger.com/assets/images/logo/logo-og-1200-630.png">
-  <meta property="og:image:width"  content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale"      content="es_MX">
-  <meta property="og:site_name"   content="Muñoz Burger">
-
-  <meta name="theme-color"                    content="#B31942">
-  <meta name="mobile-web-app-capable"         content="yes">
-  <meta name="apple-mobile-web-app-capable"   content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title"     content="Muñoz Burger">
-  <meta name="format-detection"               content="telephone=yes">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/apple-touch-icon.svg">
-
-  <link rel="manifest" href="/manifest.json">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400;1,600&display=swap" rel="stylesheet">
-
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://wa.me">
-
-  <!-- Critical inline CSS (above-the-fold) -->
-  <style>
-    *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:#fff;overflow-x:hidden}
-    .retro-header{position:fixed;top:0;left:0;right:0;z-index:100;background:#0A3161;border-bottom:3px solid #B31942}
-    .retro-header-bar{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:0 1.5rem;height:64px;gap:1rem}
-    .retro-hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding-top:67px;background:#0a0a0a}
-    .retro-hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(170deg,rgba(10,49,97,.88) 0%,rgba(10,49,97,.65) 50%,rgba(10,49,97,.92) 100%)}
-    .retro-hero-content{position:relative;z-index:2;text-align:center;padding:3rem 1.5rem 4rem;max-width:760px;width:100%}
-    .retro-hero-title{font-family:'Alfa Slab One','Bebas Neue',serif;font-size:clamp(4rem,13vw,9.5rem);color:#fff;letter-spacing:.01em;line-height:.88;margin:0 0 1.5rem}
-    .retro-hero-logo{max-width:240px;width:100%;margin:0 auto 1.5rem;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))}
-    .btn-retro{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Bebas Neue','Impact',sans-serif;letter-spacing:.12em;font-size:1.2rem;padding:14px 34px;border-radius:6px;cursor:pointer;transition:transform .1s,box-shadow .1s;text-decoration:none;white-space:nowrap;min-height:52px;border:2px solid transparent;line-height:1}
-    .btn-primary{background:#B31942;color:#fff;border-color:#B31942;box-shadow:4px 4px 0 rgba(0,0,0,.2)}
-  </style>
-
-  <link rel="preload" href="/assets/css/retro.css?v=2" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/assets/css/retro.css?v=2"></noscript>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Muñoz Burger",
-    "description": "Hamburguesas smash estilo California hechas al momento en Heroica Nogales, Son. Carne molida fresca 100% de res, nunca congelada. Ingredientes simples y de calidad.",
-    "url": "https://munozburger.com",
-    "telephone": "+526319447589",
-    "email": "info@munozburger.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Av. Alvaro Obregon 4257",
-      "addressLocality": "Heroica Nogales",
-      "addressRegion": "Sonora",
-      "postalCode": "84093",
-      "addressCountry": "MX"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "31.2575594",
-      "longitude": "-110.9522835"
-    },
-    "servesCuisine": ["American", "Burgers"],
-    "priceRange": "$$",
-    "currenciesAccepted": "MXN",
-    "paymentAccepted": "Cash, Credit Card, Debit Card, Bank Transfer",
-    "openingHours": ["Mo-Su 15:00-22:00"],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "15:00",
-      "closes": "22:00"
-    },
-    "hasMenu": "https://munozburger.com/#menu",
-    "image": [
-      "https://munozburger.com/assets/images/logo/logo-og-1200-630.png"
-    ],
-    "sameAs": [
-      "https://facebook.com/munozburger",
-      "https://instagram.com/munozburger",
-      "https://youtube.com/@munozburger",
-      "https://tiktok.com/@munozburger"
-    ],
-    "amenityFeature": [
-      {"@type": "LocationFeatureSpecification", "name": "Estacionamiento gratuito", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Terraza", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Área familiar", "value": true}
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Tienen servicio a domicilio o servicio para llevar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ofrecemos servicio para llevar pidiendo directamente por WhatsApp para una preparación inmediata. También nos puedes encontrar en plataformas de delivery locales o llamar para ordenar y recoger."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué formas de pago aceptan?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Aceptamos efectivo, transferencias bancarias y todas las tarjetas de crédito y débito (Visa, Mastercard y American Express)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Tienen estacionamiento y comedor familiar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí, contamos con un amplio estacionamiento completamente gratuito, área familiar y una agradable terraza al aire libre para que disfrutes tus hamburguesas recién hechas."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cuál es su horario de servicio y ubicación?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Abrimos todos los días (lunes a domingo) de 3:00 PM a 10:00 PM. Estamos ubicados en Av. Alvaro Obregon 4257, Nuevo Nogales, Heroica Nogales, Sonora."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué tipo de carne usan y por qué la muelen a diario?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Usamos carne fresca 100% de res de corte Chuck Roll (Certified Angus Beef). La molemos todos los días en nuestra cocina y le damos un doble molido. El primer molido descompone el corte y el segundo distribuye perfectamente la relación 80/20 de carne y grasa, creando una textura esponjosa y jugosa que se deshace en tu boca."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Por qué aplastan (smash) la carne en la plancha?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No usamos carne precongelada ni moldeada. Colocamos una bola de carne suelta sobre la plancha extremadamente caliente y la aplastamos al instante. Esto provoca la reacción de Maillard (caramelización de proteínas), creando una costra crujiente en las orillas que sella los jugos dentro de la carne y aporta un sabor inigualable."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Por qué fríen sus papas fritas en manteca de res (beef tallow)?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Es el secreto de las papas clásicas tradicionales. A diferencia de los aceites vegetales baratos, la manteca de res aporta un sabor profundo y delicioso, además de lograr una textura dorada y crujiente que se mantiene crujiente por más tiempo."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Por qué las papas van directo del congelador a la freidora?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Al meter las papas congeladas al aceite hirviendo, el agua interior se evapora al instante, inflando la papa por dentro (dejándola suave como puré) y sellando el exterior para que no absorba grasa de más y no se ablande."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Por qué usan pan Martin's Potato Roll y queso americano real?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "El pan Martin's es el estándar de oro: es suave, esponjoso y absorbe los jugos de la carne sin deshacerse. Lo acompañamos con queso americano real, que se funde en una capa cremosa y láctea, a diferencia de los 'productos tipo queso' que usan aceites vegetales y se sienten cerosos."
-        }
-      }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muñoz Burger | Hamburguesas en Nogales, Sonora</title>
+<meta name="description" content="Smash burgers prensadas al momento en Nogales, Sonora. Combo con doble carne 100% Sonorense, queso, papas y bebida por $220. Pide por WhatsApp y recoge.">
+<link rel="canonical" href="https://munozburger.com/">
+<meta name="theme-color" content="#B31942">
+<link rel="icon" type="image/webp" href="/assets/images/logo/munoz-burger-logo-128.webp">
+<link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:url" content="https://munozburger.com/">
+<meta property="og:title" content="Muñoz Burger | Hamburguesas en Nogales, Sonora">
+<meta property="og:description" content="Combo de $220: doble carne 100% Sonorense con queso, papas y bebida. Pide por WhatsApp y recoge.">
+<meta property="og:image" content="https://munozburger.com/assets/images/logo/logo-og-1200-630.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Muñoz Burger", "url": "https://munozburger.com/", "telephone": "+526313208279", "image": ["https://munozburger.com/assets/images/storefront.webp", "https://munozburger.com/assets/images/menu/combo-1.webp"], "hasMenu": "https://munozburger.com/#menu", "sameAs": ["https://facebook.com/munozburger", "https://instagram.com/munozburger", "https://youtube.com/@munozburger", "https://tiktok.com/@munozburger"], "servesCuisine": "Hamburguesas", "priceRange": "$190–$240", "currenciesAccepted": "MXN", "address": {"@type": "PostalAddress", "streetAddress": "Av. Álvaro Obregón 4257", "addressLocality": "Nogales", "addressRegion": "Sonora", "postalCode": "84093", "addressCountry": "MX"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:30", "closes": "22:00"}]}</script>
+<style>
+@font-face{font-family:Montserrat;src:url(/assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--red:#B31942;--navy:#0A3161;--lemon:#F7C600;--ink:#1B2433;--rule:#D9DEE7;--pad:clamp(20px,5vw,64px);--max:1120px}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Montserrat,Arial,sans-serif;color:var(--ink);background:#fff;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit}ul{list-style:none;padding:0}img,svg{display:block}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hero :focus-visible,.visit :focus-visible{outline-color:#fff}
+.wrap{max-width:var(--max);margin:auto;padding-inline:var(--pad)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+header img{width:92px;height:92px}
+.status{text-align:right;font-weight:700;color:var(--navy);line-height:1.35;font-size:16px}
+.status small{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .wrap{padding-block:clamp(34px,6vw,72px) clamp(36px,6vw,76px)}
+h1{font-weight:900;line-height:1;letter-spacing:-.03em;--s:min(calc((100vw - 2*var(--pad))/8.300),118px);font-size:var(--s)}
+h1 span{display:block;white-space:nowrap;transform-origin:0 0}
+h1 .press{font-size:1.290em;height:.600em;line-height:1;margin-top:.080em;transform:scaleY(.56)}
+h1 .end{margin-top:.060em}
+@media (prefers-reduced-motion:no-preference){h1 .press{animation:press .55s .35s cubic-bezier(.5,0,.2,1) backwards}}
+@keyframes press{from{transform:scaleY(1.02)}70%{transform:scaleY(.48)}}
+.lead{font-size:clamp(18px,2.200vw,23px);max-width:32em;margin:24px 0 26px;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 22px;font-weight:700;text-decoration:none;border-radius:4px;border:2px solid #fff}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.main{background:#fff;color:var(--red)}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.plate{background:#fff}.plate img{width:100%;max-width:520px;height:auto;margin:auto}
+.shop{width:100%;height:auto;margin-top:28px}
+.perks{margin:0 0 24px;display:grid;gap:6px}
+footer{padding:30px 0;border-top:3px solid var(--red)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}footer a{font-weight:700;color:var(--navy);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}footer p{margin-right:auto}
+section{padding-block:clamp(48px,7vw,92px)}
+h2{font-size:clamp(30px,4.600vw,50px);font-weight:900;letter-spacing:-.025em;line-height:1.080;color:var(--navy)}
+h3{font-size:clamp(23px,2.600vw,28px);font-weight:800;line-height:1.200;color:var(--navy)}
+.intro{margin-top:12px;max-width:38em}
+.combos{margin-top:34px;border-top:3px solid var(--navy)}
+.combos li{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:22px;align-items:center;padding:28px 0;border-bottom:1px solid var(--rule)}
+.burger{width:100%;height:auto}
+.num{display:inline-grid;place-items:center;width:1.500em;height:1.500em;border-radius:50%;background:var(--navy);color:#fff;font-size:.720em;margin-right:.500em;vertical-align:.080em}
+.combos p{margin:8px 0 12px}
+.order{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
+.order:hover{color:var(--navy)}
+.more{border-top:3px solid var(--navy)}
+.cols{display:grid;gap:44px}
+.price{margin-top:14px}
+.price li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.price b,.kid{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:800;white-space:nowrap}
+.note{font-size:16px;margin-top:8px}
+.lemonade{background:var(--lemon);color:var(--navy)}
+.lemonade .wrap{display:grid;gap:26px;align-items:center}
+.lemon{width:min(220px,56vw);height:auto}
+.flav{margin-top:20px;font-weight:700;font-size:clamp(18px,2vw,21px);display:grid;gap:8px 32px}
+.visit{background:var(--navy);color:#fff}.visit h2,.visit h3{color:#fff}
+.visit .cols{margin-top:28px}.visit address{font-style:normal;font-size:20px;line-height:1.500;margin-bottom:22px}
+.hours{width:100%;border-collapse:collapse}
+.hours th,.hours td{padding:11px 0;border-bottom:1px solid #3B5C88;text-align:left;font-weight:500}
+.hours td{text-align:right;font-weight:700;white-space:nowrap;font-size:.940em}
+.visit .btn:hover{background:var(--red);border-color:var(--red)}
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1.300fr 1fr 1.200fr;background:#fff;border-top:3px solid var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:62px;font-weight:700;font-size:15px;text-decoration:none;color:var(--navy);white-space:nowrap}
+.bar a+a{border-left:1px solid var(--rule)}
+.bar svg{width:19px;height:19px;flex:none}
+.bar .main{background:var(--red);color:#fff}
+@media(min-width:800px){
+body{padding-bottom:0}.bar{display:none}header img{width:120px;height:120px}
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.combos li{grid-template-columns:1fr;grid-template-rows:170px auto;align-items:start;border:0;padding:36px 0 0}.combos .pic{align-self:end}
+.cols{grid-template-columns:repeat(3,1fr);gap:56px}.visit .cols{grid-template-columns:1fr 1fr}
+.lemonade .wrap{grid-template-columns:1.700fr 1fr}.lemon{width:100%;max-width:330px;justify-self:end}.flav{grid-template-columns:repeat(2,max-content)}
+}
+@media(min-width:1000px){.hero{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr)}.hero .wrap{margin:0;max-width:none;padding-left:calc(max(0px,(100vw - var(--max))/2) + var(--pad));padding-right:30px}h1{--s:min(5.400vw,74px)}.hero .btn{padding-inline:15px}.plate{display:grid;align-items:center}.plate img{max-width:620px;padding-right:12px}}
+@media(max-width:359px){.bar svg{display:none}}
+</style>
 </head>
-
 <body>
-  <div id="general-sr-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- ═══ HEADER ═══ -->
-  <header class="retro-header" role="banner">
-    <div class="retro-header-bar">
-
-      <a href="#home" class="retro-logo-link" aria-label="Muñoz Burger — Inicio">
-        <img
-          src="/assets/images/logo/munoz-burger-logo-128.webp"
-          alt="Muñoz Burger Logo"
-          class="retro-logo-icon"
-          width="42"
-          height="42"
-          loading="eager"
-        >
-        <span class="retro-logo-text">
-          Muñoz Burger
-          <small>Heroica Nogales, Son.</small>
-        </span>
-      </a>
-
-      <nav class="retro-nav" role="navigation" aria-label="Navegación principal">
-        <a href="#menu"     class="retro-nav-link">MENÚ</a>
-        <a href="#location" class="retro-nav-link">UBICACIÓN</a>
-        <a href="#contacto" class="retro-nav-link">CONTACTO</a>
-      </nav>
-
-      <div class="retro-header-cta">
-        <a
-          href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7"
-          target="_blank" rel="noopener noreferrer"
-          class="btn-retro btn-primary btn-sm"
-          aria-label="Cómo llegar en Google Maps"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.41 0l-9 9a1 1 0 0 0 0 1.41l9 9a1 1 0 0 0 1.41 0l9-9a1 1 0 0 0 0-1.41zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
-          CÓMO LLEGAR
-        </a>
-      </div>
-
-      <button
-        class="retro-mobile-btn" id="mobileToggle"
-        aria-label="Abrir menú de navegación"
-        aria-expanded="false" aria-controls="mobileMenu"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6"  x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-    </div>
-
-    <nav id="mobileMenu" class="retro-mobile-menu" aria-label="Navegación móvil" aria-hidden="true">
-      <a href="#menu"     onclick="closeMobileMenu()">MENÚ</a>
-      <a href="#location" onclick="closeMobileMenu()">UBICACIÓN</a>
-      <a href="#contacto" onclick="closeMobileMenu()">CONTACTO</a>
-      <a
-        href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7"
-        target="_blank" rel="noopener noreferrer"
-        class="mobile-cta btn-retro btn-primary"
-        aria-label="Cómo llegar en Google Maps"
-        onclick="closeMobileMenu()"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.41 0l-9 9a1 1 0 0 0 0 1.41l9 9a1 1 0 0 0 1.41 0l9-9a1 1 0 0 0 0-1.41zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
-        CÓMO LLEGAR
-      </a>
-    </nav>
-  </header>
-
-
-  <!-- ═══ HERO ═══ -->
-  <section id="home" class="retro-hero" role="banner" aria-label="Inicio">
-    <video
-      class="retro-hero-video"
-      autoplay muted loop playsinline
-      preload="none"
-      poster="/assets/images/logo/logo-og-1200-630.webp"
-      aria-hidden="true"
-    >
-      <source src="/assets/videos/hero-desktop.webm" type="video/webm">
-      <source src="/assets/videos/hero-desktop.mp4"  type="video/mp4">
-    </video>
-    <div class="retro-hero-overlay" aria-hidden="true"></div>
-
-    <div class="retro-hero-content">
-
-      <div class="retro-hero-eyebrow" aria-hidden="true">
-        ◆ &nbsp; HEROICA NOGALES, SON. &nbsp; ◆
-      </div>
-
-      <h1 class="retro-hero-title">BURGERS<br>&amp; FRIES</h1>
-      
-      
-      <div class="retro-hero-cta">
-        <a
-          href="#menu"
-          class="btn-retro btn-primary"
-          aria-label="Ir al menú"
-        >
-          VER MENÚ
-        </a>
-      </div>
-
-      <div class="retro-hero-info">
-        <span>🕐 Lun – Dom   3:00 pm – 10:00 pm</span>
-        <span class="sep">·</span>
-        <a href="https://wa.me/message/VE4RQVV7SXPSN1" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px;">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
-          +52 (631) 944-7589
-        </a>
-      </div>
-    </div>
-
-  </section>
-
-  <div id="toast-container" role="region" aria-label="Notificaciones" aria-live="polite"></div>
-
-  <main id="main-content" role="main">
-
-    <!-- ── Quick Info Bar ── -->
-    <div class="quick-bar" role="complementary" aria-label="Información rápida">
-      <div class="quick-bar-item">
-        <span class="quick-bar-icon" aria-hidden="true">🕐</span>
-        <div class="quick-bar-text">
-          <strong>HORARIO</strong>
-          <span>Mie – Dom · 3:00 pm – 10:00 pm</span>
-        </div>
-      </div>
-      <div class="quick-bar-item">
-          <a href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7" target="_blank" rel="noopener noreferrer" aria-label="Abrir mapa con indicaciones">
-            <span class="quick-bar-icon" aria-hidden="true">📍</span>
-            <div class="quick-bar-text">
-              <strong>DIRECCIÓN</strong>
-              <span>Heroica Nogales, Son.</span>
-            </div>
-          </a>
-        </div>
-      <div class="quick-bar-item">
-        <a href="https://wa.me/message/VE4RQVV7SXPSN1" target="_blank" rel="noopener noreferrer" aria-label="Enviar mensaje por WhatsApp al +52 631 944 7589">
-          <span class="quick-bar-icon" aria-hidden="true" style="display:flex; align-items:center;">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52 -.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5 -.669 -.51 -.173 -.008 -.371 -.01 -.57 -.01 -.198 0 -.52 .074 -.792 .372 -.272 .297 -1.04 1.016 -1.04 2.479 0 1.462 
-            <span>+52 (631) 944-7589</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
-
-    <!-- ── Menu ── -->
-    <section id="menu" class="retro-section retro-section-white" aria-labelledby="menu-heading">
-      <div class="retro-container">
-
-        <div class="section-header-center">
-          <div class="retro-label" aria-hidden="true">BURGERS &amp; FRIES</div>
-          <h2 id="menu-heading" class="retro-section-title">NUESTRO <span class="accent">MENÚ</span></h2>
-          <p class="retro-section-sub">
-            Hecho al momento · Ingredientes frescos · Carne sin congelar
-          </p>
-        </div>
-
-
-        <!-- COMBOS -->
-        <div class="retro-category-rule" aria-label="Categoría: Combos">COMBOS</div>
-        <div id="menu-combos-container" class="retro-menu-grid">
-          <!-- Cargar dinámicamente -->
-        </div>
-
-
-        <!-- HAMBURGUESAS -->
-        <div class="retro-category-rule" aria-label="Categoría: Hamburguesas">HAMBURGUESAS</div>
-        <div id="menu-burgers-container" class="retro-menu-grid">
-          <!-- Cargar dinámicamente -->
-        </div>
-
-
-        <!-- PAPAS & BEBIDAS -->
-        <div class="retro-category-rule" aria-label="Categoría: Papas y Bebidas">PAPAS &amp; BEBIDAS</div>
-        <div id="menu-papas-drinks-container" class="retro-menu-grid retro-menu-grid-wide">
-          <!-- Cargar dinámicamente -->
-        </div>
-
-
-        <!-- Why Us -->
-        <div class="retro-features-grid" role="list">
-
-          <div class="retro-feature" role="listitem">
-            <div class="retro-feature-icon" aria-hidden="true">🥩</div>
-            <h4>Certified Angus Beef</h4>
-            <p>Usamos Chuck Roll de calidad Certified Angus Beef, molido fresco dos veces a diario en nuestra cocina.</p>
-          </div>
-
-          <div class="retro-feature" role="listitem">
-            <div class="retro-feature-icon" aria-hidden="true">🔥</div>
-            <h4>El Smash Perfecto</h4>
-            <p>Carne aplastada en plancha hirviendo al momento para lograr esa costra caramelizada y lacy edges (reacción Maillard).</p>
-          </div>
-
-          <div class="retro-feature" role="listitem">
-            <div class="retro-feature-icon" aria-hidden="true">🍟</div>
-            <h4>Papas en Sebo de Res</h4>
-            <p>Papas fritas tradicionalmente en sebo de res (beef tallow). Logramos un sabor profundo y un dorado ultra crujiente.</p>
-          </div>
-
-          <div class="retro-feature" role="listitem">
-            <div class="retro-feature-icon" aria-hidden="true">🍞</div>
-            <h4>Pan Martin's y Queso Real</h4>
-            <p>El pan de papa oficial de las mejores hamburguesas smash acompañado de auténtico queso americano fundido.</p>
-          </div>
-
-        </div>
-
-
-        <!-- CTA Banner -->
-        <div class="retro-cta-banner">
-          <h3>¿LISTO PARA PEDIR?</h3>
-          <p>Mándanos un WhatsApp — respuesta inmediata</p>
-          <div class="cta-btns">
-            <a
-              href="https://wa.me/message/VE4RQVV7SXPSN1"
-              target="_blank" rel="noopener noreferrer"
-              class="btn-retro btn-primary"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
-              ORDENAR POR WHATSAPP
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-
-    <!-- ── Location ── -->
-    <section id="location" class="retro-section retro-section-cream" aria-labelledby="location-heading">
-      <div class="retro-container">
-
-        <div class="section-header-center">
-          <div class="retro-label" aria-hidden="true">CÓMO LLEGAR</div>
-          <h2 id="location-heading" class="retro-section-title">VISÍTANOS EN <span class="accent">HEROICA NOGALES</span></h2>
-          <p class="retro-section-sub">
-            Estamos en Heroica Nogales, Son. Llega, pide en ventanilla y disfruta de una hamburguesa clásica.
-          </p>
-        </div>
-
-        <div class="retro-location-grid">
-
-          <div class="retro-map-wrap">
-            <iframe
-              src="https://maps.google.com/maps?q=Av.+Alvaro+Obregon+4257,+Nuevo+Nogales,+84093+Heroica+Nogales,+Sonora,+Mexico&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              title="Ubicación de Muñoz Burger en Nuevo Nogales, Heroica Nogales"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-            <div class="retro-map-actions">
-              <a href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7" target="_blank" rel="noopener noreferrer" class="btn-retro btn-primary btn-sm" aria-label="Cómo llegar en Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.41 0l-9 9a1 1 0 0 0 0 1.41l9 9a1 1 0 0 0 1.41 0l9-9a1 1 0 0 0 0-1.41zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg> CÓMO LLEGAR</a>
-              <a href="tel:+526319447589" class="btn-retro btn-secondary btn-sm">📞 Llamar</a>
-            </div>
-          </div>
-
-          <div class="retro-info-stack">
-
-            <div class="retro-info-card" itemscope itemtype="https://schema.org/Restaurant">
-              <h3 class="retro-info-card-title">
-                <span aria-hidden="true">📍</span>
-                DIRECCIÓN
-              </h3>
-              <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" style="font-style:normal;font-size:.9rem;color:#374151;line-height:1.8;">
-                <span itemprop="streetAddress">Av. Alvaro Obregon 4257</span><br>
-                <span itemprop="addressLocality">Nuevo Nogales</span>, <span itemprop="postalCode">84093</span><br>
-                <span itemprop="addressRegion">Heroica Nogales, Son.</span>
-              </address>
-              <button
-                onclick="navigator.clipboard?.writeText('Av. Alvaro Obregon 4257, Nuevo Nogales, 84093, Heroica Nogales, Son.').then(()=>alert('¡Dirección copiada!'))"
-                style="margin-top:.75rem;background:none;border:none;cursor:pointer;font-size:.85rem;font-weight:700;color:#B31942;padding:0;font-family:'Nunito',sans-serif;"
-                aria-label="Copiar dirección al portapapeles"
-              >
-                📋 Copiar dirección
-              </button>
-            </div>
-
-            <div class="retro-info-card">
-              <h3 class="retro-info-card-title">
-                <span aria-hidden="true">🕐</span>
-                HORARIOS
-              </h3>
-              <div class="retro-hours-row">
-                <strong>Miércoles – Domingo</strong>
-                <span>3:00 pm – 10:00 pm</span>
-              </div>
-            </div>
-
-            <div class="retro-info-card">
-              <h3 class="retro-info-card-title">
-                <span aria-hidden="true">✨</span>
-                COMODIDADES
-              </h3>
-              <ul class="retro-amenities">
-                <li>Estacionamiento gratuito</li>
-                <li>Área familiar</li>
-                <li>Terraza</li>
-                <li>Se Aceptan Tarjetas y Transferencias</li>
-              </ul>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ── FAQ Section ── -->
-    <section id="faq" class="retro-section retro-section-white" aria-labelledby="faq-heading">
-      <div class="retro-container">
-
-        <div class="section-header-center">
-          <div class="retro-label" aria-hidden="true">PREGUNTAS FRECUENTES</div>
-          <h2 id="faq-heading" class="retro-section-title">RESOLVEMOS TUS <span class="accent">DUDAS</span></h2>
-          <p class="retro-section-sub">
-            ¿Tienes alguna pregunta sobre nuestros métodos de pago, envíos o comedor? Aquí te respondemos.
-          </p>
-        </div>
-
-        <div class="retro-faq-list" role="presentation">
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-1">
-              ¿Tienen servicio a domicilio o servicio para llevar?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-1" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Ofrecemos servicio para llevar pidiendo directamente por WhatsApp para una preparación inmediata. También nos puedes encontrar en plataformas de delivery locales o llamar para ordenar y recoger.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-2">
-              ¿Qué formas de pago aceptan?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-2" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Aceptamos efectivo, transferencias bancarias y todas las tarjetas de crédito y débito (Visa, Mastercard y American Express).</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-              ¿Tienen estacionamiento y comedor familiar?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-3" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Sí, contamos con un amplio estacionamiento completamente gratuito, área familiar y una agradable terraza al aire libre para que disfrutes tus hamburguesas recién hechas.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-              ¿Cuál es su horario de servicio y ubicación?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-4" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Abrimos de Miercoles a Domingo desde 3:00 PM a 10:00 PM. Estamos ubicados en Av. Alvaro Obregon 4257, Nuevo Nogales, Heroica Nogales, Sonora.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-5">
-              ¿Qué tipo de carne usan y por qué la muelen a diario?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-5" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Usamos carne fresca 100% de res de corte Chuck Roll (Certified Angus Beef). La molemos todos los días en nuestra cocina y le damos un doble molido. El primer molido descompone el corte y el segundo distribuye perfectamente la relación 80/20 de carne y grasa, creando una textura esponjosa y jugosa que se deshace en tu boca.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-6">
-              ¿Por qué aplastan (smash) la carne en la plancha?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-6" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>No usamos carne precongelada ni moldeada. Colocamos una bola de carne suelta sobre la plancha extremadamente caliente y la aplastamos al instante. Esto provoca la reacción de Maillard (caramelización de proteínas), creando una costra crujiente en las orillas que sella los jugos dentro de la carne y aporta un sabor inigualable.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-7">
-              ¿Por qué fríen sus papas fritas en manteca de res (beef tallow)?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-7" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Es el secreto de las papas clásicas tradicionales. A diferencia de los aceites vegetales baratos, la manteca de res aporta un sabor profundo y delicioso, además de lograr una textura dorada y crujiente que se mantiene crujiente por más tiempo.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-8">
-              ¿Por qué las papas van directo del congelador a la freidora?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-8" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>Al meter las papas congeladas al aceite hirviendo, el agua interior se evapora al instante, inflando la papa por dentro (dejándola suave como puré) y sellando el exterior para que no absorba grasa de más y no se ablande.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="retro-faq-item">
-            <button class="retro-faq-question" aria-expanded="false" aria-controls="faq-ans-9">
-              ¿Por qué usan pan Martin's Potato Roll y queso americano real?
-              <span class="retro-faq-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="faq-ans-9" class="retro-faq-answer" aria-hidden="true">
-              <div class="retro-faq-answer-inner">
-                <p>El pan Martin's es el estándar de oro: es suave, esponjoso y absorbe los jugos de la carne sin deshacerse. Lo acompañamos con queso americano real, que se funde en una capa cremosa y láctea, a diferencia de los 'productos tipo queso' que usan aceites vegetales y se sienten cerosos.</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── Contact ── -->
-    <section id="contacto" class="retro-section retro-section-navy" aria-labelledby="contacto-heading">
-      <div class="retro-container">
-
-        <div class="section-header-center">
-          <div class="retro-label" aria-hidden="true">CONTÁCTANOS</div>
-          <h2 id="contacto-heading" class="retro-section-title on-dark">¿EN QUÉ PODEMOS <span class="accent">AYUDARTE?</span></h2>
-          <p class="retro-section-sub on-dark">
-            Pedidos, eventos o cualquier pregunta — te respondemos de inmediato.
-          </p>
-        </div>
-
-        <div class="retro-contact-grid">
-
-          <div class="retro-contact-card">
-            <div class="retro-contact-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
-            </div>
-            <h4>WHATSAPP</h4>
-            <p>Para pedidos y consultas rápidas.</p>
-            <a href="https://wa.me/message/VE4RQVV7SXPSN1" target="_blank" rel="noopener noreferrer" class="btn-retro btn-primary btn-sm">Abrir WhatsApp</a>
-          </div>
-
-          <div class="retro-contact-card">
-            <div class="retro-contact-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-            </div>
-            <h4>TELÉFONO</h4>
-            <p>Llámanos directamente.</p>
-            <a href="tel:+526319447589" class="btn-retro btn-secondary btn-sm">(631) 944-7589</a>
-          </div>
-
-          <div class="retro-contact-card">
-            <div class="retro-contact-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            </div>
-            <h4>CORREO</h4>
-            <p>Para eventos, grupos o consultas.</p>
-            <a href="mailto:info@munozburger.com" class="btn-retro btn-ghost btn-sm">info@munozburger.com</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- ═══ FOOTER ═══ -->
-  <footer class="retro-footer" role="contentinfo">
-    <div class="retro-footer-grid">
-
-      <div class="retro-footer-col">
-        <a href="#home" aria-label="Muñoz Burger — inicio">
-          <img
-            src="/assets/images/logo/munoz-burger-logo-300.webp"
-            alt="Muñoz Burger Logo"
-            class="retro-footer-logo-img"
-            loading="lazy"
-            width="150"
-            height="150"
-          >
-        </a>
-        <p class="retro-footer-desc">
-          BURGERS &amp; FRIES<br>
-          Hecho al momento · Ingredientes frescos · Carne sin congelar<br>
-          Heroica Nogales, Son. Mié–Dom 3pm–10pm
-        </p>
-        <div class="retro-social-row" aria-label="Redes sociales">
-          <a href="https://facebook.com/munozburger"  target="_blank" rel="noopener noreferrer" class="retro-social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="https://instagram.com/munozburger" target="_blank" rel="noopener noreferrer" class="retro-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.017 0C8.396 0 7.896.013 6.704.048 5.513.083 4.644.209 3.875.395 3.088.586 2.415.915 1.748 1.582.915 2.415.586 3.088.395 3.875.209 4.644.083 5.513.048 6.704.013 7.896 0 8.396 0 12.017c0 3.621.013 4.121.048 5.313.035 1.191.161 2.06.347 2.829.191.787.52 1.46 1.187 2.127C2.249 23.667 2.922 23.996 3.709 24.187c.769.186 1.638.312 2.829.347 1.192.035 1.692.048 5.313.048 3.621 0 4.121-.013 5.313-.048 1.191-.035 2.06-.161 2.829-.347.787-.191 1.46-.52 2.127-1.187.667-.667.996-1.34 1.187-2.127.186-.769.312-1.638.347-2.829.035-1.192.048-1.692.048-5.313 0-3.621-.013-4.121-.048-5.313-.035-1.191-.161-2.06-.347-2.829-.191-.787-.52-1.46-1.187-2.127C20.583.915 19.91.586 19.123.395c-.769-.186-1.638-.312-2.829-.347C15.102.013 14.602 0 11.981 0h.036zm.183 1.891c3.547 0 3.967.014 5.372.072 1.256.057 1.937.268 2.391.444.601.233.985.511 1.415.94.43.43.708.814.94 1.415.176.454.387 1.135.444 2.391.058 1.405.072 1.825.072 5.372 0 3.547-.014 3.967-.072 5.372-.057 1.256-.268 1.937-.444 2.391-.233.601-.511.985-.94 1.415-.43.43-.814.708-1.415.94-.454.176-1.135.387-2.391.444-1.405.058-1.825.072-5.372.072-3.547 0-3.967-.014-5.372-.072-1.256-.057-1.937-.268-2.391-.444-.601-.233-.985-.511-1.415-.94-.43-.43-.708-.814-.94-1.415-.176-.454-.387-1.135-.444-2.391-.058-1.405-.072-1.825-.072-5.372 0-3.547.014-3.967.072-5.372.057-1.256.268-1.937.444-2.391.233-.601.511-.985.94-1.415.43-.43.814-.708 1.415-.94.454-.176 1.135-.387 2.391-.444 1.405-.058 1.825-.072 5.372-.072zm0 3.21c-3.723 0-6.743 3.02-6.743 6.743s3.02 6.743 6.743 6.743 6.743-3.02 6.743-6.743-3.02-6.743-6.743-6.743zm0 11.127c-2.416 0-4.384-1.968-4.384-4.384s1.968-4.384 4.384-4.384 4.384 1.968 4.384 4.384-1.968 4.384-4.384 4.384zm8.589-11.386c0-.87-.706-1.576-1.576-1.576s-1.576.706-1.576 1.576.706 1.576 1.576 1.576 1.576-.706 1.576-1.576z"/></svg></a>
-          <a href="https://youtube.com/@munozburger"  target="_blank" rel="noopener noreferrer" class="retro-social-btn" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-          <a href="https://tiktok.com/@munozburger"   target="_blank" rel="noopener noreferrer" class="retro-social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-        </div>
-      </div>
-
-      <div class="retro-footer-col">
-        <h3>NAVEGACIÓN</h3>
-        <ul class="retro-footer-links">
-          <li><a href="#home">Inicio</a></li>
-          <li><a href="#menu">Menú</a></li>
-          <li><a href="#location">Ubicación</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-
-      <div class="retro-footer-col" itemscope itemtype="https://schema.org/Restaurant">
-        <h3 itemprop="name">CONTACTO</h3>
-        <address class="retro-footer-address">
-          <a href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7" target="_blank" rel="noopener noreferrer" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-            <span itemprop="streetAddress">Av. Alvaro Obregon 4257</span><br>
-            <span itemprop="addressLocality">Nuevo Nogales</span>, <span itemprop="postalCode">84093</span><br>
-            <span itemprop="addressRegion">Heroica Nogales, Son.</span>
-          </a><br>
-          <a href="tel:+526319447589">📞 <span itemprop="telephone">+526319447589</span></a><br>
-          <a href="mailto:info@munozburger.com">✉️ <span itemprop="email">info@munozburger.com</span></a>
-        </address>
-      </div>
-
-    </div>
-
-    <div class="retro-footer-bottom">
-      <p>&copy; <span id="current-year">2025</span> Muñoz Burger. Todos los derechos reservados.<br>
-      Heroica Nogales, Son.</p>
-    </div>
-  </footer>
-
-
-  <!-- ═══ SCRIPTS ═══ -->
-  <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/sw-registration.js" defer></script>
-
-</body>
-</html>
+<header><div class="wrap"><img src="/assets/images/logo/munoz-burger-logo-300.webp" alt="Muñoz Burger, Burgers &amp; Fries" width="300" height="300"><p class="status" id="status">Miércoles a domingo<small>11:30 am a 10:00 pm</small></p></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1><span>Hamburguesas </span><span class="press">prensadas </span><span class="end">al momento</span></h1>
+<p class="lead">Combo de $220 con doble carne 100% Sonorense, doble queso, papas fritas y bebida. Pide por WhatsApp y pasa a recoger en Av. Obregón.</p>
+<div class="acts"><a class="btn main" data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20hacer%20un%20pedido%20para%20recoger"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Pedir por WhatsApp</a><a class="btn" data-t="directions" href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></svg>Cómo llegar</a><a class="btn" data-t="call" href="tel:+526313208279"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2.500 10 8 7.800 10.200a13 13 0 0 0 6 6L16 14l5.500 3c0 2.500-2 4.500-4.500 4.500C9 21 3 15 2.500 7 2.500 4.500 4.500 2.500 7 2.500z"/></svg>Llamar</a></div>
+</div><div class="plate"><img src="/assets/images/menu/combo-1.webp" alt="Combo con hamburguesa doble con queso, papas fritas y limonada" width="600" height="450"></div></div>
+<section id="menu"><div class="wrap">
+<h2>Elige tu combo, $220</h2>
+<p class="intro">Todos llevan dos carnes prensadas 100% Sonorenses, dos rebanadas de queso americano, papas fritas y bebida.</p>
+<ul class="combos"><li><div class="pic"><svg class="burger" viewBox="0 0 260 171" aria-hidden="true"><path d="M20 36C20 10 62 2 130 2s110 8 110 34q0 6-6 6H26q-6 0-6-6z" fill="#E9A23B"/><path d="M42 22C58 12 90 9 124 9" stroke="#F6C677" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M22 44h216q-3 7-12 6-4 0-6 6-3 6-7 0-3-6-14-6H104q-8 0-10 7-3 7-8 0-2-7-12-7H34q-10 0-12-6z" fill="#F4B183"/><path d="M12 58h236q-4 11-14 5-10 10-22 0-11 9-24 1-12 9-25-1-12 10-25 0-12 9-24 0-13 10-25 0-12 9-24 0-11 9-23 0-10 8-22 0-6 4-8-5z" fill="#5F9E3A"/><rect x="28" y="69" width="64" height="9" rx="4.500" fill="#DD3B2E"/><rect x="98" y="69" width="64" height="9" rx="4.500" fill="#DD3B2E"/><rect x="168" y="69" width="64" height="9" rx="4.500" fill="#DD3B2E"/><rect x="26" y="81" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="74" y="81" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="122" y="81" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="170" y="81" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><path d="M20 91h220l-20 9-26-3-22 9-28-8-30 5-26-7-24 10-24-9z" fill="#FFC021"/><path d="M14 106q2-8 14-7l22-1 30 2 34-2 38 1 30-1 34 2 20-1q12 0 13 8t-9 8l-28 1-32-1-40 2-36-2-34 1-30-1-17 0q-10-1-9-9z" fill="#6B3420"/><path d="M20 118h220l-20 9-26-3-22 9-28-8-30 5-26-7-24 10-24-9z" fill="#FFC021"/><path d="M14 133q2-8 14-7l22-1 30 2 34-2 38 1 30-1 34 2 20-1q12 0 13 8t-9 8l-28 1-32-1-40 2-36-2-34 1-30-1-17 0q-10-1-9-9z" fill="#6B3420"/><path d="M22 145h216q4 0 4 5c0 14-9 19-24 19H42c-15 0-24-5-24-19q0-5 4-5z" fill="#E9A23B"/></svg></div><div class="body"><h3><span class="num">1</span>Muñoz</h3><p>Lechuga, tomate, cebolla y aderezo.</p><a class="order" data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20pedir%20el%20Combo%20Mu%C3%B1oz%20para%20recoger">Pedir combo Muñoz</a></div></li><li><div class="pic"><svg class="burger" viewBox="0 0 260 165" aria-hidden="true"><path d="M20 36C20 10 62 2 130 2s110 8 110 34q0 6-6 6H26q-6 0-6-6z" fill="#E9A23B"/><path d="M42 22C58 12 90 9 124 9" stroke="#F6C677" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M22 44h216q-3 7-12 6-5 0-7 6-3 5-7 0-3-6-12-6H34q-10 0-12-6z" fill="#D2232A"/><rect x="34" y="54" width="34" height="8" rx="4" fill="#8AA62F" stroke="#5E7A1C" stroke-width="2"/><rect x="82" y="54" width="34" height="8" rx="4" fill="#8AA62F" stroke="#5E7A1C" stroke-width="2"/><rect x="130" y="54" width="34" height="8" rx="4" fill="#8AA62F" stroke="#5E7A1C" stroke-width="2"/><rect x="178" y="54" width="34" height="8" rx="4" fill="#8AA62F" stroke="#5E7A1C" stroke-width="2"/><rect x="26" y="66" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="74" y="66" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="122" y="66" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="170" y="66" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><path d="M26 76h208q-3 7-14 6h-90q-6 0-8 6-3 5-7 0-2-6-9-6H40q-11 0-14-6z" fill="#F2C21A"/><path d="M20 85h220l-20 9-26-3-22 9-28-8-30 5-26-7-24 10-24-9z" fill="#FFC021"/><path d="M14 100q2-8 14-7l22-1 30 2 34-2 38 1 30-1 34 2 20-1q12 0 13 8t-9 8l-28 1-32-1-40 2-36-2-34 1-30-1-17 0q-10-1-9-9z" fill="#6B3420"/><path d="M20 112h220l-20 9-26-3-22 9-28-8-30 5-26-7-24 10-24-9z" fill="#FFC021"/><path d="M14 127q2-8 14-7l22-1 30 2 34-2 38 1 30-1 34 2 20-1q12 0 13 8t-9 8l-28 1-32-1-40 2-36-2-34 1-30-1-17 0q-10-1-9-9z" fill="#6B3420"/><path d="M22 139h216q4 0 4 5c0 14-9 19-24 19H42c-15 0-24-5-24-19q0-5 4-5z" fill="#E9A23B"/></svg></div><div class="body"><h3><span class="num">2</span>Original</h3><p>Cebolla, pepinillos, ketchup y mostaza.</p><a class="order" data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20pedir%20el%20Combo%20Original%20para%20recoger">Pedir combo Original</a></div></li><li><div class="pic"><svg class="burger" viewBox="0 0 260 158" aria-hidden="true"><path d="M20 36C20 10 62 2 130 2s110 8 110 34q0 6-6 6H26q-6 0-6-6z" fill="#E9A23B"/><path d="M42 22C58 12 90 9 124 9" stroke="#F6C677" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M22 44h216q-3 7-12 6-4 0-6 6-3 6-7 0-3-6-14-6H104q-8 0-10 7-3 7-8 0-2-7-12-7H34q-10 0-12-6z" fill="#F4B183"/><rect x="30" y="55" width="26" height="9" rx="4.500" fill="#2F7D32"/><rect x="39" y="58" width="8" height="3" rx="1.500" fill="#DDEBB5"/><rect x="66" y="55" width="26" height="9" rx="4.500" fill="#2F7D32"/><rect x="75" y="58" width="8" height="3" rx="1.500" fill="#DDEBB5"/><rect x="102" y="55" width="26" height="9" rx="4.500" fill="#2F7D32"/><rect x="111" y="58" width="8" height="3" rx="1.500" fill="#DDEBB5"/><rect x="138" y="55" width="26" height="9" rx="4.500" fill="#2F7D32"/><rect x="147" y="58" width="8" height="3" rx="1.500" fill="#DDEBB5"/><rect x="174" y="55" width="26" height="9" rx="4.500" fill="#2F7D32"/><rect x="183" y="58" width="8" height="3" rx="1.500" fill="#DDEBB5"/><rect x="206" y="55" width="26" height="9" rx="4.500" fill="#2F7D32"/><rect x="215" y="58" width="8" height="3" rx="1.500" fill="#DDEBB5"/><rect x="26" y="68" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="74" y="68" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="122" y="68" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><rect x="170" y="68" width="40" height="6" rx="3" fill="#fff" stroke="#C9A9C6" stroke-width="2"/><path d="M20 78h220l-20 9-26-3-22 9-28-8-30 5-26-7-24 10-24-9z" fill="#FFC021"/><path d="M14 93q2-8 14-7l22-1 30 2 34-2 38 1 30-1 34 2 20-1q12 0 13 8t-9 8l-28 1-32-1-40 2-36-2-34 1-30-1-17 0q-10-1-9-9z" fill="#6B3420"/><path d="M20 105h220l-20 9-26-3-22 9-28-8-30 5-26-7-24 10-24-9z" fill="#FFC021"/><path d="M14 120q2-8 14-7l22-1 30 2 34-2 38 1 30-1 34 2 20-1q12 0 13 8t-9 8l-28 1-32-1-40 2-36-2-34 1-30-1-17 0q-10-1-9-9z" fill="#6B3420"/><path d="M22 132h216q4 0 4 5c0 14-9 19-24 19H42c-15 0-24-5-24-19q0-5 4-5z" fill="#E9A23B"/></svg></div><div class="body"><h3><span class="num">3</span>Jalapeño</h3><p>Jalapeño, cebolla y aderezo.</p><a class="order" data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20pedir%20el%20Combo%20Jalape%C3%B1o%20para%20recoger">Pedir combo Jalapeño</a></div></li></ul>
+</div></section>
+<section class="more"><div class="wrap cols">
+<div><h3>Papas en sebo de res</h3><p class="note">Ya vienen en tu combo. Mejóralas:</p><ul class="price"><li><span>Con Todo: queso, aderezo y cebolla asada</span><b>+$20</b></li><li><span>Cheese Fries</span><b>+$20</b></li><li><span>Vaso de queso, aderezo o ranch</span><b>$20</b></li></ul></div>
+<div><h3>Kids Meal, $190</h3><p class="note">Hamburguesa con una carne y queso, papas fritas y bebida.</p><a class="order" data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20pedir%20un%20Kids%20Meal%20para%20recoger">Pedir Kids Meal</a></div>
+<div><h3>Extras</h3><ul class="price"><li><span>Carne</span><b>+$30</b></li><li><span>Queso</span><b>+$10</b></li><li><span>Pepinillos</span><b>+$10</b></li><li><span>Jalapeño</span><b>+$10</b></li><li><span>Onion Smash</span><b>+$10</b></li><li><span>Verdura</span><b>+$10</b></li></ul></div>
+</div></section>
+<section class="lemonade"><div class="wrap"><div>
+<h2>Limón amarillo, exprimido cuando la pides</h2>
+<p class="intro">Limonadas con fruta natural y té helado hecho en frío.</p>
+<ul class="flav"><li>Classic Lemonade</li><li>Strawberry Lemonade</li><li>Blackberry Lemonade</li><li>Blue Raspberry Lemonade</li><li>Pink Lemonade</li><li>Cold Brew Iced Tea</li><li>50/50</li><li>Con mineral, +$10</li></ul>
+</div><svg class="lemon" viewBox="0 0 220 150" aria-hidden="true"><path d="M16 78c10-2 14-10 22-22C54 32 82 20 112 20s58 14 72 38c6 10 12 16 22 18-10 4-14 10-20 20-14 24-42 36-74 36s-60-12-74-36c-6-10-12-16-22-18z" fill="#fff"/><path d="M38 77c8-28 38-45 73-45s66 18 74 45c-8 27-39 44-74 44S46 104 38 77z" fill="#F7C600"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M111 38v78M48 77h126M66 49l90 56M156 49l-90 56"/></g></svg></div></section>
+<section class="visit" id="visitanos"><div class="wrap"><h2>Estamos en Av. Obregón</h2><img class="shop" loading="lazy" src="/assets/images/storefront.webp" alt="Muñoz Burger de noche, con el letrero encendido y mesas en la terraza" width="1400" height="972"><div class="cols">
+<div><address>Av. Álvaro Obregón 4257<br>Nogales, Sonora 84093<br><a data-t="call" href="tel:+526313208279">631 320 8279</a></address><ul class="perks"><li>Estacionamiento gratis</li><li>Terraza</li><li>Área familiar</li></ul><div class="acts"><a class="btn main" data-t="directions" href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></svg>Cómo llegar</a></div></div>
+<div><table class="hours"><tr><th scope="row">Miércoles a domingo</th><td>11:30 am a 10:00 pm</td></tr><tr><th scope="row">Lunes y martes</th><td>Cerrado</td></tr></table><p class="note">Aceptamos tarjeta, efectivo y transferencia. Facturamos: pregunta en caja.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><p>Muñoz Burger, Nogales, Sonora</p><a href="https://instagram.com/munozburger">Instagram</a><a href="https://facebook.com/munozburger">Facebook</a><a href="https://tiktok.com/@munozburger">TikTok</a><a href="https://youtube.com/@munozburger">YouTube</a></div></footer>
+<nav class="bar" aria-label="Contacto"><a class="main" data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20hacer%20un%20pedido%20para%20recoger"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>WhatsApp</a><a data-t="call" href="tel:+526313208279"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2.500 10 8 7.800 10.200a13 13 0 0 0 6 6L16 14l5.500 3c0 2.500-2 4.500-4.500 4.500C9 21 3 15 2.500 7 2.500 4.500 4.500 2.500 7 2.500z"/></svg>Llamar</a><a data-t="directions" href="https://maps.app.goo.gl/tumFtTnoojhrDaqt7"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></svg>Cómo llegar</a></nav>
+<script>
+/* ===== AJUSTES =====
+   CERRADO: fechas especiales en que no abren, formato 'AAAA-MM-DD'.
+   GOOGLE: pega aquí los datos de Google Ads para contar los toques en cada botón. Vacío = apagado. */
+const CERRADO = ['2026-12-25'];
+const GOOGLE = { id: '', whatsapp: '', call: '', directions: '' };
+
+(function () {
+  const n = new Date(Date.now() - 7 * 3600e3);            // Nogales, Sonora: UTC-7 todo el año
+  const iso = d => d.toISOString().slice(0, 10), DAY = 864e5;
+  const open = d => ![1, 2].includes(d.getUTCDay()) && !CERRADO.includes(iso(d));
+  const m = n.getUTCHours() * 60 + n.getUTCMinutes(), el = document.getElementById('status');
+  let a, b;
+  if (open(n) && m >= 690 && m < 1320) { a = 'Abierto ahora'; b = 'Hasta las 10:00 pm'; }
+  else {
+    let k = open(n) && m < 690 ? 0 : 1;
+    while (k < 60 && !open(new Date(+n + k * DAY))) k++;
+    const d = new Date(+n + k * DAY);
+    a = 'Cerrado ahora';
+    b = 'Abrimos ' + (k === 0 ? 'hoy' : k === 1 ? 'mañana' : k < 7 ? 'el ' + ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getUTCDay()] : 'el ' + d.getUTCDate() + '/' + (d.getUTCMonth() + 1)) + ', 11:30 am';
+  }
+  el.innerHTML = a + '<small>' + b + '</small>';
+})();
+
+if (GOOGLE.id) {
+  const s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE.id; document.head.append(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GOOGLE.id);
+  document.addEventListener('click', e => {
+    const l = e.target.closest('[data-t]'), label = l && GOOGLE[l.dataset.t];
+    if (label) gtag('event', 'conversion', { send_to: GOOGLE.id + '/' + label, transport_type: 'beacon' });
+  });
+}
+</script>
+</body></html>

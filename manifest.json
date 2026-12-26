@@ -2,17 +2,19 @@
   "name": "Muñoz Burger",
   "short_name": "Muñoz",
   "id": "/?app=munoz_burger",
-  "description": "Hamburguesas a la antigua en Nogales, Sonora. Carne molida fresca, nunca congelada. Lun–Dom 1pm–9pm.",
+  "description": "Smash burgers prensadas al momento en Nogales, Sonora. Miércoles a domingo, 11:30 am a 10:00 pm.",
   "lang": "es-MX",
-  "start_url": "/?utm_source=pwa",
+  "start_url": "/",
   "scope": "/",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "portrait",
   "theme_color": "#B31942",
   "background_color": "#0A3161",
   "dir": "ltr",
-  "categories": ["food", "business"],
-
+  "categories": [
+    "food",
+    "business"
+  ],
   "icons": [
     {
       "src": "/assets/images/logo/android-chrome-192x192.png",
@@ -27,7 +29,6 @@
       "purpose": "any maskable"
     }
   ],
-
   "shortcuts": [
     {
       "name": "Menú",
@@ -35,14 +36,9 @@
     },
     {
       "name": "Ubicación",
-      "url": "/#location"
-    },
-    {
-      "name": "Contacto",
-      "url": "/#contacto"
+      "url": "/#visitanos"
     }
   ],
-
   "related_applications": [],
   "prefer_related_applications": false
 }
