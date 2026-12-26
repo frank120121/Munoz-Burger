@@ -105,10 +105,10 @@ const PRODUCTOS = {
   original1: { n: 'Hamburguesa Original', p: 120, e: 1, solo: 1, q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza.' },
   jalapeno1: { n: 'Hamburguesa Jalapeño', p: 120, e: 1, solo: 1, q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo.' },
   papas:     { n: 'Papas',  p: 50, f: 1, solo: 1, d: 'Sencillas, Con Todo o Cheese Fries.' },
-  bebida:    { n: 'Bebida', p: 50, b: 1, solo: 1, d: 'Limonadas y té helado.' }
+  bebida:    { n: 'Bebida', p: 50, b: 1, solo: 1, d: 'Limonadas, té helado o refresco.' }
 };
-const BEBIDAS = ['Classic Lemonade', 'Strawberry Lemonade', 'Blackberry Lemonade', 'Blue Raspberry Lemonade', 'Pink Lemonade', 'Cold Brew Iced Tea', '50/50'];
-const MINERAL = 10, SIN_MINERAL = [5];   // el Cold Brew Iced Tea no lleva mineral
+const BEBIDAS = ['Classic Lemonade', 'Strawberry Lemonade', 'Blackberry Lemonade', 'Blue Raspberry Lemonade', 'Pink Lemonade', 'Cold Brew Iced Tea', '50/50', 'Coca-Cola', 'Coca Zero'];
+const MINERAL = 10, SIN_MINERAL = [5, 7, 8];   // el Cold Brew Iced Tea y los refrescos no llevan mineral
 const PAPAS = [['Papas sencillas', 0], ['Papas Con Todo', 20], ['Cheese Fries', 20]];
 const EXTRAS = [['Carne', 30], ['Queso', 10], ['Pepinillos', 10], ['Jalapeño', 10], ['Onion Smash', 10], ['Verdura', 10]];
 const VASOS = [['Vaso de queso', 20], ['Vaso de aderezo', 20], ['Vaso de ranch', 20]];
@@ -120,7 +120,7 @@ let items = [], sides = VASOS.map(() => 0), tried = false;
 const contar = () => gtag('event', 'conversion', { send_to: ETIQUETA, value: 1, currency: 'MXN', transport_type: 'beacon' });
 const price = i => PRODUCTOS[i.k].p + (i.m ? MINERAL : 0) + PAPAS[i.f][1] + i.x.reduce((s, e) => s + EXTRAS[e][1], 0);
 const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q, k) => s + q * VASOS[k][1], 0);
-const nuevo = k => ({ k, d: -1, m: false, f: 0, x: [], s: [], c: '' });
+const nuevo = k => ({ k, d: -1, m: false, h: false, f: 0, x: [], s: [], c: '' });
 
 $('status').innerHTML = H.estado().join('<small>') + '</small>';
 if (!H.abierto()) { $('closed').hidden = false; $('closed').textContent = 'Ahorita estamos cerrados. ' + H.estado()[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.'; }
@@ -147,7 +147,7 @@ function draw() {
     const p = PRODUCTOS[i.k], miss = tried && falta(i);
     return `<article class="item${miss ? ' miss' : ''}" data-n="${n}"><div class="top"><h3>${p.n}</h3><b>${pesos(price(i))}</b></div>
 ${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${BEBIDAS.map((b, x) => `<option value="${x}"${x === i.d ? ' selected' : ''}>${b}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
-${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}><span>Con mineral</span><em>+${pesos(MINERAL)}</em></label>`}</div>` : ''}
+${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}><span>Con mineral</span><em>+${pesos(MINERAL)}</em></label>`}<label class="opt"><input type="checkbox" data-f="h"${i.h ? ' checked' : ''}><span>Sin hielo</span></label></div>` : ''}
 ${p.f ? `<fieldset class="f"><legend>Papas</legend>${PAPAS.map(([t, c], x) => `<label class="opt"><input type="radio" name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}><span>${t}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
 ${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${i.x.length + i.s.length ? ' (' + (i.x.length + i.s.length) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.map((t, x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="s"${i.s.includes(x) ? ' checked' : ''}><span>Sin ${t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : '<fieldset class="f"><legend>Agregar</legend>' + EXTRAS.map(([t, c], x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="x"${i.x.includes(x) ? ' checked' : ''}><span>Extra ${t.toLowerCase()}</span><em>+${pesos(c)}</em></label>`).join('') + '</fieldset>'}
 <div class="f"><label for="c${n}">Otro cambio</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>`}
@@ -172,7 +172,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = +e.target.value;
   const det = c.querySelector('details'); i.open = !!det && det.open;
-  if (f === 'd' || f === 'f') i[f] = v; if (SIN_MINERAL.includes(i.d)) i.m = false; if (f === 'm') i.m = e.target.checked;
+  if (f === 'd' || f === 'f') i[f] = v; if (SIN_MINERAL.includes(i.d)) i.m = false; if (f === 'm') i.m = e.target.checked; if (f === 'h') i.h = e.target.checked;
   if (f === 's') i.s = e.target.checked ? [...i.s, v].sort() : i.s.filter(y => y !== v);
   if (f === 'x') i.x = e.target.checked ? [...i.x, v].sort() : i.x.filter(y => y !== v);
   redraw(`[data-n="${n}"] [data-f="${f}"]` + (f === 'f' || f === 'x' || f === 's' ? `[value="${v}"]` : ''));
@@ -181,7 +181,10 @@ document.addEventListener('input', e => { if (e.target.dataset.f === 'c') items[
 
 function mensaje() {
   const g = new Map();
-  items.forEach(i => { const p = PRODUCTOS[i.k], l = []; if (p.f) l.push(PAPAS[i.f][0]); if (p.b) l.push(BEBIDAS[i.d] + (i.m ? ' con mineral' : '')); if (i.s.length) l.push('Sin ' + i.s.map(e => p.q[e]).join(', sin ')); if (i.x.length) l.push('Extra: ' + i.x.map(e => EXTRAS[e][0].toLowerCase()).join(', ')); if (i.c.trim()) l.push('Otro cambio: ' + i.c.trim());
+  items.forEach(i => { const p = PRODUCTOS[i.k], l = [];
+    // primero lo de la hamburguesa, luego papas y bebida
+    if (i.s.length) l.push('Sin ' + i.s.map(e => p.q[e]).join(', sin ')); if (i.x.length) l.push('Extra: ' + i.x.map(e => EXTRAS[e][0].toLowerCase()).join(', ')); if (i.c.trim()) l.push('Otro cambio: ' + i.c.trim());
+    if (p.f) l.push(PAPAS[i.f][0]); if (p.b) l.push(BEBIDAS[i.d] + (i.m ? ' con mineral' : '') + (i.h ? ', sin hielo' : ''));
     const k = i.k + '|' + l.join('|'), o = g.get(k) || { q: 0, i, l }; o.q++; g.set(k, o); });
   const out = ['*PEDIDO PARA RECOGER*', 'Nombre: ' + $('name').value.trim(), ''];
   for (const { q, i, l } of g.values()) out.push(`*${q} ${PRODUCTOS[i.k].n}* ${pesos(q * price(i))}`, ...l.map(x => '• ' + x), '');
