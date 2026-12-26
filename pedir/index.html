@@ -49,20 +49,21 @@ h2{font-size:25px;font-weight:800;line-height:1.2;color:var(--navy);margin:44px 
 .top h3{font-size:20px;font-weight:800;color:var(--navy);line-height:1.25}
 .top b{color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums}
 .f{margin-top:16px;border:0;padding:0;min-width:0}
-.f>label:not(.opt),.f legend,.lab{display:block;font-weight:700;margin-bottom:6px;padding:0}
+.f>label:not(.opt):not(.triple),.f legend,.lab{display:block;font-weight:700;margin-bottom:6px;padding:0}
 select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.500px solid #8492A8;border-radius:4px;background:#fff;font-size:17px}
 .miss select.need,input.need{border:2px solid var(--red)}
 .err{color:var(--red);font-weight:700;margin-top:6px}
 .opt{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;line-height:1.35;font-weight:500}
 .opt input{width:22px;height:22px;flex:none;accent-color:var(--red)}
 .opt span{flex:1}.opt em{font-style:normal;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
-.pop{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;margin-left:4px}.all{grid-column:1/-1}
+.all{grid-column:1/-1}
 .add:disabled{background:var(--soft);color:var(--ink);cursor:default}.off{cursor:default}.off span{color:#5A667A}.off input{opacity:.5}.hoy{margin:14px 0;padding:10px 12px;background:var(--soft);border-left:4px solid var(--navy);font-weight:600;font-size:16px}
 .step button:disabled{opacity:.35;cursor:default}
 .salsa{margin:-4px 0 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 details{margin-top:12px;border-top:1px solid var(--rule)}.sep{margin:0;border:0}.sep .menu{border-top:1px solid var(--rule);margin-bottom:16px}.sep summary{font-size:15px;font-weight:500;color:var(--ink);width:fit-content}
-.triple{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;background:var(--soft);border:2px solid var(--navy);border-radius:4px;cursor:pointer;line-height:1.35}.triple input{width:24px;height:24px;flex:none;accent-color:var(--red)}.triple span{flex:1;font-size:15.500px}.triple b{display:block;font-size:18px;font-weight:800;color:var(--navy);line-height:1.25}.triple em{font-style:normal;font-weight:800;color:var(--navy)}.triple:has(:checked){background:var(--navy);color:#fff}.triple:has(:checked) b,.triple:has(:checked) em{color:#fff}.triple.off{border-color:var(--rule)}
+.triple{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;background:var(--soft);border:2px solid var(--navy);border-radius:4px;cursor:pointer;line-height:1.35}.triple input{width:24px;height:24px;flex:none;accent-color:var(--red)}.triple span{flex:1;font-size:15.500px}.triple b{display:block;font-size:18px;font-weight:800;color:var(--navy);line-height:1.25}.triple em{font-style:normal;font-weight:800;color:var(--navy)}.triple:not(.todo){border-color:var(--rule)}.todo{margin:4px 0 6px}.f legend.ask{font-size:19px;font-weight:800;color:var(--navy);line-height:1.25}
+.triple:has(:checked){border-color:var(--navy);background:var(--navy);color:#fff}.triple:has(:checked) b,.triple:has(:checked) em{color:#fff}.triple.off{border-color:var(--rule)}
 summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(--navy)}
 .acts{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
 .link{background:none;border:0;padding:0;min-height:44px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -134,7 +135,7 @@ const OPCIONES = {
 };
 const PAR = { lechuga: 'tomate', tomate: 'lechuga' };   // lechuga, tomate o las dos: un solo cargo
 const ORDEN_BEBIDAS = [0, 1, 3, 2, 5, 4, 6, 7, 8], ORDEN_PAPAS = [1, 0, 2], ORDEN_VASOS = [1, 0, 2];   // de lo más pedido a lo menos pedido
-const VASOS = [['Vaso de queso', 20, 'El queso de nuestras Cheese Fries.'], ['Vaso de aderezo', 20, 'El aderezo de nuestras Papas Con Todo.'], ['Vaso de ranch', 20, 'Cremoso y fresco.']];
+const VASOS = [['Vaso de queso', 20, 'El queso de nuestras Cheese Fries.'], ['Vaso de aderezo', 20, 'El mismo de la Muñoz, la Jalapeño y las Papas Con Todo.'], ['Vaso de ranch', 20, 'Cremoso y fresco.']];
 const TEL = '526313208279', ETIQUETA = 'AW-18483619743/dEe6CMbH89QdEJ_P1u1E';
 
 const $ = id => document.getElementById(id), H = HORARIO, KEY = 'munoz-pedido';
@@ -185,6 +186,7 @@ function hora() {
 }
 hora();
 
+const venta = i => PRODUCTOS[i.k].elige && !noPapa('Papas Con Todo');   // la misma pregunta que hacen en el mostrador
 const cambios = i => i.x.filter(e => e !== 'carne').length + i.s.length;   // la carne extra tiene su propio lugar
 function draw() {
   const has = items.length > 0; $('yours').hidden = $('bar').hidden = !has; $('total').textContent = pesos(total());
@@ -193,7 +195,7 @@ function draw() {
     return `<article class="item${miss ? ' miss' : ''}" data-n="${n}"><div class="top"><h3>${p.n}</h3><b>${pesos(price(i))}</b></div>${noHay(i.k) ? `<p class="err">Se agotó. Quítalo para mandar tu pedido.</p>` : `${i.av && i.av.length ? `<p class="err">Se agotó: ${i.av.join(', ')}. Revisa este pedido.</p>` : ''}${p.f && sinPapasHoy() ? `<p class="hoy">Hoy ya no hay papas. Va sin papas y cuesta ${pesos(SIN_PAPAS)} menos.</p>` : ''}${hoySin(i).length ? `<p class="hoy">Hoy no tenemos ${hoySin(i).join(', ')}. Va sin eso.</p>` : ''}`}
 ${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${ORDEN_BEBIDAS.map(x => `<option value="${x}"${x === i.d ? ' selected' : ''}${dis(no(BEBIDAS[x]))}>${BEBIDAS[x]}${no(BEBIDAS[x]) ? AG : ''}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
 ${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt${no('Agua mineral') ? ' off' : ''}"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}${dis(no('Agua mineral'))}><span>Con mineral${no('Agua mineral') ? AG : ''}</span><em>+${pesos(MINERAL)}</em></label>`}<label class="opt"><input type="checkbox" data-f="h"${i.h ? ' checked' : ''}><span>Sin hielo</span></label></div>` : ''}
-${p.f ? `<fieldset class="f"><legend>Papas</legend>${tried && sinPapas(i) ? `<p class="err">Elige tus papas.</p>` : ''}${ORDEN_PAPAS.map(x => [...PAPAS[x], x]).map(([t, c, x]) => `<label class="opt${noPapa(t) ? ' off' : ''}"><input type="radio"name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}${dis(noPapa(t))}><span>${t}${noPapa(t) ? AG : ''}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}${x === 1 && p.elige && !noPapa(t) ? ' <strong class="pop">Las más pedidas</strong>' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
+${p.f ? `<fieldset class="f"><legend${venta(i) ? ' class="ask">¿Tus papas van a ser Con Todo?' : '>Papas'}</legend>${tried && sinPapas(i) ? `<p class="err">Elige tus papas.</p>` : ''}${ORDEN_PAPAS.map(x => [...PAPAS[x], x]).map(([t, c, x]) => venta(i) && x === 1 ? `<label class="triple todo"><input type="radio" name="p${n}" value="1" data-f="f"${i.f === 1 ? ' checked' : ''}><span><b>Sí, Con Todo</b>Queso, aderezo y cebolla asada. <strong>Las más pedidas.</strong></span><em>+${pesos(c)}</em></label>` : `<label class="opt${noPapa(t) ? ' off' : ''}"><input type="radio"name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}${dis(noPapa(t))}><span>${venta(i) ? ['No, sencillas', '', 'Mejor Cheese Fries'][x] : t}${noPapa(t) ? AG : ''}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
 ${p.e ? `<label class="triple${noExtra('carne') ? ' off' : ''}"><input type="checkbox" value="carne" data-f="x"${i.x.includes('carne') ? ' checked' : ''}${dis(noExtra('carne'))}><span><b>¿Mucha hambre? Hazla triple</b>${noExtra('carne') ? 'Hoy ya no hay carne extra.' : 'Una carne más, 100% Sonorense y prensada al momento.'}</span><em>+${pesos(EXTRAS.carne[1])}</em></label>` : ''}
 ${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${cambios(i) ? ' (' + cambios(i) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.filter(t => !no(t)).map(t => `<label class="opt${t === SOLO ? ' all' : ''}"><input type="checkbox" value="${t}" data-f="s"${i.s.includes(t) ? ' checked' : ''}><span>${t === SOLO ? t : 'Sin ' + t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].filter(e => e !== 'carne').map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt${noExtra(e) ? ' off' : ''}"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}${dis(noExtra(e))}><span>${t[0].toUpperCase() + t.slice(1)}${noExtra(e) ? AG : ''}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
 <div class="f"><label for="c${n}">Otro cambio</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>`}
