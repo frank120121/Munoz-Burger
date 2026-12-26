@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18483619743"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18483619743');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haz tu pedido para llevar | Muñoz Burger Nogales</title>
+<meta name="description" content="Arma tu pedido de smash burgers, mira el total y mándalo por WhatsApp. Recoge en Av. Álvaro Obregón 4257, Nogales, en 20 a 30 minutos.">
+<link rel="canonical" href="https://munozburger.com/pedir/">
+<meta name="theme-color" content="#B31942">
+<link rel="icon" type="image/webp" href="/assets/images/logo/munoz-burger-logo-128.webp">
+<style>
+@font-face{font-family:Montserrat;src:url(/assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--red:#B31942;--navy:#0A3161;--ink:#1B2433;--rule:#D9DEE7;--soft:#F1F4F9}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Montserrat,Arial,sans-serif;color:var(--ink);background:#fff;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+button,select,input{font:inherit;color:inherit}
+ul{list-style:none;padding:0}img{display:block}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.wrap{max-width:720px;margin:auto;padding-inline:20px}
+header{border-bottom:3px solid var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+header img{width:72px;height:72px}
+.status{text-align:right;font-weight:700;color:var(--navy);line-height:1.35;font-size:16px}
+.status small{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+h1{font-size:clamp(32px,8vw,46px);font-weight:900;letter-spacing:-.025em;line-height:1.05;color:var(--navy);margin-top:30px}
+h2{font-size:25px;font-weight:800;line-height:1.2;color:var(--navy);margin:44px 0 12px}
+.sub{margin-top:10px}
+.closed{margin-top:18px;padding:14px 16px;background:var(--soft);border-left:4px solid var(--navy);font-weight:600}
+.again{margin-top:20px;width:100%;min-height:54px;padding:12px 18px;font-weight:700;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:4px;cursor:pointer}
+.menu{border-top:3px solid var(--navy)}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.menu h3{font-size:19px;font-weight:800;color:var(--navy);line-height:1.25}
+.menu p{font-size:15.500px;line-height:1.4}
+.add{min-width:104px;min-height:48px;padding:8px 14px;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:4px;cursor:pointer}
+.add:hover,.send:hover{background:var(--navy)}
+.item{border:2px solid var(--navy);border-radius:4px;padding:16px;margin-top:14px}
+.item.miss{border-color:var(--red)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.top h3{font-size:20px;font-weight:800;color:var(--navy);line-height:1.25}
+.top b{color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums}
+.f{margin-top:16px;border:0;padding:0;min-width:0}
+.f>label:not(.opt),.f legend,.lab{display:block;font-weight:700;margin-bottom:6px;padding:0}
+select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.500px solid #8492A8;border-radius:4px;background:#fff;font-size:17px}
+.miss select.need,input.need{border:2px solid var(--red)}
+.err{color:var(--red);font-weight:700;margin-top:6px}
+.opt{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;line-height:1.35;font-weight:500}
+.opt input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+.opt span{flex:1}.opt em{font-style:normal;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+details{margin-top:12px;border-top:1px solid var(--rule)}
+summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(--navy)}
+.acts{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
+.link{background:none;border:0;padding:0;min-height:44px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:46px;height:46px;font-size:22px;font-weight:700;line-height:1;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer}
+.step output{min-width:30px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.note{font-size:16px;margin-top:8px}
+.chat{margin:36px 0 10px}.chat a{font-weight:700;color:var(--navy);text-underline-offset:4px}
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:3px solid var(--navy);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar .wrap{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.tot{line-height:1.2;color:var(--navy);font-size:15px;font-weight:600}.tot b{display:block;font-size:25px;font-weight:900;font-variant-numeric:tabular-nums}
+.send{min-height:58px;padding:10px 14px;font-weight:800;font-size:17px;line-height:1.2;color:#fff;background:var(--red);border:0;border-radius:4px;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/" aria-label="Muñoz Burger, página principal"><img src="/assets/images/logo/munoz-burger-logo-300.webp" alt="Muñoz Burger" width="300" height="300"></a><p class="status" id="status"></p></div></header>
+<main class="wrap">
+<h1>Haz tu pedido</h1>
+<p class="sub">Elige, revisa el total y mándalo por WhatsApp. Lo recoges en Av. Álvaro Obregón 4257, Nuevo Nogales.</p>
+<p class="closed" id="closed" hidden></p>
+<button class="again" id="again" type="button" hidden>Repetir mi último pedido</button>
+<h2>¿Qué te preparamos?</h2>
+<ul class="menu" id="menu"></ul>
+<section id="yours" hidden><h2>Tu pedido</h2><div id="items"></div>
+<h2>¿Salsas aparte?</h2><ul class="menu" id="sides"></ul>
+<h2>Para recoger</h2>
+<div class="f"><label for="name">¿A nombre de quién?</label><input type="text" id="name" autocomplete="given-name" maxlength="40"><p class="err" id="nameErr" hidden>Escribe tu nombre para identificar tu pedido.</p></div>
+<div class="f"><label for="time">¿A qué hora?</label><select id="time"></select></div>
+<div class="f"><label for="extra">¿Algo más? (opcional)</label><input type="text" id="extra" maxlength="160"></div>
+</section>
+<p class="chat">¿Tienes una pregunta? <a data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20tengo%20una%20pregunta">Escríbenos por WhatsApp</a></p>
+</main>
+<div class="bar" id="bar" hidden><div class="wrap"><p class="tot" aria-live="polite">Total<b id="total">$0</b></p><button class="send" id="send" type="button">Mandar por WhatsApp</button></div></div>
+<script src="/assets/js/horario.js"></script>
+<script>
+/* Menú y precios. Si cambian aquí, cambia también la página principal. */
+const PRODUCTOS = {
+  munoz:    { n: 'Combo Muñoz',    p: 220, d: 'Lechuga, tomate, cebolla y aderezo' },
+  original: { n: 'Combo Original', p: 220, d: 'Cebolla, pepinillos, ketchup y mostaza' },
+  jalapeno: { n: 'Combo Jalapeño', p: 220, d: 'Jalapeño, cebolla y aderezo' },
+  kids:     { n: 'Kids Meal',      p: 190, d: 'Solo pan, una carne y queso' }
+};
+const BEBIDAS = ['Classic Lemonade', 'Strawberry Lemonade', 'Blackberry Lemonade', 'Blue Raspberry Lemonade', 'Pink Lemonade', 'Cold Brew Iced Tea', '50/50'];
+const MINERAL = 10, SIN_MINERAL = [5];   // el Cold Brew Iced Tea no lleva mineral
+const PAPAS = [['Papas normales', 0], ['Papas Con Todo', 20], ['Cheese Fries', 20]];
+const EXTRAS = [['Carne', 30], ['Queso', 10], ['Pepinillos', 10], ['Jalapeño', 10], ['Onion Smash', 10], ['Verdura', 10]];
+const VASOS = [['Vaso de queso', 20], ['Vaso de aderezo', 20], ['Vaso de ranch', 20]];
+const TEL = '526313208279', ETIQUETA = 'AW-18483619743/dEe6CMbH89QdEJ_P1u1E';
+
+const $ = id => document.getElementById(id), H = HORARIO, KEY = 'munoz-pedido';
+const pesos = n => '$' + n.toLocaleString('es-MX');
+let items = [], sides = VASOS.map(() => 0), tried = false;
+const contar = () => gtag('event', 'conversion', { send_to: ETIQUETA, value: 1, currency: 'MXN', transport_type: 'beacon' });
+const price = i => PRODUCTOS[i.k].p + (i.m ? MINERAL : 0) + PAPAS[i.f][1] + i.x.reduce((s, e) => s + EXTRAS[e][1], 0);
+const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q, k) => s + q * VASOS[k][1], 0);
+const nuevo = k => ({ k, d: -1, m: false, f: 0, x: [], c: '' });
+
+$('status').innerHTML = H.estado().join('<small>') + '</small>';
+if (!H.abierto()) { $('closed').hidden = false; $('closed').textContent = 'Ahorita estamos cerrados. ' + H.estado()[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.'; }
+else if (H.min(H.ahora()) >= H.CIERRA - 30) { $('closed').hidden = false; $('closed').textContent = 'Ya casi cerramos por hoy. Para ver si alcanzamos a preparar tu pedido, llámanos al 631 320 8279.'; }
+
+$('menu').innerHTML = Object.entries(PRODUCTOS).map(([k, p]) => `<li><div><h3>${p.n}, ${pesos(p.p)}</h3><p>${p.d}. Con papas y bebida.</p></div><button class="add" type="button" data-add="${k}" aria-label="Agregar ${p.n}">Agregar</button></li>`).join('');
+
+function hora() {
+  const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), o = [], f = t => { const h = Math.floor(t / 60), q = String(t % 60).padStart(2, '0'); return (h > 12 ? h - 12 : h) + ':' + q + (h >= 12 ? ' pm' : ' am'); };
+  if (H.abierto() && m < H.CIERRA - 30) o.push('Lo antes posible (20 a 30 minutos)');
+  const hoy = ok && m < H.CIERRA - 45;
+  let t = hoy ? Math.max(H.ABRE + 30, Math.ceil((m + 30) / 15) * 15) : H.ABRE + 30;
+  const dia = hoy ? 'Hoy' : H.proximo(false).texto.replace(/^./, c => c.toUpperCase());
+  for (; t <= H.CIERRA - 15; t += 15) o.push(dia + ' a las ' + f(t));
+  $('time').innerHTML = o.map(x => `<option>${x}</option>`).join('');
+}
+hora();
+
+function draw() {
+  const has = items.length > 0; $('yours').hidden = $('bar').hidden = !has; $('total').textContent = pesos(total());
+  $('items').innerHTML = items.map((i, n) => {
+    const p = PRODUCTOS[i.k], miss = tried && i.d < 0;
+    return `<article class="item${miss ? ' miss' : ''}" data-n="${n}"><div class="top"><h3>${p.n}</h3><b>${pesos(price(i))}</b></div>
+<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${BEBIDAS.map((b, x) => `<option value="${x}"${x === i.d ? ' selected' : ''}>${b}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida de este combo.</p>` : ''}
+${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}><span>Con mineral</span><em>+${pesos(MINERAL)}</em></label>`}</div>
+<fieldset class="f"><legend>Papas</legend>${PAPAS.map(([t, c], x) => `<label class="opt"><input type="radio" name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}><span>${t}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>
+<details${i.open ? ' open' : ''}><summary>Extras y cambios${i.x.length ? ' (' + i.x.length + ')' : ''}</summary>${i.k === 'kids' ? '' : EXTRAS.map(([t, c], x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="x"${i.x.includes(x) ? ' checked' : ''}><span>Extra ${t.toLowerCase()}</span><em>+${pesos(c)}</em></label>`).join('')}
+<div class="f"><label for="c${n}">Cambios (por ejemplo, sin cebolla)</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>
+<div class="acts"><button class="link" type="button" data-dup>Agregar otro igual</button><button class="link" type="button" data-del>Quitar</button></div></article>`;
+  }).join('');
+  items.forEach((i, n) => $('c' + n).value = i.c);
+  $('sides').innerHTML = VASOS.map(([t, c], k) => `<li><h3>${t}, ${pesos(c)}</h3><div class="step"><button type="button" data-side="${k}" data-by="-1" aria-label="Quitar ${t}">−</button><output>${sides[k]}</output><button type="button" data-side="${k}" data-by="1" aria-label="Agregar ${t}">+</button></div></li>`).join('');
+}
+function redraw(sel) { draw(); const e = sel && document.querySelector(sel); if (e) e.focus({ preventScroll: true }); }
+const see = e => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+function agregar(k) { items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); $('d' + (items.length - 1)).focus({ preventScroll: true }); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return;
+  if (b.dataset.t) return contar();
+  if (b.dataset.add) return agregar(b.dataset.add);
+  if (b.dataset.side) { const k = +b.dataset.side; sides[k] = Math.min(20, Math.max(0, sides[k] + +b.dataset.by)); return redraw(`[data-side="${k}"][data-by="${b.dataset.by}"]`); }
+  const c = b.closest('.item'); if (!c) return; const n = +c.dataset.n;
+  if ('dup' in b.dataset) { items.splice(n + 1, 0, { ...items[n], x: [...items[n].x], open: false }); redraw(`[data-n="${n + 1}"] [data-dup]`); }
+  if ('del' in b.dataset) { items.splice(n, 1); redraw('[data-add]'); }
+});
+document.addEventListener('change', e => {
+  const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = +e.target.value;
+  i.open = c.querySelector('details').open;
+  if (f === 'd' || f === 'f') i[f] = v; if (SIN_MINERAL.includes(i.d)) i.m = false; if (f === 'm') i.m = e.target.checked;
+  if (f === 'x') i.x = e.target.checked ? [...i.x, v].sort() : i.x.filter(y => y !== v);
+  redraw(`[data-n="${n}"] [data-f="${f}"]` + (f === 'f' || f === 'x' ? `[value="${v}"]` : ''));
+});
+document.addEventListener('input', e => { if (e.target.dataset.f === 'c') items[+e.target.closest('.item').dataset.n].c = e.target.value; if (e.target.id === 'name' && e.target.value.trim()) { $('nameErr').hidden = true; e.target.classList.remove('need'); } });
+
+function mensaje() {
+  const g = new Map();
+  items.forEach(i => { const l = [PAPAS[i.f][0], BEBIDAS[i.d] + (i.m ? ' con mineral' : '')]; if (i.x.length) l.push('Extra: ' + i.x.map(e => EXTRAS[e][0].toLowerCase()).join(', ')); if (i.c.trim()) l.push('Cambios: ' + i.c.trim());
+    const k = i.k + '|' + l.join('|'), o = g.get(k) || { q: 0, i, l }; o.q++; g.set(k, o); });
+  const out = ['*PEDIDO PARA RECOGER*', 'Nombre: ' + $('name').value.trim(), ''];
+  for (const { q, i, l } of g.values()) out.push(`*${q} ${PRODUCTOS[i.k].n}* ${pesos(q * price(i))}`, ...l.map(x => '• ' + x), '');
+  const v = VASOS.map(([t, c], k) => sides[k] ? `${sides[k]} ${t} ${pesos(sides[k] * c)}` : '').filter(Boolean); if (v.length) out.push(...v, '');
+  if ($('extra').value.trim()) out.push('Nota: ' + $('extra').value.trim());
+  out.push('Hora: ' + $('time').value, `*Total: ${pesos(total())}*`);
+  return out.join('\n');
+}
+$('send').addEventListener('click', () => {
+  tried = true; const bad = items.findIndex(i => i.d < 0);
+  if (bad >= 0) { draw(); see($('d' + bad)); return $('d' + bad).focus({ preventScroll: true }); }
+  if (!$('name').value.trim()) { $('nameErr').hidden = false; $('name').classList.add('need'); see($('name')); return $('name').focus({ preventScroll: true }); }
+  try { localStorage.setItem(KEY, JSON.stringify({ items: items.map(({ open, ...i }) => i), sides, name: $('name').value.trim() })); } catch (e) {}
+  contar(); location.href = 'https://api.whatsapp.com/send/?phone=' + TEL + '&text=' + encodeURIComponent(mensaje());
+});
+
+let last = null; try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (last && Array.isArray(last.items) && last.items.length && last.items.every(i => PRODUCTOS[i.k] && PAPAS[i.f] && BEBIDAS[i.d] && Array.isArray(i.x) && i.x.every(e => EXTRAS[e]))) {
+  $('name').value = last.name || ''; $('again').hidden = false;
+  $('again').onclick = () => { items = last.items.map(i => ({ ...i, c: i.c || '', x: [...i.x] })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
+}
+const c = new URLSearchParams(location.search).get('c'); if (PRODUCTOS[c]) { items.push(nuevo(c)); draw(); $('yours').scrollIntoView({ block: 'start' }); }
+</script>
+</body>
+</html>
