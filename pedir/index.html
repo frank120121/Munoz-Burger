@@ -208,9 +208,12 @@ ${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Qu
   $('salsaD').textContent = !f.length ? 'Un vaso para que cada mordida lleve más salsa.' : simple && !no('Vaso de queso') ? 'Unas papas sencillas y un vaso de queso: no necesitas más.' : 'Un vaso para que ninguna papa se quede sin salsa.';
   $('sides').innerHTML = ORDEN_VASOS.map(k => [...VASOS[k], k]).map(([t, c, d, k]) => `<li><div><h3>${t}, ${pesos(c)}${no(t) ? AG : ''}</h3><p>${d}</p></div><div class="step"><button type="button" data-side="${k}" data-by="-1" aria-label="Quitar ${t}">−</button><output>${sides[k]}</output><button type="button" data-side="${k}" data-by="1" aria-label="Agregar ${t}"${dis(no(t))}>+</button></div></li>`).join('');
 }
-function redraw(sel) { draw(); const e = sel && document.querySelector(sel); if (e) e.focus({ preventScroll: true }); }
+// En iPhone, poner el foco en un menú lo abre solo. En pantallas táctiles no se enfocan los menús.
+const TACTIL = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+const enfocar = e => { if (e && !(TACTIL && e.tagName === 'SELECT')) e.focus({ preventScroll: true }); };
+function redraw(sel) { draw(); enfocar(sel && document.querySelector(sel)); }
 const see = e => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-function agregar(k) { items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); const d = $('d' + (items.length - 1)); if (d) d.focus({ preventScroll: true }); }
+function agregar(k) { items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); enfocar($('d' + (items.length - 1))); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
@@ -252,7 +255,7 @@ function mensaje() {
 $('send').addEventListener('click', () => {
   tried = true; const fin = items.findIndex(i => noHay(i.k)); if (fin >= 0) { redraw(`[data-n="${fin}"] [data-del]`); return see(document.querySelector(`[data-n="${fin}"]`)); }
   const bad = items.findIndex(falta);
-  if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return e.focus({ preventScroll: true }); }
+  if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return enfocar(e); }
   if (!$('name').value.trim()) { $('nameErr').hidden = false; $('name').classList.add('need'); see($('name')); return $('name').focus({ preventScroll: true }); }
   try { localStorage.setItem(KEY, JSON.stringify({ items: items.map(({ open, av, ...i }) => i), sides, name: $('name').value.trim() })); } catch (e) {}
   contar(); META.contacto(); location.href = 'https://api.whatsapp.com/send/?phone=' + TEL + '&text=' + encodeURIComponent(mensaje());
@@ -270,7 +273,7 @@ const c = new URLSearchParams(location.search).get('c'); if (PRODUCTOS[c]) { ite
 AGOTADO.empezar(() => {   // cambió la hoja: actualiza sin perder lo que la persona está haciendo
   document.querySelectorAll('.item').forEach(e => { const d = e.querySelector('details'); if (d) items[+e.dataset.n].open = d.open; });
   const a = document.activeElement, id = a && a.closest('.item') ? a.id : '', p = id && a.type === 'text' ? a.selectionStart : null;
-  ajustar(); menu(); draw(); const e = id && $(id); if (e) { e.focus({ preventScroll: true }); if (p != null) e.setSelectionRange(p, p); }
+  ajustar(); menu(); draw(); const e = id && $(id); if (e) { enfocar(e); if (p != null) e.setSelectionRange(p, p); }
 });
 </script>
 </body>
