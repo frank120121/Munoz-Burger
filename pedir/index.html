@@ -94,6 +94,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 </main>
 <div class="bar" id="bar" hidden><div class="wrap"><p class="tot" aria-live="polite">Total<b id="total">$0</b></p><button class="send" id="send" type="button">Mandar por WhatsApp</button></div></div>
 <script src="/assets/js/horario.js"></script>
+<script src="/assets/js/origen.js"></script>
 <script>
 /* Menú y precios. Si cambian aquí, cambia también la página principal. */
 const SOLO = 'Solo carne y queso';
@@ -204,7 +205,7 @@ function mensaje() {
   for (const { q, i, l } of g.values()) out.push(`*${q} ${PRODUCTOS[i.k].n}* ${pesos(q * price(i))}`, ...l.map(x => '• ' + x), '');
   const v = VASOS.map(([t, c], k) => sides[k] ? `${sides[k]} ${t} ${pesos(sides[k] * c)}` : '').filter(Boolean); if (v.length) out.push(...v, '');
   if ($('extra').value.trim()) out.push('Nota: ' + $('extra').value.trim());
-  out.push('Hora: ' + $('time').value, `*Total: ${pesos(total())}*`);
+  out.push('Hora: ' + $('time').value, `*Total: ${pesos(total())}*`); if (ORIGEN) out.push('Origen: ' + ORIGEN);
   return out.join('\n');
 }
 $('send').addEventListener('click', () => {
