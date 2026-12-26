@@ -97,20 +97,28 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 /* Menú y precios. Si cambian aquí, cambia también la página principal. */
 /* b: lleva bebida, f: lleva papas, e: acepta extras, q: lo que se puede quitar, solo: se pide por separado */
 const PRODUCTOS = {
-  munoz:    { n: 'Combo Muñoz',    p: 220, b: 1, f: 1, e: 1, q: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], d: 'Lechuga, tomate, cebolla y aderezo. Con papas y bebida.' },
-  original: { n: 'Combo Original', p: 220, b: 1, f: 1, e: 1, q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza. Con papas y bebida.' },
-  jalapeno: { n: 'Combo Jalapeño', p: 220, b: 1, f: 1, e: 1, q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo. Con papas y bebida.' },
+  munoz:    { n: 'Combo Muñoz',    p: 220, b: 1, f: 1, e: 'munoz', q: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], d: 'Lechuga, tomate, cebolla y aderezo. Con papas y bebida.' },
+  original: { n: 'Combo Original', p: 220, b: 1, f: 1, e: 'original', q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza. Con papas y bebida.' },
+  jalapeno: { n: 'Combo Jalapeño', p: 220, b: 1, f: 1, e: 'jalapeno', q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo. Con papas y bebida.' },
   kids:     { n: 'Kids Meal',      p: 190, b: 1, f: 1, q: ['queso'], d: 'Solo pan, una carne y queso. Con papas y bebida.' },
-  munoz1:    { n: 'Hamburguesa Muñoz',    p: 120, e: 1, solo: 1, q: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], d: 'Lechuga, tomate, cebolla y aderezo.' },
-  original1: { n: 'Hamburguesa Original', p: 120, e: 1, solo: 1, q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza.' },
-  jalapeno1: { n: 'Hamburguesa Jalapeño', p: 120, e: 1, solo: 1, q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo.' },
+  munoz1:    { n: 'Hamburguesa Muñoz',    p: 120, e: 'munoz', solo: 1, q: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], d: 'Lechuga, tomate, cebolla y aderezo.' },
+  original1: { n: 'Hamburguesa Original', p: 120, e: 'original', solo: 1, q: ['cebolla', 'pepinillos', 'ketchup', 'mostaza', 'queso'], d: 'Cebolla, pepinillos, ketchup y mostaza.' },
+  jalapeno1: { n: 'Hamburguesa Jalapeño', p: 120, e: 'jalapeno', solo: 1, q: ['jalapeño', 'cebolla', 'aderezo', 'queso'], d: 'Jalapeño, cebolla y aderezo.' },
   papas:     { n: 'Papas',  p: 50, f: 1, solo: 1, d: 'Sencillas, Con Todo o Cheese Fries.' },
   bebida:    { n: 'Bebida', p: 50, b: 1, solo: 1, d: 'Limonadas, té helado o refresco.' }
 };
 const BEBIDAS = ['Classic Lemonade', 'Strawberry Lemonade', 'Blackberry Lemonade', 'Blue Raspberry Lemonade', 'Pink Lemonade', 'Cold Brew Iced Tea', '50/50', 'Coca-Cola', 'Coca Zero'];
 const MINERAL = 10, SIN_MINERAL = [5, 7, 8];   // el Cold Brew Iced Tea y los refrescos no llevan mineral
 const PAPAS = [['Papas sencillas', 0], ['Papas Con Todo', 20], ['Cheese Fries', 20]];
-const EXTRAS = [['Carne', 30], ['Queso', 10], ['Pepinillos', 10], ['Jalapeño', 10], ['Onion Smash', 10], ['Verdura', 10]];
+const EXTRAS = { carne: ['carne', 30], queso: ['queso', 10], onion: ['onion smash', 10], verdura: ['verdura', 10], lechuga: ['lechuga', 10], tomate: ['tomate', 10],
+  aderezo: ['aderezo', 10], pepinillos: ['pepinillos', 10], jalapeno: ['jalapeño', 10], ketchup: ['ketchup', 0], mostaza: ['mostaza', 0] };
+// "mas": porción extra de lo que ya lleva o acepta. "add": lo que esa hamburguesa no lleva.
+const OPCIONES = {
+  munoz:    { add: ['pepinillos', 'jalapeno', 'ketchup', 'mostaza'], mas: ['carne', 'queso', 'verdura', 'aderezo', 'onion'] },
+  original: { add: ['lechuga', 'tomate', 'aderezo', 'jalapeno'], mas: ['carne', 'queso', 'pepinillos', 'onion'] },
+  jalapeno: { add: ['lechuga', 'tomate', 'pepinillos', 'ketchup', 'mostaza'], mas: ['carne', 'queso', 'jalapeno', 'aderezo', 'onion'] }
+};
+const PAR = { lechuga: 'tomate', tomate: 'lechuga' };   // lechuga, tomate o las dos: un solo cargo
 const VASOS = [['Vaso de queso', 20], ['Vaso de aderezo', 20], ['Vaso de ranch', 20]];
 const TEL = '526313208279', ETIQUETA = 'AW-18483619743/dEe6CMbH89QdEJ_P1u1E';
 
@@ -118,7 +126,7 @@ const $ = id => document.getElementById(id), H = HORARIO, KEY = 'munoz-pedido';
 const pesos = n => '$' + n.toLocaleString('es-MX');
 let items = [], sides = VASOS.map(() => 0), tried = false;
 const contar = () => gtag('event', 'conversion', { send_to: ETIQUETA, value: 1, currency: 'MXN', transport_type: 'beacon' });
-const price = i => PRODUCTOS[i.k].p + (i.m ? MINERAL : 0) + PAPAS[i.f][1] + i.x.reduce((s, e) => s + EXTRAS[e][1], 0);
+const price = i => PRODUCTOS[i.k].p + (i.m ? MINERAL : 0) + PAPAS[i.f][1] + i.x.reduce((s, e) => s + (e === 'tomate' && i.x.includes('lechuga') ? 0 : EXTRAS[e][1]), 0);
 const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q, k) => s + q * VASOS[k][1], 0);
 const nuevo = k => ({ k, d: -1, m: false, h: false, f: 0, x: [], s: [], c: '' });
 
@@ -149,7 +157,7 @@ function draw() {
 ${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${BEBIDAS.map((b, x) => `<option value="${x}"${x === i.d ? ' selected' : ''}>${b}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
 ${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}><span>Con mineral</span><em>+${pesos(MINERAL)}</em></label>`}<label class="opt"><input type="checkbox" data-f="h"${i.h ? ' checked' : ''}><span>Sin hielo</span></label></div>` : ''}
 ${p.f ? `<fieldset class="f"><legend>Papas</legend>${PAPAS.map(([t, c], x) => `<label class="opt"><input type="radio" name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}><span>${t}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
-${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${i.x.length + i.s.length ? ' (' + (i.x.length + i.s.length) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.map((t, x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="s"${i.s.includes(x) ? ' checked' : ''}><span>Sin ${t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : '<fieldset class="f"><legend>Agregar</legend>' + EXTRAS.map(([t, c], x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="x"${i.x.includes(x) ? ' checked' : ''}><span>Extra ${t.toLowerCase()}</span><em>+${pesos(c)}</em></label>`).join('') + '</fieldset>'}
+${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${i.x.length + i.s.length ? ' (' + (i.x.length + i.s.length) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.map((t, x) => `<label class="opt"><input type="checkbox" value="${x}" data-f="s"${i.s.includes(x) ? ' checked' : ''}><span>Sin ${t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}><span>${t[0].toUpperCase() + t.slice(1)}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
 <div class="f"><label for="c${n}">Otro cambio</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>`}
 <div class="acts"><button class="link" type="button" data-dup>Agregar otro igual</button><button class="link" type="button" data-del>Quitar</button></div></article>`;
   }).join('');
@@ -170,11 +178,14 @@ document.addEventListener('click', e => {
   if ('del' in b.dataset) { items.splice(n, 1); redraw('[data-add]'); }
 });
 document.addEventListener('change', e => {
-  const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = +e.target.value;
+  const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = f === 'x' ? e.target.value : +e.target.value, q = PRODUCTOS[i.k].q || [];
   const det = c.querySelector('details'); i.open = !!det && det.open;
   if (f === 'd' || f === 'f') i[f] = v; if (SIN_MINERAL.includes(i.d)) i.m = false; if (f === 'm') i.m = e.target.checked; if (f === 'h') i.h = e.target.checked;
   if (f === 's') i.s = e.target.checked ? [...i.s, v].sort() : i.s.filter(y => y !== v);
-  if (f === 'x') i.x = e.target.checked ? [...i.x, v].sort() : i.x.filter(y => y !== v);
+  if (f === 'x') i.x = e.target.checked ? [...i.x, v] : i.x.filter(y => y !== v);
+  // no se puede pedir "sin queso" y "extra queso" a la vez: gana lo último que tocaron
+  if (e.target.checked && f === 'x') i.s = i.s.filter(y => q[y] !== EXTRAS[v][0]);
+  if (e.target.checked && f === 's') i.x = i.x.filter(y => EXTRAS[y][0] !== q[v]);
   redraw(`[data-n="${n}"] [data-f="${f}"]` + (f === 'f' || f === 'x' || f === 's' ? `[value="${v}"]` : ''));
 });
 document.addEventListener('input', e => { if (e.target.dataset.f === 'c') items[+e.target.closest('.item').dataset.n].c = e.target.value; if (e.target.id === 'name' && e.target.value.trim()) { $('nameErr').hidden = true; e.target.classList.remove('need'); } });
@@ -183,7 +194,7 @@ function mensaje() {
   const g = new Map();
   items.forEach(i => { const p = PRODUCTOS[i.k], l = [];
     // primero lo de la hamburguesa, luego papas y bebida
-    if (i.s.length) l.push('Sin ' + i.s.map(e => p.q[e]).join(', sin ')); if (i.x.length) l.push('Extra: ' + i.x.map(e => EXTRAS[e][0].toLowerCase()).join(', ')); if (i.c.trim()) l.push('Otro cambio: ' + i.c.trim());
+    if (i.s.length) l.push('Sin ' + i.s.map(e => p.q[e]).join(', sin ')); if (p.e) for (const [h, g] of [['Agregar: ', 'add'], ['Extra: ', 'mas']]) { const t = OPCIONES[p.e][g].filter(e => i.x.includes(e)).map(e => EXTRAS[e][0]); if (t.length) l.push(h + t.join(', ')); } if (i.c.trim()) l.push('Otro cambio: ' + i.c.trim());
     if (p.f) l.push(PAPAS[i.f][0]); if (p.b) l.push(BEBIDAS[i.d] + (i.m ? ' con mineral' : '') + (i.h ? ', sin hielo' : ''));
     const k = i.k + '|' + l.join('|'), o = g.get(k) || { q: 0, i, l }; o.q++; g.set(k, o); });
   const out = ['*PEDIDO PARA RECOGER*', 'Nombre: ' + $('name').value.trim(), ''];
@@ -201,10 +212,12 @@ $('send').addEventListener('click', () => {
   contar(); location.href = 'https://api.whatsapp.com/send/?phone=' + TEL + '&text=' + encodeURIComponent(mensaje());
 });
 
+const VIEJOS = ['carne', 'queso', 'pepinillos', 'jalapeno', 'onion', 'verdura'];   // pedidos guardados con la versión anterior
+const vale = i => { const p = PRODUCTOS[i.k], o = p.e ? [...OPCIONES[p.e].add, ...OPCIONES[p.e].mas] : []; return i.x.map(e => typeof e === 'number' ? VIEJOS[e] : e).filter(e => o.includes(e)); };
 let last = null; try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-if (last && Array.isArray(last.items) && last.items.length && last.items.every(i => PRODUCTOS[i.k] && PAPAS[i.f] && !falta(i) && Array.isArray(i.x) && i.x.every(e => EXTRAS[e]))) {
+if (last && Array.isArray(last.items) && last.items.length && last.items.every(i => PRODUCTOS[i.k] && PAPAS[i.f] && !falta(i) && Array.isArray(i.x))) {
   $('name').value = last.name || ''; $('again').hidden = false;
-  $('again').onclick = () => { items = last.items.map(i => ({ ...i, c: i.c || '', x: [...i.x], s: (i.s || []).filter(e => (PRODUCTOS[i.k].q || [])[e]) })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
+  $('again').onclick = () => { items = last.items.map(i => ({ ...i, c: i.c || '', x: vale(i), s: (i.s || []).filter(e => (PRODUCTOS[i.k].q || [])[e]) })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
 }
 const c = new URLSearchParams(location.search).get('c'); if (PRODUCTOS[c]) { items.push(nuevo(c)); draw(); $('yours').scrollIntoView({ block: 'start' }); }
 </script>
