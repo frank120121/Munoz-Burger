@@ -6,6 +6,7 @@
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+try { if (localStorage.getItem('munoz-sin-anuncios')) gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); } catch (e) {}
 gtag('js', new Date());
 gtag('config', 'AW-18483619743');
 </script>
@@ -66,6 +67,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 .step output{min-width:30px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .note{font-size:16px;margin-top:8px}
 .chat{margin:36px 0 10px}.chat a{font-weight:700;color:var(--navy);text-underline-offset:4px}
+.priv{font-size:15px;line-height:1.5;margin-bottom:24px}.priv a{color:var(--navy);font-weight:700;text-underline-offset:4px}
 .bar{position:fixed;inset:auto 0 0;background:#fff;border-top:3px solid var(--navy);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
 .bar .wrap{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 .tot{line-height:1.2;color:var(--navy);font-size:15px;font-weight:600}.tot b{display:block;font-size:25px;font-weight:900;font-variant-numeric:tabular-nums}
@@ -91,10 +93,12 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <div class="f"><label for="extra">¿Algo más? (opcional)</label><input type="text" id="extra" maxlength="160"></div>
 </section>
 <p class="chat">¿Tienes una pregunta? <a data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20tengo%20una%20pregunta">Escríbenos por WhatsApp</a></p>
+<p class="priv">Muñoz Burger usa tu nombre y tu pedido para prepararlo. La página usa cookies de Google y Meta para medir y mostrar anuncios, y las puedes apagar. Detalles en el <a href="/privacidad/">aviso de privacidad</a>.</p>
 </main>
 <div class="bar" id="bar" hidden><div class="wrap"><p class="tot" aria-live="polite">Total<b id="total">$0</b></p><button class="send" id="send" type="button">Mandar por WhatsApp</button></div></div>
 <script src="/assets/js/horario.js"></script>
 <script src="/assets/js/origen.js"></script>
+<script src="/assets/js/meta.js"></script>
 <script>
 /* Menú y precios. Si cambian aquí, cambia también la página principal. */
 const SOLO = 'Solo carne y queso';
@@ -213,7 +217,7 @@ $('send').addEventListener('click', () => {
   if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return e.focus({ preventScroll: true }); }
   if (!$('name').value.trim()) { $('nameErr').hidden = false; $('name').classList.add('need'); see($('name')); return $('name').focus({ preventScroll: true }); }
   try { localStorage.setItem(KEY, JSON.stringify({ items: items.map(({ open, ...i }) => i), sides, name: $('name').value.trim() })); } catch (e) {}
-  contar(); location.href = 'https://api.whatsapp.com/send/?phone=' + TEL + '&text=' + encodeURIComponent(mensaje());
+  contar(); META.contacto(); location.href = 'https://api.whatsapp.com/send/?phone=' + TEL + '&text=' + encodeURIComponent(mensaje());
 });
 
 const VIEJOS = ['carne', 'queso', 'pepinillos', 'jalapeno', 'onion', 'verdura'];   // pedidos guardados con la versión anterior

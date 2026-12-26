@@ -6,6 +6,7 @@
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+try { if (localStorage.getItem('munoz-sin-anuncios')) gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); } catch (e) {}
 gtag('js', new Date());
 gtag('config', 'AW-18483619743');
 </script>
@@ -132,10 +133,11 @@ body{padding-bottom:0}.bar{display:none}header img{width:120px;height:120px}
 <div><table class="hours"><tr><th scope="row">Miércoles a domingo</th><td>11:30 am a 10:00 pm</td></tr><tr><th scope="row">Lunes y martes</th><td>Cerrado</td></tr></table><p class="note">Aceptamos tarjeta, efectivo y transferencia. Haz tu factura con el código QR de tu recibo.</p></div>
 </div></div></section>
 </main>
-<footer><div class="wrap"><p>Muñoz Burger, Nogales, Sonora</p><a href="https://instagram.com/munozburger">Instagram</a><a href="https://facebook.com/munozburger">Facebook</a><a href="https://tiktok.com/@munozburger">TikTok</a><a href="https://youtube.com/@munozburger">YouTube</a></div></footer>
+<footer><div class="wrap"><p>Muñoz Burger, Nogales, Sonora</p><a href="https://instagram.com/munozburger">Instagram</a><a href="https://facebook.com/munozburger">Facebook</a><a href="https://tiktok.com/@munozburger">TikTok</a><a href="https://youtube.com/@munozburger">YouTube</a><a href="/privacidad/">Aviso de privacidad</a></div></footer>
 <nav class="bar" aria-label="Contacto"><a class="main" href="/pedir/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Pedir</a><a data-t="call" href="tel:+526313208279"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2.500 10 8 7.800 10.200a13 13 0 0 0 6 6L16 14l5.500 3c0 2.500-2 4.500-4.500 4.500C9 21 3 15 2.500 7 2.500 4.500 4.500 2.500 7 2.500z"/></svg>Llamar</a><a data-t="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mu%C3%B1oz%20Burger%2C%20Av.%20%C3%81lvaro%20Obreg%C3%B3n%204257%2C%20Nogales%2C%20Sonora%2C%20M%C3%A9xico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></svg>Cómo llegar</a></nav>
 <script src="/assets/js/horario.js"></script>
 <script src="/assets/js/origen.js"></script>
+<script src="/assets/js/meta.js"></script>
 <script>
 /* Etiquetas de Google Ads para contar los toques en cada botón. Las fechas cerradas están en assets/js/horario.js */
 const GOOGLE = { id: 'AW-18483619743', whatsapp: 'dEe6CMbH89QdEJ_P1u1E', call: 'Ur1MCMnH89QdEJ_P1u1E', directions: 'EcEyCOW4-tQdEJ_P1u1E' };
