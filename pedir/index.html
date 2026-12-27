@@ -59,7 +59,7 @@ select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.50
 .all{grid-column:1/-1}
 .add:disabled{background:var(--soft);color:var(--ink);cursor:default}.off{cursor:default}.off span{color:#5A667A}.off input{opacity:.5}.hoy{margin:14px 0;padding:10px 12px;background:var(--soft);border-left:4px solid var(--navy);font-weight:600;font-size:16px}
 .step button:disabled{opacity:.35;cursor:default}
-.salsa{margin:-4px 0 14px}
+.salsa,.guia{margin:-4px 0 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 details{margin-top:12px;border-top:1px solid var(--rule)}.sep{margin:0;border:0}.sep .menu{border-top:1px solid var(--rule);margin-bottom:16px}.sep summary{font-size:15px;font-weight:500;color:var(--ink);width:fit-content}
 .triple{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;background:var(--soft);border:2px solid var(--navy);border-radius:4px;cursor:pointer;line-height:1.35}.triple input{width:24px;height:24px;flex:none;accent-color:var(--red)}.triple span{flex:1;font-size:15.500px}.triple b{display:block;font-size:18px;font-weight:800;color:var(--navy);line-height:1.25}.triple em{font-style:normal;font-weight:800;color:var(--navy)}.triple:not(.todo){border-color:var(--rule)}.todo{margin:4px 0 6px}.f legend.ask{font-size:19px;font-weight:800;color:var(--navy);line-height:1.25}
@@ -88,6 +88,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <p class="closed" id="closed" hidden></p>
 <button class="again" id="again" type="button" hidden>Repetir mi último pedido</button>
 <h2>¿Qué te preparamos?</h2>
+<p class="sub guia" id="guia"></p>
 <p class="hoy" id="sinpapas" hidden>Hoy ya no hay papas. Los combos van sin papas y cuestan $50 menos.</p>
 <ul class="menu" id="menu"></ul>
 <p class="err" id="aviso" role="status"></p>
@@ -172,7 +173,9 @@ function ajustar() {   // quita del pedido lo que se agotó y lo explica
   $('aviso').textContent = v.length ? 'Se agotó: ' + v.join(', ') + '. Lo quitamos de tu pedido.' : '';
 }
 const lista = solo => Object.entries(PRODUCTOS).filter(([, p]) => !!p.solo === solo).map(([k, p]) => `<li><div><h3>${p.n}, ${pesos(base(k))}</h3><p>${p.f && k !== 'papas' && sinPapasHoy() ? p.d.replace('Con papas y bebida', 'Con bebida, hoy sin papas') : p.d}</p></div>${noHay(k) ? `<button class="add" type="button" disabled aria-label="${p.n}, agotado">Agotado</button>` : `<button class="add" type="button" data-add="${k}" aria-label="Agregar ${p.n}">Agregar</button>`}</li>`).join('');
-const menu = () => { $('menu').innerHTML = lista(false); $('solo').innerHTML = lista(true); $('sinpapas').hidden = !sinPapasHoy(); }; menu();
+const menu = () => { $('menu').innerHTML = lista(false); $('solo').innerHTML = lista(true); $('sinpapas').hidden = !sinPapasHoy();
+  const h = [['Papas Con Todo', 'Con Todo'], ['Papas sencillas', 'sencillas'], ['Cheese Fries', 'Cheese Fries']].filter(([t]) => !noPapa(t)).map(([, t]) => t);   // dice desde el principio qué papas hay
+  $('guia').hidden = h.length < 2; $('guia').innerHTML = 'Agrega tu combo y elige tus papas: ' + h.slice(0, -1).map(t => `<strong>${t}</strong>`).join(', ') + ` o <strong>${h[h.length - 1]}</strong>.`; }; menu();
 const sinPapas = i => PRODUCTOS[i.k].f && i.f < 0 && !sinPapasHoy(), sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i), AG = ' (agotado)', dis = x => x ? ' disabled' : '';
 
 function hora() {
