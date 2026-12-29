@@ -35,7 +35,7 @@ header img{width:72px;height:72px}
 h1{font-size:clamp(32px,8vw,46px);font-weight:900;letter-spacing:-.025em;line-height:1.05;color:var(--navy);margin-top:30px}
 h2{font-size:25px;font-weight:800;line-height:1.2;color:var(--navy);margin:44px 0 12px}
 .sub{margin-top:10px}
-.closed{margin-top:18px;padding:14px 16px;background:var(--soft);border-left:4px solid var(--navy);font-weight:600}
+.closed{margin-top:18px;padding:14px 16px;background:var(--soft);border-left:4px solid var(--navy);font-weight:600}.closed a{padding:12px 0;color:var(--navy);font-weight:800;text-underline-offset:4px;white-space:nowrap}
 .ya{margin-top:20px;padding:16px;background:var(--soft);border:2px solid var(--navy);border-radius:4px}.ya h2{margin:0;padding:0;border:0;font-size:21px}.ya p{margin:6px 0 0}.ya .send{width:100%;margin-top:14px}.acts2{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
 .again{margin-top:20px;width:100%;min-height:54px;padding:12px 18px;font-weight:700;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:4px;cursor:pointer}
 .menu{border-top:3px solid var(--navy)}
@@ -161,15 +161,16 @@ const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q
 const nuevo = k => ({ k, d: -1, m: false, h: false, f: PRODUCTOS[k].elige || sinPapasHoy() ? -1 : 0, x: [], s: [], c: '' });
 
 /* La cocina puede pausar los pedidos, cambiar la espera o cerrar temprano, solo por hoy (assets/js/horario.js) */
+let escrito = '';   // lo último que se puso en el aviso: solo se cambia si es otro texto
 function avisoHorario() {
   const m = H.min(H.ahora()), e = H.espera(), c = H.cierra(), p = H.pausa(), libre = $('enviado').hidden, tarda = 'Ahorita los pedidos tardan de ' + e.join(' a ') + ' minutos', abre = H.estado();   // libre: no está viendo un pedido que ya mandó
   $('status').innerHTML = abre.join('<small>') + '</small>';
-  const t = p && libre && m < c && H.abreDia(H.ahora()) ? (p < 1440 ? `Pausamos los pedidos en línea hasta ${H.las(p)}. Intenta de nuevo a esa hora o pide para otro día.` : 'Por hoy ya no recibimos pedidos en línea. Puedes pedir para otro día.')
+  const t = p && libre && m < c && H.abreDia(H.ahora()) ? (p < 1440 ? `Pausamos los pedidos en línea hasta ${H.las(p)}. Intenta de nuevo a esa hora o pide para otro día.` : 'Por hoy ya no recibimos pedidos en línea. Puedes pedir para otro día.') + ' Si es para hoy, llámanos al <a data-t="call" href="tel:+526313208279">631 320 8279</a>.'
     : !H.abierto() ? 'Ahorita estamos cerrados. ' + abre[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.'
     : m >= c - 30 ? 'Ya casi cerramos por hoy. Para ver si alcanzamos a preparar tu pedido, llámanos al 631 320 8279.'
     : m >= c - e[1] ? `${tarda} y cerramos a ${H.las(c)}. Para ver si alcanzamos a preparar el tuyo, llámanos al 631 320 8279.`
     : [c < H.CIERRA ? `Hoy cerramos a ${H.las(c)}.` : '', libre && e[1] > 30 ? tarda + '.' : ''].filter(Boolean).join(' ');
-  $('closed').hidden = !t; if ($('closed').textContent !== t) $('closed').textContent = t;
+  $('closed').hidden = !t; if (escrito !== t) $('closed').innerHTML = escrito = t;
 }
 avisoHorario();
 
