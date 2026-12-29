@@ -107,7 +107,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <h2>Para recoger</h2>
 <p class="sub guia pago">Aceptamos <strong>tarjeta</strong>, efectivo y transferencia.</p>
 <div class="f"><label for="name">¿A nombre de quién?</label><input type="text" id="name" autocomplete="given-name" maxlength="40"><p class="err" id="nameErr" hidden>Escribe tu nombre para identificar tu pedido.</p></div>
-<div class="f" id="horaF"><label for="time">¿A qué hora?</label><select id="time"></select><p class="err" id="horaErr" hidden>Esa hora ya no está disponible. Elige otra.</p></div>
+<div class="f" id="horaF"><label for="time">¿A qué hora?</label><select id="time"></select><p class="err" id="horaErr" hidden></p></div>
 <div class="f"><label for="extra">¿Algo más? (opcional)</label><input type="text" id="extra" maxlength="160"></div>
 </section>
 <p class="chat">¿Tienes una pregunta? <a data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20tengo%20una%20pregunta">Escríbenos por WhatsApp</a></p>
@@ -193,7 +193,7 @@ const menu = () => { $('menu').innerHTML = $('otros').innerHTML = lista(false); 
 const sinPapas = i => PRODUCTOS[i.k].f && i.f < 0 && !sinPapasHoy(), sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i), AG = ' (agotado)', dis = x => x ? ' disabled' : '';
 
 /* Cada hora guarda su fecha real, día y minuto ('2026-12-31 780'), o 'ya'. "Mañana" es otro día después de medianoche: por eso nunca se compara el texto. */
-let horaElegida = false, horas = {};   // horaElegida: la persona escogió la hora. horas: lo que se ofrece ahorita y el texto que se lee
+let horaElegida = false, horas = {}, deSuma = false;   // horaElegida: la persona escogió la hora. horas: lo que se ofrece ahorita y el texto que se lee. deSuma: iban a agregarlo a otro pedido y falta su hora
 function hora() {
   const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), o = [], f = t => { const h = Math.floor(t / 60), q = String(t % 60).padStart(2, '0'); return (h > 12 ? h - 12 : h) + ':' + q + (h >= 12 ? ' pm' : ' am'); };
   const fecha = k => new Date(+n + k * 864e5).toISOString().slice(0, 10), de = x => x === 'ya' ? fecha(0) : x.split(' ')[0];
@@ -209,12 +209,13 @@ function hora() {
   const sigue = v in horas, pedir = !sigue && (falta || (v && (horaElegida || (items.length && de(v) !== de(o[0][0])))));
   const html = (pedir ? '<option value="">Elige la hora</option>' : '') + o.map(([x, y]) => `<option value="${x}">${y}</option>`).join('');
   if (s.dataset.o !== html) { s.innerHTML = html; s.dataset.o = html; if (sigue) s.value = v; }
+  $('horaErr').textContent = deSuma ? 'Ya pasaron más de 3 horas desde tu pedido. Esto va como pedido nuevo: elige a qué hora lo recoges.' : 'Esa hora ya no está disponible. Elige otra.';
   $('horaErr').hidden = !pedir; s.classList.toggle('need', !!pedir);
 }
 hora();
 const alDia = () => { if (document.hidden || document.activeElement === $('time')) return; avisoHorario(); hora(); };
 setInterval(alDia, 30e3); document.addEventListener('visibilitychange', alDia);
-$('time').addEventListener('change', () => { horaElegida = true; if ($('time').value) { $('horaErr').hidden = true; $('time').classList.remove('need'); } });
+$('time').addEventListener('change', () => { horaElegida = true; if ($('time').value) { deSuma = false; $('horaErr').hidden = true; $('time').classList.remove('need'); } });
 
 const venta = i => PRODUCTOS[i.k].elige && !noPapa('Papas Con Todo');   // la misma pregunta que hacen en el mostrador
 const cambios = i => i.x.filter(e => e !== 'carne').length + i.s.length;   // la carne extra tiene su propio lugar
@@ -259,7 +260,7 @@ const TACTIL = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoint
 const enfocar = e => { if (e && !(TACTIL && e.tagName === 'SELECT')) e.focus({ preventScroll: true }); };
 function redraw(sel, y) { draw(); const e = sel && document.querySelector(sel); if (e && y != null) scrollBy(0, e.getBoundingClientRect().top - y); enfocar(e); }   // y: altura de la pantalla donde se queda, aunque arriba se encoja algo
 const see = (e, block = 'center') => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block });
-function agregar(k) { if (!$('enviado').hidden && !suma) modoSuma(true); encoger(); verOtros(false); items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); enfocar($('d' + (items.length - 1))); }
+function agregar(k) { if (!suma && vencido()) vencer(); if (!$('enviado').hidden && !suma) modoSuma(true); encoger(); verOtros(false); items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); enfocar($('d' + (items.length - 1))); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
@@ -305,6 +306,7 @@ function mensaje() {
   return out.join('\n');
 }
 $('send').addEventListener('click', () => {
+  if (suma && vencido()) { vencer(); if (!items.length) { $('aviso').textContent = 'Ya pasaron más de 3 horas desde tu pedido y ya no se le puede agregar. Haz un pedido nuevo.'; return see($('aviso')); } }
   tried = true; const fin = items.findIndex(i => noHay(i.k)); if (fin >= 0) { redraw(`[data-n="${fin}"] [data-del]`); return see(document.querySelector(`[data-n="${fin}"]`)); }
   const bad = items.findIndex(falta);
   if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return enfocar(e); }
@@ -337,12 +339,24 @@ function modoSuma(si) {
   if (si) { $('menu').after(sep); sep.open = true; } else { sepEn.before(sep); sep.open = false; }
   draw();
 }
-function yaPidio() { items = []; sides = VASOS.map(() => 0); tried = enviado = false; $('extra').value = ''; $('name').value = last.name || ''; $('again').hidden = true; $('enviado').hidden = false; modoSuma(false); }
+function yaPidio() { items = []; sides = VASOS.map(() => 0); tried = enviado = false; $('extra').value = $('aviso').textContent = ''; $('name').value = last.name || ''; $('again').hidden = true; $('enviado').hidden = false; modoSuma(false); }
 $('sumar').onclick = () => { modoSuma(true); document.querySelector('.ya').nextElementSibling.nextElementSibling.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
 $('reenviar').onclick = () => { $('enviado').hidden = true; restaurar(); };
-$('otro').onclick = () => { $('enviado').hidden = true; modoSuma(false); if (!items.length) $('again').hidden = false; };
-const volvio = () => { if (enviado && !document.hidden) { yaPidio(); scrollTo(0, 0); } };
+function pedidoNuevo() {
+  $('enviado').hidden = true; if (suma) modoSuma(false);
+  if (!items.length) { $('again').hidden = false; horaElegida = false; if (!$('time').value) $('time').innerHTML = ''; hora(); }   // la hora del pedido anterior ya no cuenta
+}
+$('otro').onclick = pedidoNuevo;
+/* Pasadas las 3 horas ya no se agrega al pedido anterior, aunque la página siga abierta. Lo que estaban agregando va como pedido nuevo y se pide su hora. */
+const vencido = () => !$('enviado').hidden && Date.now() - last.t >= SUMAR_HASTA;
+function vencer() {
+  const sumaba = suma; if (!items.length) sides = VASOS.map(() => 0);   // solo vasos no es un pedido
+  pedidoNuevo();
+  if (sumaba && items.length) { deSuma = true; $('time').value = ''; hora(); }
+}
+const volvio = () => { if (document.hidden) return; if (enviado) { yaPidio(); scrollTo(0, 0); } if (vencido()) vencer(); };
 document.addEventListener('visibilitychange', volvio); addEventListener('pageshow', e => { if (e.persisted) volvio(); });
+setInterval(() => { if (!document.hidden && !suma && vencido()) vencer(); }, 30e3);   // si están agregando algo, se revisa al mandar
 if (sirve) { if (last.t && Date.now() - last.t < SUMAR_HASTA) yaPidio(); else { $('name').value = last.name || ''; $('again').hidden = false; } }
 const c = new URLSearchParams(location.search).get('c'); if (PRODUCTOS[c]) { if (!$('enviado').hidden) modoSuma(true); items.push(nuevo(c)); draw(); $('yours').scrollIntoView({ block: 'start' }); }
 AGOTADO.empezar(() => {   // cambió la hoja: actualiza sin perder lo que la persona está haciendo

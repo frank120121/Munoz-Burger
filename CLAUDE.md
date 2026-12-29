@@ -33,7 +33,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - Con mineral is +$10, except on Cold Brew and sodas.
 - Pickup times refresh while the page is open and are checked again on send. Never move a customer to another day without asking. Each option's value is its real date and minute (`2026-12-31 780`) or `ya`; compare values, never the text, and write the message from `horas`.
 - Only a sent order counts as a conversion. WhatsApp questions do not.
-- After sending, for 3 hours, the page offers "Agregar a mi pedido". That message starts with `*AGREGAR A MI PEDIDO*` and is not counted as a conversion.
+- After sending, for 3 hours, the page offers "Agregar a mi pedido". That message starts with `*AGREGAR A MI PEDIDO*` and is not counted as a conversion. The limit also applies while the page stays open: after it, what they were adding becomes a new order, the page asks for the pickup time, and it counts as a conversion.
 - `BEBIDAS`, `PAPAS` and `VASOS` positions are saved in customers' phones (`munoz-pedido` in localStorage). Do not reorder or remove entries. Change the `ORDEN_` lists to change what is shown first.
 - A complete item shrinks to a short row (name, summary, price) when the customer taps "Listo", taps "Agregar otro combo", adds or duplicates an item, or moves to another item. Never while they are choosing in it. Incomplete, sold-out or unread-notice items stay open. The state is `corto` and is not saved in the phone.
 - On touch screens never focus a `<select>` from code: iPhone opens the menu by itself.
