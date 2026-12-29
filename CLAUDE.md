@@ -31,7 +31,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - "Hazla triple" is one extra patty, +$30, without extra cheese. The message says `Extra: carne`.
 - Caramelized onion, ketchup and mustard are free add-ons. Lettuce plus tomato is one $10 charge.
 - Con mineral is +$10, except on Cold Brew and sodas.
-- Pickup times refresh while the page is open and are checked again on send. Never move a customer to another day without asking.
+- Pickup times refresh while the page is open and are checked again on send. Never move a customer to another day without asking. Each option's value is its real date and minute (`2026-12-31 780`) or `ya`; compare values, never the text, and write the message from `horas`.
 - Only a sent order counts as a conversion. WhatsApp questions do not.
 - After sending, for 3 hours, the page offers "Agregar a mi pedido". That message starts with `*AGREGAR A MI PEDIDO*` and is not counted as a conversion.
 - `BEBIDAS`, `PAPAS` and `VASOS` positions are saved in customers' phones (`munoz-pedido` in localStorage). Do not reorder or remove entries. Change the `ORDEN_` lists to change what is shown first.

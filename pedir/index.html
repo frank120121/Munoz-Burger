@@ -192,19 +192,22 @@ const menu = () => { $('menu').innerHTML = $('otros').innerHTML = lista(false); 
   $('guia').hidden = h.length < 2; $('guia').innerHTML = 'Agrega tu combo y elige tus papas: ' + h.slice(0, -1).map(t => `<strong>${t}</strong>`).join(', ') + ` o <strong>${h[h.length - 1]}</strong>.`; }; menu();
 const sinPapas = i => PRODUCTOS[i.k].f && i.f < 0 && !sinPapasHoy(), sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i), AG = ' (agotado)', dis = x => x ? ' disabled' : '';
 
-let horaElegida = false;   // true cuando la persona escogió la hora
+/* Cada hora guarda su fecha real, día y minuto ('2026-12-31 780'), o 'ya'. "Mañana" es otro día después de medianoche: por eso nunca se compara el texto. */
+let horaElegida = false, horas = {};   // horaElegida: la persona escogió la hora. horas: lo que se ofrece ahorita y el texto que se lee
 function hora() {
   const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), o = [], f = t => { const h = Math.floor(t / 60), q = String(t % 60).padStart(2, '0'); return (h > 12 ? h - 12 : h) + ':' + q + (h >= 12 ? ' pm' : ' am'); };
-  if (H.abierto() && m < H.CIERRA - 30) o.push('Lo antes posible (20 a 30 minutos)');
+  const fecha = k => new Date(+n + k * 864e5).toISOString().slice(0, 10), de = x => x === 'ya' ? fecha(0) : x.split(' ')[0];
+  if (H.abierto() && m < H.CIERRA - 30) o.push(['ya', 'Lo antes posible (20 a 30 minutos)']);
   const hoy = ok && m < H.CIERRA - 45;
   let t = hoy ? Math.max(H.ABRE + 30, Math.ceil((m + 30) / 15) * 15) : H.ABRE + 30;
-  const dia = hoy ? 'Hoy' : H.proximo(false).texto.replace(/^./, c => c.toUpperCase());
-  for (; t <= H.CIERRA - 15; t += 15) o.push(dia + ' a las ' + f(t));
-  // Si la página se queda abierta, la hora elegida puede pasar. Nunca se cambia por otro día sin avisar.
-  const s = $('time'), v = s.value, p = v.match(/^Hoy a las (\d+):(\d+) (am|pm)$/), falta = s.options.length && !v;
-  if (hoy && p && !o.includes(v) && (p[1] % 12 + (p[3] === 'pm' ? 12 : 0)) * 60 + +p[2] >= m + 20) o.unshift(v);
-  const sigue = o.includes(v), pedir = !sigue && (falta || (v && (horaElegida || !/^(Hoy|Lo antes)/.test(o[0]))));
-  const html = (pedir ? '<option value="">Elige la hora</option>' : '') + o.map(x => `<option>${x}</option>`).join('');
+  const d = hoy ? { k: 0, texto: 'hoy' } : H.proximo(false), dia = fecha(d.k), nombre = d.texto.replace(/^./, c => c.toUpperCase());
+  for (; t <= H.CIERRA - 15; t += 15) o.push([dia + ' ' + t, nombre + ' a las ' + f(t)]);
+  // Si la página se queda abierta, la hora elegida puede pasar. Se respeta hasta 20 minutos antes y nunca se cambia por otro día sin avisar.
+  const s = $('time'), v = s.value, vm = +v.split(' ')[1], falta = s.options.length && !v;
+  if (de(v) === fecha(0) && vm >= m + 20 && !o.some(([x]) => x === v)) o.unshift([v, 'Hoy a las ' + f(vm)]);
+  horas = Object.fromEntries(o);
+  const sigue = v in horas, pedir = !sigue && (falta || (v && (horaElegida || (items.length && de(v) !== de(o[0][0])))));
+  const html = (pedir ? '<option value="">Elige la hora</option>' : '') + o.map(([x, y]) => `<option value="${x}">${y}</option>`).join('');
   if (s.dataset.o !== html) { s.innerHTML = html; s.dataset.o = html; if (sigue) s.value = v; }
   $('horaErr').hidden = !pedir; s.classList.toggle('need', !!pedir);
 }
@@ -298,7 +301,7 @@ function mensaje() {
   const v = VASOS.map(([t, c], k) => sides[k] ? `${sides[k]} ${t} ${pesos(sides[k] * c)}` : '').filter(Boolean); if (v.length) out.push(...v, '');
   if ($('extra').value.trim()) out.push('Nota: ' + $('extra').value.trim());
   if (suma) { out.push(`*Total de lo que agrego: ${pesos(total())}*`); return out.join('\n'); }
-  out.push('Hora: ' + $('time').value, `*Total: ${pesos(total())}*`); if (ORIGEN) out.push('Origen: ' + ORIGEN);
+  out.push('Hora: ' + horas[$('time').value], `*Total: ${pesos(total())}*`); if (ORIGEN) out.push('Origen: ' + ORIGEN);
   return out.join('\n');
 }
 $('send').addEventListener('click', () => {
