@@ -91,7 +91,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <main class="wrap">
 <h1>Haz tu pedido</h1>
 <p class="sub">Elige, revisa el total y mándalo por WhatsApp. Lo recoges en Av. Álvaro Obregón 4257, Nuevo Nogales.</p>
-<p class="closed" id="closed" hidden></p>
+<p class="closed" id="closed" role="status" hidden></p>
 <section class="ya" id="enviado" hidden><h2 id="yaT">¿Se te olvidó algo?</h2><p id="yaD"></p>
 <button class="send" id="sumar" type="button">Agregar a mi pedido</button>
 <div class="acts2"><button class="link" id="reenviar" type="button">No lo mandé, volver a mi pedido</button><button class="link" id="otro" type="button">Hacer un pedido nuevo</button></div></section>
@@ -115,7 +115,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <p class="priv">Muñoz Burger usa tu nombre y tu pedido para prepararlo. La página usa cookies de Google y Meta para medir y mostrar anuncios, y las puedes apagar. Detalles en el <a href="/privacidad/">aviso de privacidad</a>.</p>
 </main>
 <div class="bar" id="bar" hidden><div class="wrap"><p class="tot" aria-live="polite"><span id="totT">Total</span><b id="total">$0</b></p><button class="send" id="send" type="button">Mandar por WhatsApp</button></div></div>
-<script src="/assets/js/horario.js"></script>
+<script src="/assets/js/horario.js?v=2"></script>
 <script src="/assets/js/origen.js"></script>
 <script src="/assets/js/meta.js"></script>
 <script src="/assets/js/agotado.js"></script>
@@ -160,10 +160,16 @@ const price = i => base(i.k) + (i.m ? MINERAL : 0) + (PAPAS[i.f] || [0, 0])[1] +
 const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q, k) => s + q * VASOS[k][1], 0);
 const nuevo = k => ({ k, d: -1, m: false, h: false, f: PRODUCTOS[k].elige || sinPapasHoy() ? -1 : 0, x: [], s: [], c: '' });
 
+/* La cocina puede pausar los pedidos, cambiar la espera o cerrar temprano, solo por hoy (assets/js/horario.js) */
 function avisoHorario() {
-  $('status').innerHTML = H.estado().join('<small>') + '</small>';
-  const t = !H.abierto() ? 'Ahorita estamos cerrados. ' + H.estado()[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.' : H.min(H.ahora()) >= H.CIERRA - 30 ? 'Ya casi cerramos por hoy. Para ver si alcanzamos a preparar tu pedido, llámanos al 631 320 8279.' : '';
-  $('closed').hidden = !t; $('closed').textContent = t;
+  const m = H.min(H.ahora()), e = H.espera(), c = H.cierra(), p = H.pausa(), libre = $('enviado').hidden, tarda = 'Ahorita los pedidos tardan de ' + e.join(' a ') + ' minutos', abre = H.estado();   // libre: no está viendo un pedido que ya mandó
+  $('status').innerHTML = abre.join('<small>') + '</small>';
+  const t = p && libre && m < c && H.abreDia(H.ahora()) ? (p < 1440 ? `Pausamos los pedidos en línea hasta ${H.las(p)}. Intenta de nuevo a esa hora o pide para otro día.` : 'Por hoy ya no recibimos pedidos en línea. Puedes pedir para otro día.')
+    : !H.abierto() ? 'Ahorita estamos cerrados. ' + abre[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.'
+    : m >= c - 30 ? 'Ya casi cerramos por hoy. Para ver si alcanzamos a preparar tu pedido, llámanos al 631 320 8279.'
+    : m >= c - e[1] ? `${tarda} y cerramos a ${H.las(c)}. Para ver si alcanzamos a preparar el tuyo, llámanos al 631 320 8279.`
+    : [c < H.CIERRA ? `Hoy cerramos a ${H.las(c)}.` : '', libre && e[1] > 30 ? tarda + '.' : ''].filter(Boolean).join(' ');
+  $('closed').hidden = !t; if ($('closed').textContent !== t) $('closed').textContent = t;
 }
 avisoHorario();
 
@@ -193,23 +199,30 @@ const menu = () => { $('menu').innerHTML = $('otros').innerHTML = lista(false); 
 const sinPapas = i => PRODUCTOS[i.k].f && i.f < 0 && !sinPapasHoy(), sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i), AG = ' (agotado)', dis = x => x ? ' disabled' : '';
 
 /* Cada hora guarda su fecha real, día y minuto ('2026-12-31 780'), o 'ya'. "Mañana" es otro día después de medianoche: por eso nunca se compara el texto. */
-let horaElegida = false, horas = {}, deSuma = false;   // horaElegida: la persona escogió la hora. horas: lo que se ofrece ahorita y el texto que se lee. deSuma: iban a agregarlo a otro pedido y falta su hora
+let horaElegida = false, horas = {}, deSuma = false, quitada = '';   // horaElegida: la persona escogió la hora. horas: lo que se ofrece ahorita y el texto que se lee. deSuma: iban a agregarlo a otro pedido y falta su hora. quitada: día en que la cocina quitó las horas de hoy
 function hora() {
-  const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), o = [], f = t => { const h = Math.floor(t / 60), q = String(t % 60).padStart(2, '0'); return (h > 12 ? h - 12 : h) + ':' + q + (h >= 12 ? ' pm' : ' am'); };
+  const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), [a, b] = H.espera(), c = H.cierra(), p = H.pausa(), o = [], f = H.texto;
   const fecha = k => new Date(+n + k * 864e5).toISOString().slice(0, 10), de = x => x === 'ya' ? fecha(0) : x.split(' ')[0];
-  if (H.abierto() && m < H.CIERRA - 30) o.push(['ya', 'Lo antes posible (20 a 30 minutos)']);
-  const hoy = ok && m < H.CIERRA - 45;
-  let t = hoy ? Math.max(H.ABRE + 30, Math.ceil((m + 30) / 15) * 15) : H.ABRE + 30;
-  const d = hoy ? { k: 0, texto: 'hoy' } : H.proximo(false), dia = fecha(d.k), nombre = d.texto.replace(/^./, c => c.toUpperCase());
-  for (; t <= H.CIERRA - 15; t += 15) o.push([dia + ' ' + t, nombre + ' a las ' + f(t)]);
-  // Si la página se queda abierta, la hora elegida puede pasar. Se respeta hasta 20 minutos antes y nunca se cambia por otro día sin avisar.
+  if (!p && H.abierto() && m < c - b) o.push(['ya', `Lo antes posible (${a} a ${b} minutos)`]);
+  let t = Math.ceil((Math.max(H.ABRE, m) + b) / 15) * 15;
+  const hoy = ok && !p && m < c - b - 15 && t <= c - 15, prox = H.proximo(false), otroDia = prox.texto.replace(/^./, x => x.toUpperCase()) + ' a las '; if (!hoy) t = H.ABRE + 30;
+  for (; t <= (hoy ? c : H.CIERRA) - 15; t += 15) o.push(hoy ? [fecha(0) + ' ' + t, 'Hoy a las ' + f(t)] : [fecha(prox.k) + ' ' + t, otroDia + f(t)]);
+  // Si la página se queda abierta, la hora elegida puede pasar. Se respeta mientras alcance el tiempo (20 minutos en un día normal) y nunca se cambia por otro día sin avisar.
   const s = $('time'), v = s.value, vm = +v.split(' ')[1], falta = s.options.length && !v;
-  if (de(v) === fecha(0) && vm >= m + 20 && !o.some(([x]) => x === v)) o.unshift([v, 'Hoy a las ' + f(vm)]);
+  if (!o.some(([x]) => x === v)) {
+    if (de(v) === fecha(0) && ok && !p && vm >= Math.max(H.ABRE, m) + a && vm <= c - 15) o.unshift([v, 'Hoy a las ' + f(vm)]);
+    if (hoy && horaElegida && de(v) === fecha(prox.k)) o.push([v, otroDia + f(vm)]);   // eligió otro día cuando hoy no había horas
+  }
   horas = Object.fromEntries(o);
-  const sigue = v in horas, pedir = !sigue && (falta || (v && (horaElegida || (items.length && de(v) !== de(o[0][0])))));
+  const sigue = v in horas, nada = de(o[0][0]) !== fecha(0), quito = nada && (ok || !c) && m < H.CIERRA - 30;   // quito: hoy ya no hay horas por un cambio de la cocina
+  if (sigue) quitada = ''; else if (quito) quitada = fecha(0);
+  const vuelve = quitada && !quito && !horaElegida && !deSuma && (!items.length || (quitada === fecha(0) && !nada));   // la cocina volvió a lo normal y la persona no había elegido
+  const pedir = !sigue && !vuelve && (falta || quito || (v && (horaElegida || (items.length && de(v) !== de(o[0][0]))))); if (vuelve) quitada = '';
   const html = (pedir ? '<option value="">Elige la hora</option>' : '') + o.map(([x, y]) => `<option value="${x}">${y}</option>`).join('');
   if (s.dataset.o !== html) { s.innerHTML = html; s.dataset.o = html; if (sigue) s.value = v; }
-  $('horaErr').textContent = deSuma ? 'Ya pasaron más de 3 horas desde tu pedido. Esto va como pedido nuevo: elige a qué hora lo recoges.' : 'Esa hora ya no está disponible. Elige otra.';
+  $('horaErr').textContent = deSuma ? 'Ya pasaron más de 3 horas desde tu pedido. Esto va como pedido nuevo: elige a qué hora lo recoges.'
+    : quito ? (p && p < 1440 ? `Pausamos los pedidos hasta ${H.las(p)}. Elige una hora de otro día.` : 'Para hoy ya no hay horas disponibles. Elige una hora de otro día.')
+    : c && c < H.CIERRA ? `Hoy cerramos a ${H.las(c)}. Elige otra hora.` : 'Esa hora ya no está disponible. Elige otra.';
   $('horaErr').hidden = !pedir; s.classList.toggle('need', !!pedir);
 }
 hora();
@@ -339,12 +352,12 @@ function modoSuma(si) {
   if (si) { $('menu').after(sep); sep.open = true; } else { sepEn.before(sep); sep.open = false; }
   draw();
 }
-function yaPidio() { items = []; sides = VASOS.map(() => 0); tried = enviado = false; $('extra').value = $('aviso').textContent = ''; $('name').value = last.name || ''; $('again').hidden = true; $('enviado').hidden = false; modoSuma(false); }
+function yaPidio() { items = []; sides = VASOS.map(() => 0); tried = enviado = false; $('extra').value = $('aviso').textContent = ''; $('name').value = last.name || ''; $('again').hidden = true; $('enviado').hidden = false; modoSuma(false); avisoHorario(); }
 $('sumar').onclick = () => { modoSuma(true); document.querySelector('.ya').nextElementSibling.nextElementSibling.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
-$('reenviar').onclick = () => { $('enviado').hidden = true; restaurar(); };
+$('reenviar').onclick = () => { $('enviado').hidden = true; avisoHorario(); restaurar(); };
 function pedidoNuevo() {
-  $('enviado').hidden = true; if (suma) modoSuma(false);
-  if (!items.length) { $('again').hidden = false; horaElegida = false; if (!$('time').value) $('time').innerHTML = ''; hora(); }   // la hora del pedido anterior ya no cuenta
+  $('enviado').hidden = true; avisoHorario(); if (suma) modoSuma(false);
+  if (!items.length) { $('again').hidden = false; horaElegida = false; if (!$('time').value) $('time').innerHTML = $('time').dataset.o = ''; hora(); }   // la hora del pedido anterior ya no cuenta
 }
 $('otro').onclick = pedidoNuevo;
 /* Pasadas las 3 horas ya no se agrega al pedido anterior, aunque la página siga abierta. Lo que estaban agregando va como pedido nuevo y se pide su hora. */
@@ -359,6 +372,7 @@ document.addEventListener('visibilitychange', volvio); addEventListener('pagesho
 setInterval(() => { if (!document.hidden && !suma && vencido()) vencer(); }, 30e3);   // si están agregando algo, se revisa al mandar
 if (sirve) { if (last.t && Date.now() - last.t < SUMAR_HASTA) yaPidio(); else { $('name').value = last.name || ''; $('again').hidden = false; } }
 const c = new URLSearchParams(location.search).get('c'); if (PRODUCTOS[c]) { if (!$('enviado').hidden) modoSuma(true); items.push(nuevo(c)); draw(); $('yours').scrollIntoView({ block: 'start' }); }
+HORARIO.empezar(() => { avisoHorario(); alDia(); });
 AGOTADO.empezar(() => {   // cambió la hoja: actualiza sin perder lo que la persona está haciendo
   document.querySelectorAll('.item').forEach(e => { const d = e.querySelector('details'); if (d) items[+e.dataset.n].open = d.open; });
   const a = document.activeElement, id = a && a.closest('.item') ? a.id : '', p = id && a.type === 'text' ? a.selectionStart : null;

@@ -18,11 +18,12 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - `index.html`: home page.
 - `pedir/index.html`: order form. Menu, prices and logic are in its script (`PRODUCTOS`, `BEBIDAS`, `PAPAS`, `EXTRAS`, `OPCIONES`, `VASOS`). If a price changes, update the home page too.
 - `privacidad/index.html`: privacy notice and the switch that turns off ad cookies. Update it if data use changes.
-- `assets/js/horario.js`: hours, and `CERRADO` for special closing dates.
+- `assets/js/horario.js`: hours, `CERRADO` for special closing dates, and what the kitchen changed for today (the `Cocina` tab).
 - `assets/js/origen.js`: where the customer came from, for the `Origen:` line.
 - `assets/js/meta.js`: Meta pixel (PageView, and Contact on send).
 - `assets/js/agotado.js`: reads sold-out products from a Google Sheet.
 - `sw.js`: only removes an old cached version of the site. Do not delete it.
+- Phones and Cloudflare keep files in `assets/` for up to 4 hours. When a script there changes, raise its `?v=` number in every page that loads it (`horario.js?v=2`), and keep the old functions working: a page saved in a phone can load the new file. Publish the script first, then the pages that need it.
 
 ## Order form rules
 - The order is sent as a prefilled WhatsApp message. Order of lines per item: Sin, Agregar, Extra, Otro cambio, papas, bebida. The kitchen depends on this format.
@@ -45,11 +46,21 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - Papas sencillas out: no fries at all. Combos and Kids Meal are still sold, without fries, for $50 less.
 - An ingredient that is out: the burger goes without it and the message says `(agotado)`. Jalapeño out also turns off the Jalapeño burger.
 
+## Kitchen controls (Cocina)
+- A tab named `Cocina` in the same Google Sheet. Column A has the names `Pedidos en línea`, `Tiempo de espera` and `Hora de cierre`. Column B has the choice. The lists of choices are in hidden columns.
+- Every choice ends with its day: `45 a 60 minutos (solo mié 30 dic)`. The site ignores it on any other day, so nothing stays on by mistake. No tab, no sheet, or a text the site does not know: a normal day.
+- `Pausa hasta las 8:00 pm` or `Pausa el resto del día`: no pickup times for today. Orders for another day and "Agregar a mi pedido" still go out.
+- `45 a 60 minutos` changes the "Lo antes posible" text, the first pickup time, and the last moment to order (closing time minus the longest wait).
+- `Cerramos a las 8:00 pm` changes the header on both pages and the last pickup time. `Cerrado por hoy` closes the whole day.
+- When the kitchen takes away today's times, the page asks for a new time. It never picks another day by itself.
+- Anyone can read the sheet, so no private notes in it. Only the staff can edit it: "Anyone with the link" must be Viewer.
+
 ## Links with a source
 `?o=google`, `?o=maps`, `?o=meta` (Meta ad), `?o=redes` (Instagram or Facebook, not an ad). `?c=munoz`, `original`, `jalapeno` or `kids` opens the form with that combo. Google click IDs and `fbclid` are detected without a tag.
 
 ## Check before showing a preview
 - Totals and the full WhatsApp message, with several items.
 - Missing drink, fries and name. Repeat order. Adding to a sent order. Sold-out cases, and the sheet failing to load.
+- Kitchen controls: pause, longer wait, closing early, closed for today, a choice from yesterday, no `Cocina` tab.
 - Phone at 320 and 390 px, and desktop. No JavaScript errors. A touch device with no menus opening by themselves.
 - Do not send test orders on the live site: they count as conversions in Google Ads and Meta.
