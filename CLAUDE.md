@@ -35,6 +35,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - Only a sent order counts as a conversion. WhatsApp questions do not.
 - After sending, for 3 hours, the page offers "Agregar a mi pedido". That message starts with `*AGREGAR A MI PEDIDO*` and is not counted as a conversion.
 - `BEBIDAS`, `PAPAS` and `VASOS` positions are saved in customers' phones (`munoz-pedido` in localStorage). Do not reorder or remove entries. Change the `ORDEN_` lists to change what is shown first.
+- A complete item shrinks to a short row (name, summary, price) when the customer taps "Listo", taps "Agregar otro combo", adds or duplicates an item, or moves to another item. Never while they are choosing in it. Incomplete, sold-out or unread-notice items stay open. The state is `corto` and is not saved in the phone.
 - On touch screens never focus a `<select>` from code: iPhone opens the menu by itself.
 
 ## Sold out (Agotado)

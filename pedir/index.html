@@ -49,6 +49,11 @@ h2{font-size:25px;font-weight:800;line-height:1.2;color:var(--navy);margin:44px 
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .top h3{font-size:20px;font-weight:800;color:var(--navy);line-height:1.25}
 .top b{color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums}
+.item{scroll-margin-top:12px}.item.corto{padding:0;margin-top:10px}
+.corto button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;width:100%;min-height:64px;padding:10px 14px;background:none;border:0;text-align:left;line-height:1.35;cursor:pointer}
+.corto b{font-size:17px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}.corto span{font-size:15px}.corto u{font-size:15px;font-weight:700;color:var(--navy);text-underline-offset:4px}.corto b+b,.corto u{text-align:right}
+.listo{width:100%;min-height:50px;margin-top:14px;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:4px;cursor:pointer}
+#otros{margin-top:14px;scroll-margin-bottom:calc(120px + env(safe-area-inset-bottom))}
 .f{margin-top:16px;border:0;padding:0;min-width:0}
 .f>label:not(.opt):not(.triple),.f legend,.lab{display:block;font-weight:700;margin-bottom:6px;padding:0}
 select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.500px solid #8492A8;border-radius:4px;background:#fff;font-size:17px}
@@ -97,6 +102,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <ul class="menu" id="menu"></ul>
 <p class="err" id="aviso" role="status"></p>
 <section id="yours" hidden><h2 id="yoursT">Tu pedido</h2><div id="items"></div>
+<button class="again" id="mas" type="button" aria-expanded="false" aria-controls="otros">Agregar otro combo</button><ul class="menu" id="otros" hidden></ul>
 <h2 id="salsaT"></h2><p class="sub salsa" id="salsaD"></p><ul class="menu" id="sides"></ul>
 <h2>Para recoger</h2>
 <p class="sub guia pago">Aceptamos <strong>tarjeta</strong>, efectivo y transferencia.</p>
@@ -181,7 +187,7 @@ function ajustar() {   // quita del pedido lo que se agotó y lo explica
   $('aviso').textContent = v.length ? 'Se agotó: ' + v.join(', ') + '. Lo quitamos de tu pedido.' : '';
 }
 const lista = solo => Object.entries(PRODUCTOS).filter(([, p]) => !!p.solo === solo).map(([k, p]) => `<li><div><h3>${p.n}, ${pesos(base(k))}</h3><p>${p.f && k !== 'papas' && sinPapasHoy() ? p.d.replace('Con papas y bebida', 'Con bebida, hoy sin papas') : p.d}</p></div>${noHay(k) ? `<button class="add" type="button" disabled aria-label="${p.n}, agotado">Agotado</button>` : `<button class="add" type="button" data-add="${k}" aria-label="Agregar ${p.n}">Agregar</button>`}</li>`).join('');
-const menu = () => { $('menu').innerHTML = lista(false); $('solo').innerHTML = lista(true); $('sinpapas').hidden = !sinPapasHoy();
+const menu = () => { $('menu').innerHTML = $('otros').innerHTML = lista(false); $('solo').innerHTML = lista(true); $('sinpapas').hidden = !sinPapasHoy();
   const h = [['Papas Con Todo', 'Con Todo'], ['Papas sencillas', 'sencillas'], ['Cheese Fries', 'Cheese Fries']].filter(([t]) => !noPapa(t)).map(([, t]) => t);   // dice desde el principio qué papas hay
   $('guia').hidden = h.length < 2; $('guia').innerHTML = 'Agrega tu combo y elige tus papas: ' + h.slice(0, -1).map(t => `<strong>${t}</strong>`).join(', ') + ` o <strong>${h[h.length - 1]}</strong>.`; }; menu();
 const sinPapas = i => PRODUCTOS[i.k].f && i.f < 0 && !sinPapasHoy(), sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i), AG = ' (agotado)', dis = x => x ? ' disabled' : '';
@@ -209,18 +215,34 @@ $('time').addEventListener('change', () => { horaElegida = true; if ($('time').v
 
 const venta = i => PRODUCTOS[i.k].elige && !noPapa('Papas Con Todo');   // la misma pregunta que hacen en el mostrador
 const cambios = i => i.x.filter(e => e !== 'carne').length + i.s.length;   // la carne extra tiene su propio lugar
+/* Un producto completo se encoge a un renglón cuando la persona pasa a otra cosa o toca "Listo", nunca mientras lo está armando.
+   Si le falta algo, se agotó o tiene un aviso sin revisar, se queda abierto. */
+const completo = i => !falta(i) && !noHay(i.k), corto = i => !!i.corto && completo(i) && !(i.av && i.av.length);
+const encoger = menos => items.forEach((i, n) => { if (n !== menos && completo(i)) i.corto = true; });
+const verOtros = si => { $('otros').hidden = !si; $('mas').setAttribute('aria-expanded', si); };
+function resumen(i) {
+  const p = PRODUCTOS[i.k], c = cambios(i) + (i.c.trim() ? 1 : 0), h = hoySin(i), l = [];
+  if (p.f) l.push(sinPapasHoy() ? '<strong>sin papas' + AG + '</strong>' : PAPAS[i.f][0].replace('Papas ', ''));
+  if (p.b) l.push(BEBIDAS[i.d] + (i.m ? ' con mineral' : '') + (i.h ? ', sin hielo' : ''));
+  if (i.x.includes('carne')) l.push('triple');
+  if (i.s.includes(SOLO)) l.push('solo carne y queso'); const r = c - (i.s.includes(SOLO) ? 1 : 0); if (r) l.push(r + (r > 1 ? ' cambios' : ' cambio'));
+  if (h.length) l.push('<strong>sin ' + h.join(', sin ') + AG + '</strong>');
+  return (l.join(', ') || 'Sin cambios').replace(/^(<strong>)?./, x => x.slice(0, -1) + x.slice(-1).toUpperCase());
+}
 function draw() {
   const has = items.length > 0; $('yours').hidden = !has && !suma; $('bar').hidden = suma ? !total() : !has; $('total').textContent = pesos(total());
+  $('mas').hidden = !has; if (!has) verOtros(false);
   $('items').innerHTML = items.map((i, n) => {
     const p = PRODUCTOS[i.k], miss = tried && sinBebida(i);
-    return `<article class="item${miss ? ' miss' : ''}" data-n="${n}"><div class="top"><h3>${p.n}</h3><b>${pesos(price(i))}</b></div>${noHay(i.k) ? `<p class="err">Se agotó. Quítalo para mandar tu pedido.</p>` : `${i.av && i.av.length ? `<p class="err">Se agotó: ${i.av.join(', ')}. Revisa este pedido.</p>` : ''}${p.f && sinPapasHoy() ? `<p class="hoy">Hoy ya no hay papas. Va sin papas y cuesta ${pesos(SIN_PAPAS)} menos.</p>` : ''}${hoySin(i).length ? `<p class="hoy">Hoy no tenemos ${hoySin(i).join(', ')}. Va sin eso.</p>` : ''}`}
+    if (corto(i)) return `<article class="item corto" data-n="${n}"><button type="button" data-abrir aria-expanded="false"><b>${p.n}</b><b>${pesos(price(i))}</b><span>${resumen(i)}</span><u>Editar</u></button></article>`;
+    return `<article class="item${miss ? ' miss' : ''}" data-n="${n}"><div class="top"><h3 tabindex="-1">${p.n}</h3><b>${pesos(price(i))}</b></div>${noHay(i.k) ? `<p class="err">Se agotó. Quítalo para mandar tu pedido.</p>` : `${i.av && i.av.length ? `<p class="err">Se agotó: ${i.av.join(', ')}. Revisa este pedido.</p>` : ''}${p.f && sinPapasHoy() ? `<p class="hoy">Hoy ya no hay papas. Va sin papas y cuesta ${pesos(SIN_PAPAS)} menos.</p>` : ''}${hoySin(i).length ? `<p class="hoy">Hoy no tenemos ${hoySin(i).join(', ')}. Va sin eso.</p>` : ''}`}
 ${p.b ? `<div class="f"><label for="d${n}">Bebida</label><select id="d${n}" data-f="d"${miss ? ' class="need" aria-describedby="e' + n + '"' : ''}><option value="-1">Elige tu bebida</option>${ORDEN_BEBIDAS.map(x => `<option value="${x}"${x === i.d ? ' selected' : ''}${dis(no(BEBIDAS[x]))}>${BEBIDAS[x]}${no(BEBIDAS[x]) ? AG : ''}</option>`).join('')}</select>${miss ? `<p class="err" id="e${n}">Elige la bebida.</p>` : ''}
 ${SIN_MINERAL.includes(i.d) ? '' : `<label class="opt${no('Agua mineral') ? ' off' : ''}"><input type="checkbox" data-f="m"${i.m ? ' checked' : ''}${dis(no('Agua mineral'))}><span>Con mineral${no('Agua mineral') ? AG : ''}</span><em>+${pesos(MINERAL)}</em></label>`}<label class="opt"><input type="checkbox" data-f="h"${i.h ? ' checked' : ''}><span>Sin hielo</span></label></div>` : ''}
 ${p.f ? `<fieldset class="f"><legend${venta(i) ? ' class="ask">¿Tus papas van a ser Con Todo?' : '>Papas'}</legend>${tried && sinPapas(i) ? `<p class="err">Elige tus papas.</p>` : ''}${ORDEN_PAPAS.map(x => [...PAPAS[x], x]).map(([t, c, x]) => venta(i) && x === 1 ? `<label class="triple todo"><input type="radio" name="p${n}" value="1" data-f="f"${i.f === 1 ? ' checked' : ''}><span><b>Sí, Con Todo</b>Queso, aderezo y cebolla asada. <strong>Las más pedidas.</strong></span><em>+${pesos(c)}</em></label>` : `<label class="opt${noPapa(t) ? ' off' : ''}"><input type="radio"name="p${n}" value="${x}" data-f="f"${x === i.f ? ' checked' : ''}${dis(noPapa(t))}><span>${venta(i) ? ['No, sencillas', '', 'Mejor Cheese Fries'][x] : t}${noPapa(t) ? AG : ''}${x === 1 ? ': queso, aderezo y cebolla asada' : ''}</span>${c ? `<em>+${pesos(c)}</em>` : ''}</label>`).join('')}</fieldset>` : ''}
 ${p.e ? `<label class="triple${noExtra('carne') ? ' off' : ''}"><input type="checkbox" value="carne" data-f="x"${i.x.includes('carne') ? ' checked' : ''}${dis(noExtra('carne'))}><span><b>¿Mucha hambre? Hazla triple</b>${noExtra('carne') ? 'Hoy ya no hay carne extra.' : 'Una carne más, 100% Sonorense y prensada al momento.'}</span><em>+${pesos(EXTRAS.carne[1])}</em></label>` : ''}
 ${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Quitar o agregar ingredientes' : 'Cambios'}${cambios(i) ? ' (' + cambios(i) + ')' : ''}</summary>${p.q ? `<fieldset class="f"><legend>Quitar</legend><div class="two">${p.q.filter(t => !no(t)).map(t => `<label class="opt${t === SOLO ? ' all' : ''}"><input type="checkbox" value="${t}" data-f="s"${i.s.includes(t) ? ' checked' : ''}><span>${t === SOLO ? t : 'Sin ' + t}</span></label>`).join('')}</div></fieldset>` : ''}${!p.e ? '' : [['Agregar', 'add'], ['Porción extra', 'mas']].map(([h, g]) => `<fieldset class="f"><legend>${h}</legend>${OPCIONES[p.e][g].filter(e => e !== 'carne').map(e => { const [t, c] = EXTRAS[e], inc = PAR[e] && i.x.includes(PAR[e]) && !(i.x.includes(e) && e === 'lechuga'); return `<label class="opt${noExtra(e) ? ' off' : ''}"><input type="checkbox" value="${e}" data-f="x"${i.x.includes(e) ? ' checked' : ''}${dis(noExtra(e))}><span>${t[0].toUpperCase() + t.slice(1)}${noExtra(e) ? AG : ''}</span><em>${inc ? 'Incluido' : c ? '+' + pesos(c) : 'Gratis'}</em></label>`; }).join('')}</fieldset>`).join('')}
 <div class="f"><label for="c${n}">Otro cambio</label><input type="text" id="c${n}" data-f="c" maxlength="80"></div></details>`}
-<div class="acts"><button class="link" type="button" data-dup>Agregar otro igual</button><button class="link" type="button" data-del>Quitar</button></div></article>`;
+<div class="acts"><button class="link" type="button" data-dup>Agregar otro igual</button><button class="link" type="button" data-del>Quitar</button></div>${completo(i) ? `<button class="listo" type="button" data-listo>Listo</button>` : ''}</article>`;
   }).join('');
   items.forEach((i, n) => { if ($('c' + n)) $('c' + n).value = i.c; });
   // el texto de las salsas cambia según las papas que pidieron
@@ -232,29 +254,34 @@ ${p.n === 'Bebida' ? '' : `<details${i.open ? ' open' : ''}><summary>${p.e ? 'Qu
 // En iPhone, poner el foco en un menú lo abre solo. En pantallas táctiles no se enfocan los menús.
 const TACTIL = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
 const enfocar = e => { if (e && !(TACTIL && e.tagName === 'SELECT')) e.focus({ preventScroll: true }); };
-function redraw(sel) { draw(); enfocar(sel && document.querySelector(sel)); }
-const see = e => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-function agregar(k) { if (!$('enviado').hidden && !suma) modoSuma(true); items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); enfocar($('d' + (items.length - 1))); }
+function redraw(sel, y) { draw(); const e = sel && document.querySelector(sel); if (e && y != null) scrollBy(0, e.getBoundingClientRect().top - y); enfocar(e); }   // y: altura de la pantalla donde se queda, aunque arriba se encoja algo
+const see = (e, block = 'center') => e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block });
+function agregar(k) { if (!$('enviado').hidden && !suma) modoSuma(true); encoger(); verOtros(false); items.push(nuevo(k)); draw(); const c = $('items').lastElementChild; c.scrollIntoView({ block: 'start', behavior: 'smooth' }); enfocar($('d' + (items.length - 1))); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
   if (b.dataset.t) return;   // una pregunta no cuenta como pedido
   if (b.dataset.add) return agregar(b.dataset.add);
   if (b.dataset.side) { const k = +b.dataset.side; sides[k] = Math.min(20, Math.max(0, sides[k] + +b.dataset.by)); return redraw(`[data-side="${k}"][data-by="${b.dataset.by}"]`); }
+  const y = b.getBoundingClientRect().top;
+  if (b.id === 'mas') { const si = $('otros').hidden; if (si) encoger(); redraw('#mas', y); verOtros(si); if (si) see($('otros'), 'nearest'); return; }
   const c = b.closest('.item'); if (!c) return; const n = +c.dataset.n;
-  if ('dup' in b.dataset) { items.splice(n + 1, 0, { ...items[n], x: [...items[n].x], s: [...items[n].s], open: false, av: [] }); redraw(`[data-n="${n + 1}"] [data-dup]`); }
+  if ('abrir' in b.dataset) { encoger(n); items[n].corto = false; redraw(`[data-n="${n}"] h3`, y); return see(document.querySelector(`[data-n="${n}"]`), 'start'); }
+  if ('listo' in b.dataset) { items[n].av = []; items[n].corto = true; return redraw(`[data-n="${n}"] [data-abrir]`, y); }
+  if ('dup' in b.dataset) { items.splice(n + 1, 0, { ...items[n], x: [...items[n].x], s: [...items[n].s], open: false, av: [] }); if (completo(items[n])) { items[n].av = []; encoger(); return redraw(`[data-n="${n + 1}"] [data-abrir]`, y); } redraw(`[data-n="${n + 1}"] [data-dup]`); }
   if ('del' in b.dataset) { items.splice(n, 1); redraw('[data-add]'); }
 });
 document.addEventListener('change', e => {
   const c = e.target.closest('.item'), f = e.target.dataset.f; if (!c || !f || f === 'c') return; const n = +c.dataset.n, i = items[n], v = f === 'x' || f === 's' ? e.target.value : +e.target.value;
-  const det = c.querySelector('details'); i.open = !!det && det.open; i.av = [];
+  const det = c.querySelector('details'); i.open = !!det && det.open; i.av = []; i.corto = false;
+  const antes = items.filter(corto).length; encoger(n); const y = items.filter(corto).length > antes ? e.target.getBoundingClientRect().top : null;   // ya pasó a este: los otros completos se encogen
   if (f === 'd' || f === 'f') i[f] = v; if (SIN_MINERAL.includes(i.d)) i.m = false; if (f === 'm') i.m = e.target.checked; if (f === 'h') i.h = e.target.checked;
   if (f === 's') i.s = !e.target.checked ? i.s.filter(y => y !== v) : v === SOLO ? [SOLO] : [...i.s.filter(y => y !== SOLO), v];
   if (f === 'x') i.x = e.target.checked ? [...i.x, v] : i.x.filter(y => y !== v);
   // no se puede pedir "sin queso" y "extra queso" a la vez: gana lo último que tocaron
   if (e.target.checked && f === 'x') i.s = i.s.filter(y => y !== EXTRAS[v][0]);
   if (e.target.checked && f === 's') i.x = i.x.filter(y => EXTRAS[y][0] !== v);
-  redraw(`[data-n="${n}"] [data-f="${f}"]` + (f === 'f' || f === 'x' || f === 's' ? `[value="${v}"]` : ''));
+  redraw(`[data-n="${n}"] [data-f="${f}"]` + (f === 'f' || f === 'x' || f === 's' ? `[value="${v}"]` : ''), y);
 });
 document.addEventListener('input', e => { if (e.target.dataset.f === 'c') items[+e.target.closest('.item').dataset.n].c = e.target.value; if (e.target.id === 'name' && e.target.value.trim()) { $('nameErr').hidden = true; e.target.classList.remove('need'); } });
 
@@ -280,7 +307,7 @@ $('send').addEventListener('click', () => {
   if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return enfocar(e); }
   if (!$('name').value.trim()) { $('nameErr').hidden = false; $('name').classList.add('need'); see($('name')); return $('name').focus({ preventScroll: true }); }
   if (!suma) { avisoHorario(); hora(); if (!$('time').value) { see($('time')); return enfocar($('time')); } }
-  const texto = mensaje(), mios = items.map(({ open, av, ...i }) => i);
+  const texto = mensaje(), mios = items.map(({ open, av, corto, ...i }) => i);
   last = { items: suma && last ? [...last.items, ...mios] : mios, sides: suma && last ? sides.map((q, k) => Math.min(20, q + ((last.sides || [])[k] || 0))) : [...sides], name: $('name').value.trim(), t: Date.now(), suma };
   try { localStorage.setItem(KEY, JSON.stringify(last)); } catch (e) {}
   enviado = true;
@@ -293,7 +320,7 @@ const VIEJOS_Q = { munoz: ['lechuga', 'tomate', 'cebolla', 'aderezo', 'queso'], 
 const vale = i => { const p = PRODUCTOS[i.k], o = p.e ? [...OPCIONES[p.e].add, ...OPCIONES[p.e].mas] : []; return i.x.map(e => typeof e === 'number' ? VIEJOS[e] : e).filter(e => o.includes(e)); };
 try { last = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 const sirve = !!(last && Array.isArray(last.items) && last.items.length && last.items.every(i => PRODUCTOS[i.k] && (PAPAS[i.f] || PRODUCTOS[i.k].f) && !sinBebida(i) && Array.isArray(i.x)));
-const restaurar = () => { items = last.items.map(i => ({ ...i, c: i.c || '', x: vale(i), s: (i.s || []).map(e => typeof e === 'number' ? (VIEJOS_Q[i.k.replace('1', '')] || [])[e] : e).filter(e => (PRODUCTOS[i.k].q || []).includes(e)) })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); ajustar(); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
+const restaurar = () => { items = last.items.map(i => ({ ...i, corto: true, c: i.c || '', x: vale(i), s: (i.s || []).map(e => typeof e === 'number' ? (VIEJOS_Q[i.k.replace('1', '')] || [])[e] : e).filter(e => (PRODUCTOS[i.k].q || []).includes(e)) })); sides = VASOS.map((_, k) => (last.sides || [])[k] || 0); ajustar(); draw(); $('again').hidden = true; $('yours').scrollIntoView({ block: 'start' }); };
 $('again').onclick = restaurar;
 
 /* Después de mandar: en vez de repetir todo el pedido, se manda aparte solo lo que falta */
