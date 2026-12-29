@@ -1,7 +1,7 @@
 /* Horario de Muñoz Burger. Lo usan la página principal y la de pedidos.
    CERRADO: fechas especiales en que no abren, formato 'AAAA-MM-DD'. */
 window.HORARIO = (function () {
-  const CERRADO = ['2026-12-25', '2027-01-01'];
+  const CERRADO = ['2026-12-25'];
   const ABRE = 690, CIERRA = 1320, DAY = 864e5;             // 11:30 am y 10:00 pm, en minutos
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const ahora = () => new Date(Date.now() - 7 * 3600e3);    // Nogales, Sonora: UTC-7 todo el año

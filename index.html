@@ -142,7 +142,8 @@ body{padding-bottom:0}.bar{display:none}header img{width:120px;height:120px}
 /* Etiquetas de Google Ads para contar los toques en cada botón. Las fechas cerradas están en assets/js/horario.js */
 const GOOGLE = { id: 'AW-18483619743', whatsapp: 'dEe6CMbH89QdEJ_P1u1E', call: 'Ur1MCMnH89QdEJ_P1u1E', directions: 'EcEyCOW4-tQdEJ_P1u1E' };
 
-document.getElementById('status').innerHTML = HORARIO.estado().join('<small>') + '</small>';
+const estado = () => { document.getElementById('status').innerHTML = HORARIO.estado().join('<small>') + '</small>'; };
+estado(); setInterval(estado, 60e3); document.addEventListener('visibilitychange', estado);
 
 document.addEventListener('click', e => {
   const l = e.target.closest('[data-t]'), label = l && GOOGLE[l.dataset.t];

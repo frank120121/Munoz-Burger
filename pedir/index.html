@@ -52,7 +52,7 @@ h2{font-size:25px;font-weight:800;line-height:1.2;color:var(--navy);margin:44px 
 .f{margin-top:16px;border:0;padding:0;min-width:0}
 .f>label:not(.opt):not(.triple),.f legend,.lab{display:block;font-weight:700;margin-bottom:6px;padding:0}
 select,input[type=text]{width:100%;min-height:50px;padding:10px 12px;border:1.500px solid #8492A8;border-radius:4px;background:#fff;font-size:17px}
-.miss select.need,input.need{border:2px solid var(--red)}
+.miss select.need,#time.need,input.need{border:2px solid var(--red)}
 .err{color:var(--red);font-weight:700;margin-top:6px}
 .opt{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;line-height:1.35;font-weight:500}
 .opt input{width:22px;height:22px;flex:none;accent-color:var(--red)}
@@ -101,7 +101,7 @@ summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;color:var(
 <h2>Para recoger</h2>
 <p class="sub guia pago">Aceptamos <strong>tarjeta</strong>, efectivo y transferencia.</p>
 <div class="f"><label for="name">¿A nombre de quién?</label><input type="text" id="name" autocomplete="given-name" maxlength="40"><p class="err" id="nameErr" hidden>Escribe tu nombre para identificar tu pedido.</p></div>
-<div class="f" id="horaF"><label for="time">¿A qué hora?</label><select id="time"></select></div>
+<div class="f" id="horaF"><label for="time">¿A qué hora?</label><select id="time"></select><p class="err" id="horaErr" hidden>Esa hora ya no está disponible. Elige otra.</p></div>
 <div class="f"><label for="extra">¿Algo más? (opcional)</label><input type="text" id="extra" maxlength="160"></div>
 </section>
 <p class="chat">¿Tienes una pregunta? <a data-t="whatsapp" href="https://api.whatsapp.com/send/?phone=526313208279&amp;text=Hola%2C%20tengo%20una%20pregunta">Escríbenos por WhatsApp</a></p>
@@ -154,9 +154,12 @@ const price = i => base(i.k) + (i.m ? MINERAL : 0) + (PAPAS[i.f] || [0, 0])[1] +
 const total = () => items.reduce((s, i) => s + price(i), 0) + sides.reduce((s, q, k) => s + q * VASOS[k][1], 0);
 const nuevo = k => ({ k, d: -1, m: false, h: false, f: PRODUCTOS[k].elige || sinPapasHoy() ? -1 : 0, x: [], s: [], c: '' });
 
-$('status').innerHTML = H.estado().join('<small>') + '</small>';
-if (!H.abierto()) { $('closed').hidden = false; $('closed').textContent = 'Ahorita estamos cerrados. ' + H.estado()[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.'; }
-else if (H.min(H.ahora()) >= H.CIERRA - 30) { $('closed').hidden = false; $('closed').textContent = 'Ya casi cerramos por hoy. Para ver si alcanzamos a preparar tu pedido, llámanos al 631 320 8279.'; }
+function avisoHorario() {
+  $('status').innerHTML = H.estado().join('<small>') + '</small>';
+  const t = !H.abierto() ? 'Ahorita estamos cerrados. ' + H.estado()[1] + '. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.' : H.min(H.ahora()) >= H.CIERRA - 30 ? 'Ya casi cerramos por hoy. Para ver si alcanzamos a preparar tu pedido, llámanos al 631 320 8279.' : '';
+  $('closed').hidden = !t; $('closed').textContent = t;
+}
+avisoHorario();
 
 /* Agotados: los nombres son los de la columna Producto de la hoja */
 /* Lo que se hace con otra cosa: si se acaba la base, también se acaba esto */
@@ -183,6 +186,7 @@ const menu = () => { $('menu').innerHTML = lista(false); $('solo').innerHTML = l
   $('guia').hidden = h.length < 2; $('guia').innerHTML = 'Agrega tu combo y elige tus papas: ' + h.slice(0, -1).map(t => `<strong>${t}</strong>`).join(', ') + ` o <strong>${h[h.length - 1]}</strong>.`; }; menu();
 const sinPapas = i => PRODUCTOS[i.k].f && i.f < 0 && !sinPapasHoy(), sinBebida = i => PRODUCTOS[i.k].b && i.d < 0, falta = i => sinBebida(i) || sinPapas(i), AG = ' (agotado)', dis = x => x ? ' disabled' : '';
 
+let horaElegida = false;   // true cuando la persona escogió la hora
 function hora() {
   const n = H.ahora(), m = H.min(n), ok = H.abreDia(n), o = [], f = t => { const h = Math.floor(t / 60), q = String(t % 60).padStart(2, '0'); return (h > 12 ? h - 12 : h) + ':' + q + (h >= 12 ? ' pm' : ' am'); };
   if (H.abierto() && m < H.CIERRA - 30) o.push('Lo antes posible (20 a 30 minutos)');
@@ -190,9 +194,18 @@ function hora() {
   let t = hoy ? Math.max(H.ABRE + 30, Math.ceil((m + 30) / 15) * 15) : H.ABRE + 30;
   const dia = hoy ? 'Hoy' : H.proximo(false).texto.replace(/^./, c => c.toUpperCase());
   for (; t <= H.CIERRA - 15; t += 15) o.push(dia + ' a las ' + f(t));
-  $('time').innerHTML = o.map(x => `<option>${x}</option>`).join('');
+  // Si la página se queda abierta, la hora elegida puede pasar. Nunca se cambia por otro día sin avisar.
+  const s = $('time'), v = s.value, p = v.match(/^Hoy a las (\d+):(\d+) (am|pm)$/), falta = s.options.length && !v;
+  if (hoy && p && !o.includes(v) && (p[1] % 12 + (p[3] === 'pm' ? 12 : 0)) * 60 + +p[2] >= m + 20) o.unshift(v);
+  const sigue = o.includes(v), pedir = !sigue && (falta || (v && (horaElegida || !/^(Hoy|Lo antes)/.test(o[0]))));
+  const html = (pedir ? '<option value="">Elige la hora</option>' : '') + o.map(x => `<option>${x}</option>`).join('');
+  if (s.dataset.o !== html) { s.innerHTML = html; s.dataset.o = html; if (sigue) s.value = v; }
+  $('horaErr').hidden = !pedir; s.classList.toggle('need', !!pedir);
 }
 hora();
+const alDia = () => { if (document.hidden || document.activeElement === $('time')) return; avisoHorario(); hora(); };
+setInterval(alDia, 30e3); document.addEventListener('visibilitychange', alDia);
+$('time').addEventListener('change', () => { horaElegida = true; if ($('time').value) { $('horaErr').hidden = true; $('time').classList.remove('need'); } });
 
 const venta = i => PRODUCTOS[i.k].elige && !noPapa('Papas Con Todo');   // la misma pregunta que hacen en el mostrador
 const cambios = i => i.x.filter(e => e !== 'carne').length + i.s.length;   // la carne extra tiene su propio lugar
@@ -225,7 +238,7 @@ function agregar(k) { if (!$('enviado').hidden && !suma) modoSuma(true); items.p
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
-  if (b.dataset.t) return contar();
+  if (b.dataset.t) return;   // una pregunta no cuenta como pedido
   if (b.dataset.add) return agregar(b.dataset.add);
   if (b.dataset.side) { const k = +b.dataset.side; sides[k] = Math.min(20, Math.max(0, sides[k] + +b.dataset.by)); return redraw(`[data-side="${k}"][data-by="${b.dataset.by}"]`); }
   const c = b.closest('.item'); if (!c) return; const n = +c.dataset.n;
@@ -266,6 +279,7 @@ $('send').addEventListener('click', () => {
   const bad = items.findIndex(falta);
   if (bad >= 0) { draw(); const e = sinBebida(items[bad]) ? $('d' + bad) : document.querySelector(`[data-n="${bad}"] [data-f=f]`); see(e); return enfocar(e); }
   if (!$('name').value.trim()) { $('nameErr').hidden = false; $('name').classList.add('need'); see($('name')); return $('name').focus({ preventScroll: true }); }
+  if (!suma) { avisoHorario(); hora(); if (!$('time').value) { see($('time')); return enfocar($('time')); } }
   const texto = mensaje(), mios = items.map(({ open, av, ...i }) => i);
   last = { items: suma && last ? [...last.items, ...mios] : mios, sides: suma && last ? sides.map((q, k) => Math.min(20, q + ((last.sides || [])[k] || 0))) : [...sides], name: $('name').value.trim(), t: Date.now(), suma };
   try { localStorage.setItem(KEY, JSON.stringify(last)); } catch (e) {}
