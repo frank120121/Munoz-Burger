@@ -13,6 +13,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - Open Wednesday to Sunday, 11:30 am to 10:00 pm. Closed Monday and Tuesday.
 - Copy rules: say "carne 100% Sonorense, siempre fresca, nunca congelada". No discounts, promotions or offers. The home page sells combos, not individual items. Do not change payment wording without asking him.
 - Lemonades use real yellow lemon squeezed to order.
+- Link to write a Google review: https://g.page/r/Cd-TaUIihPVgEBM/review (no page uses it yet).
 
 ## Files
 - `index.html`: home page.
@@ -24,6 +25,8 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - `assets/js/agotado.js`: reads sold-out products from a Google Sheet.
 - `sw.js`: only removes an old cached version of the site. Do not delete it.
 - `_tests/`: the tests. GitHub Pages does not publish folders that start with `_`.
+- `assets/images/logo/munoz-burger-logo.png`: the large original logo. No page uses it: keep it to make other sizes. Any other picture that no page uses can go.
+- `www.munozburger.com` and `http://` go to `https://munozburger.com`. That is set in Cloudflare (a `www` record and "Always Use HTTPS"), not here.
 - Phones and Cloudflare keep files in `assets/` for up to 4 hours. When a script there changes, raise its `?v=` number in every page that loads it (`horario.js?v=2`), and keep the old functions working: a page saved in a phone can load the new file. Publish the script first, then the pages that need it.
 
 ## Order form rules

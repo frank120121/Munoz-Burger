@@ -16,7 +16,9 @@ describe('Every page', { concurrency: 4 }, () => {
   });
 
   test('every link, picture and file of the site that a page mentions exists', () => {
-    for (const page of PAGES) for (const [, a, b] of html(page).matchAll(/(?:href|src)="(\/[^"#?]*)|url\(["']?(\/[^"')?]*)/g)) { const file = a || b; assert.ok(fs.existsSync(path.join(SITE, file.endsWith('/') ? file + 'index.html' : file)), `${page} mentions ${file}, and it does not exist`); }
+    const check = (where, file) => assert.ok(fs.existsSync(path.join(SITE, file.endsWith('/') ? file + 'index.html' : file)), `${where} mentions ${file}, and it does not exist`);
+    for (const page of PAGES) for (const [, a, b] of html(page).matchAll(/(?:href|src)="(\/[^"#?]*)|url\(["']?(\/[^"')?]*)/g)) check(page, a || b);
+    for (const file of ['index.html', 'pedir/index.html', 'privacidad/index.html', 'manifest.json']) for (const [used] of read(file).matchAll(/\/assets\/[\w./-]+/g)) check(file, used);   // also the picture shown when someone shares the link, the ones for Google, and the icons
   });
 
   test('the home page says if they are open', async t => {
