@@ -4,7 +4,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 
 ## How to work with the owner (Francisco)
 - Talk to him in simple English. All site and customer copy is in Mexican Spanish, informal (tú).
-- Start from the latest `origin/main` on a new branch. Test, show him a preview, and wait for a clear yes before merging to `main`. Each publish needs its own yes.
+- Start from the latest `origin/main` on a new branch. Run the tests, show him a preview, and wait for a clear yes before merging to `main`. Each publish needs its own yes.
 - After merging, wait for the Pages deploy to finish and check the live page. Browsers can keep the old page for about 10 minutes.
 - His time zone is America/Hermosillo (UTC-7 all year).
 
@@ -23,6 +23,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - `assets/js/meta.js`: Meta pixel (PageView, and Contact on send).
 - `assets/js/agotado.js`: reads sold-out products from a Google Sheet.
 - `sw.js`: only removes an old cached version of the site. Do not delete it.
+- `_tests/`: the tests. GitHub Pages does not publish folders that start with `_`.
 - Phones and Cloudflare keep files in `assets/` for up to 4 hours. When a script there changes, raise its `?v=` number in every page that loads it (`horario.js?v=2`), and keep the old functions working: a page saved in a phone can load the new file. Publish the script first, then the pages that need it.
 
 ## Order form rules
@@ -58,9 +59,17 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 ## Links with a source
 `?o=google`, `?o=maps`, `?o=meta` (Meta ad), `?o=redes` (Instagram or Facebook, not an ad). `?c=munoz`, `original`, `jalapeno` or `kids` opens the form with that combo. Google click IDs and `fbclid` are detected without a tag.
 
+## Tests
+- `npm test --prefix _tests` runs all of them in about a minute. Everything must pass before every preview and before every publish. GitHub also runs them on every push and shows a red X if something broke, but it only warns: it does not stop a publish.
+- They use the real pages in a pretend phone, with a pretend clock, Google Sheet and WhatsApp. Nothing leaves the computer, so no order is sent and no conversion is counted.
+- `pickup-time.test.js` plays thousands of invented visits: days pass, the kitchen changes its mind, the customer picks times. It compares every screen with `rules.js`, which has the prices, the hours and the pickup-time rules written a second time. It does not depend on how `hora()` is written, so that code can be rewritten safely.
+- `order.test.js`: totals, the exact WhatsApp message, missing answers, repeating, and adding to a sent order. `sold-out.test.js`: the sheet. `kitchen.test.js`: the kitchen controls. `site.test.js`: every page at 320 and 390 px and on a computer, and the same prices and hours in every place.
+- A test fails: fix the page. Change a test or `rules.js` only when Francisco decided a change, and tell him. Never remove a test to make the rest pass.
+- A new rule, or a bug that was fixed, needs its own test. Break it on purpose once, to see the test fail.
+- On a computer without Playwright: `npm install --prefix _tests`, then `npx --prefix _tests playwright install chromium`.
+
 ## Check before showing a preview
-- Totals and the full WhatsApp message, with several items.
-- Missing drink, fries and name. Repeat order. Adding to a sent order. Sold-out cases, and the sheet failing to load.
-- Kitchen controls: pause, longer wait, closing early, closed for today, a choice from yesterday, no `Cocina` tab.
-- Phone at 320 and 390 px, and desktop. No JavaScript errors. A touch device with no menus opening by themselves.
+- The tests pass.
+- Look at the change yourself on a phone screen and on a computer. The tests do not judge how it looks.
+- The tests do not cover a real iPhone or Android, WhatsApp really opening, the real Google Sheet, or Google and Meta receiving the conversions.
 - Do not send test orders on the live site: they count as conversions in Google Ads and Meta.

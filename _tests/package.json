@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "Tests for munozburger.com. How to use them: CLAUDE.md, section Tests.",
+  "scripts": {
+    "test": "node --test --test-reporter=spec --test-concurrency=5"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

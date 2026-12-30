@@ -1,0 +1,21 @@
+# GitHub runs the tests by itself every time something is pushed. A red X next to a change means that it broke something.
+# It only warns: it does not stop a publish. What the tests are: CLAUDE.md, section Tests.
+name: Tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: _tests
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --no-package-lock
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm test
