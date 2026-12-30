@@ -1,13 +1,13 @@
 /* Orders: the totals, the exact WhatsApp message the kitchen reads, what is missing, repeating an order, and adding to one that was already sent. */
-const { describe, test, before, after } = require('node:test'), assert = require('node:assert/strict');
-const { start, stop, open, WED, TODAY } = require('./phone'), { PRICES: P, NORMAL } = require('./rules');
+const { describe, test, after } = require('node:test'), assert = require('node:assert/strict');
+const { stop, open, WED, TODAY } = require('./phone'), { PRICES: P, NORMAL } = require('./rules');
 
 const SOON = 'Lo antes posible (20 a 30 minutos)', ASK = 'Elige la hora', MUNOZ = P.combo + P.conTodo;
 const message = (...lines) => lines.join('\n');
 const usual = (time = SOON) => message('*PEDIDO PARA RECOGER*', 'Nombre: Ana', '', `*1 Combo Muñoz* $${MUNOZ}`, '• Papas Con Todo', '• Strawberry Lemonade', '', 'Hora: ' + time, `*Total: $${MUNOZ}*`);
 const BOX = '¿Se te olvidó algo?', ADDING = 'Estás agregando a tu pedido';
 
-before(start); after(stop);
+after(stop);
 
 describe('Order: the message and the total', { concurrency: 4 }, () => {
   test('a family order', async t => {

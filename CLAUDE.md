@@ -64,6 +64,7 @@ Static site on GitHub Pages. No framework and no build step. **Merging to `main`
 - They use the real pages in a pretend phone, with a pretend clock, Google Sheet and WhatsApp. Nothing leaves the computer, so no order is sent and no conversion is counted.
 - `pickup-time.test.js` plays thousands of invented visits: days pass, the kitchen changes its mind, the customer picks times. It compares every screen with `rules.js`, which has the prices, the hours and the pickup-time rules written a second time. It does not depend on how `hora()` is written, so that code can be rewritten safely.
 - `order.test.js`: totals, the exact WhatsApp message, missing answers, repeating, and adding to a sent order. `sold-out.test.js`: the sheet. `kitchen.test.js`: the kitchen controls. `site.test.js`: every page at 320 and 390 px and on a computer, and the same prices and hours in every place.
+- Only some of them, while working: `npm test --prefix _tests -- order.test.js`, or `npm test --prefix _tests -- --test-name-pattern="Kids Meal"`.
 - A test fails: fix the page. Change a test or `rules.js` only when Francisco decided a change, and tell him. Never remove a test to make the rest pass.
 - A new rule, or a bug that was fixed, needs its own test. Break it on purpose once, to see the test fail.
 - On a computer without Playwright: `npm install --prefix _tests`, then `npx --prefix _tests playwright install chromium`.

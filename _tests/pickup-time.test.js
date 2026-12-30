@@ -2,7 +2,7 @@
    Thousands of invented visits are played on the real page: time passes, days change, the kitchen changes its mind, and the customer picks times or does nothing.
    After every step, what the customer reads is compared with rules.js. Nothing here depends on how the page's code is written, so that code can be rewritten safely.
    The visits are the same on every run. For more of them: MORE=5 npm test --prefix _tests. To see one, step by step: VISIT=100123 npm test --prefix _tests */
-const { describe, test, before, after } = require('node:test'), assert = require('node:assert/strict');
+const { describe, test, after } = require('node:test'), assert = require('node:assert/strict');
 const { start, stop, open, WED, browser, address } = require('./phone');
 const { MINUTE, dayOf, minuteOf, moment, clock, sheetText, today, times, meaning, dayMeant, possible, kitchenTookToday, explanation, header, notice } = require('./rules');
 
@@ -103,6 +103,7 @@ function judge({ number, steps }, seen, wrong, met) {
 async function compare(from, howMany, kitchenChanges, mustMeet) {
   const only = +process.env.VISIT, more = +process.env.MORE || 1, wrong = {}, met = {};
   const visits = Array.from({ length: howMany * more }, (_, i) => invent(from + i, kitchenChanges)).filter(v => !only || v.number === only);
+  await start();
   await Promise.all(Array.from({ length: TABS }, async () => {
     const context = await browser().newContext({ viewport: { width: 800, height: 900 }, serviceWorkers: 'block' }); await context.addInitScript(pretendClock);
     const tab = await context.newPage(); await tab.goto(address() + '/empty');
@@ -117,7 +118,7 @@ async function compare(from, howMany, kitchenChanges, mustMeet) {
   if (!only && more >= 1) for (const what of mustMeet) assert.ok(met[what] >= 30, `The test itself is not working: it met "${what}" only ${met[what] || 0} times.`);
 }
 
-before(start); after(stop);
+after(stop);
 
 describe('Pickup time, invented visits', () => {
   test('normal days', () => compare(1, 600, false, ['a chosen time that is still good', 'a chosen time that is gone', 'the day changed', 'still asking']));

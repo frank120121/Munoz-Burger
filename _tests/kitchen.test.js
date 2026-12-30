@@ -1,6 +1,6 @@
 /* Kitchen controls: what the staff changes only for today in the "Cocina" tab of the Google Sheet. pickup-time.test.js covers every hour and mix; here each control is tried the way a customer lives it. */
-const { describe, test, before, after } = require('node:test'), assert = require('node:assert/strict');
-const { start, stop, open, WED, TODAY, YESTERDAY } = require('./phone'), { NORMAL } = require('./rules');
+const { describe, test, after } = require('node:test'), assert = require('node:assert/strict');
+const { stop, open, WED, TODAY, YESTERDAY } = require('./phone'), { NORMAL } = require('./rules');
 
 const SOON = 'Lo antes posible (20 a 30 minutos)', ASK = 'Elige la hora', OPEN = 'Abierto ahora, Hasta las 10:00 pm', CLOSED = 'Cerrado ahora, Abrimos mañana, 11:30 am';
 const UNTIL_8 = 'Pausa hasta las 8:00 pm' + TODAY, REST = 'Pausa el resto del día' + TODAY, SLOW = '45 a 60 minutos' + TODAY, CLOSE_8 = 'Cerramos a las 8:00 pm' + TODAY, SHUT = 'Cerrado por hoy' + TODAY;
@@ -9,7 +9,7 @@ const PAUSED_8 = 'Pausamos los pedidos en línea hasta las 8:00 pm. Intenta de n
 const CLOSED_NOW = 'Ahorita estamos cerrados. Abrimos mañana, 11:30 am. Puedes mandar tu pedido desde ahora y te lo confirmamos al abrir.', NO_MORE = 'Para hoy ya no hay horas disponibles. Elige una hora de otro día.';
 const visit = (t, kitchen = {}, time = '19:00', more = {}) => open(t, { at: `${WED} ${time}`, kitchen, ...more });
 
-before(start); after(stop);
+after(stop);
 
 describe('Kitchen: pausing the orders', { concurrency: 4 }, () => {
   test('a customer who arrives during a pause can only choose another day', async t => {

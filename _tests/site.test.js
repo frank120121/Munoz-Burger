@@ -1,11 +1,11 @@
 /* Every page: it fits, it has no errors, and what is written in more than one place says the same thing. */
-const { describe, test, before, after } = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { start, stop, open, TUE, WED, TODAY, SITE } = require('./phone'), { PRICES: P, PHONE, WHATSAPP, GOOGLE_ADS, META_PIXEL, OPENS, CLOSES, CLOSED_DAYS, HOLIDAY, clock, header } = require('./rules');
+const { describe, test, after } = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const { stop, open, TUE, WED, TODAY, SITE } = require('./phone'), { PRICES: P, PHONE, WHATSAPP, GOOGLE_ADS, META_PIXEL, OPENS, CLOSES, CLOSED_DAYS, HOLIDAY, clock, header } = require('./rules');
 
 const PAGES = ['/', '/pedir/', '/privacidad/'], read = file => fs.readFileSync(path.join(SITE, file), 'utf8'), html = page => read(page + 'index.html');
 const flat = text => text.replace(/\s+/g, ' ');
 
-before(start); after(stop);
+after(stop);
 
 describe('Every page', { concurrency: 4 }, () => {
   const fits = async p => assert.equal(await p.tab.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'the page moves sideways');

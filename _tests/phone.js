@@ -10,7 +10,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 /* The days most tests use. The kitchen's choices end with the day they were made. */
 const TUE = '2026-12-29', WED = '2026-12-30', THU = '2026-12-31', TODAY = ' (solo mié 30 dic)', YESTERDAY = ' (solo mar 29 dic)';
 
-let server, browser, address;
+let server, browser, address, started;
 function serve(request, response) {
   let file = path.join(SITE, decodeURIComponent(new URL(request.url, 'http://x').pathname));
   if (file.endsWith(path.sep)) file += 'index.html';
@@ -24,11 +24,11 @@ function serve(request, response) {
   }
   response.writeHead(200, head); response.end(body);
 }
-async function start() {
+const start = () => started = started || (async () => {   // only when a test needs it: that way "npm test -- --test-name-pattern=..." also ends in the files where no test has that name
   server = http.createServer(serve); await new Promise(done => server.listen(0, '127.0.0.1', done));
   address = 'http://127.0.0.1:' + server.address().port;
   browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1' } });   // a second lock: any outside address goes to a door that does not exist
-}
+})();
 async function stop() { if (browser) await browser.close(); if (server) server.close(); }
 
 /* What the pretend Google Sheet answers. "no Cocina tab" is what Google does when the tab does not exist: it sends the first tab. */
@@ -50,6 +50,7 @@ async function until(what, check, limit = 10e3) {
 /* Opens a page. at: '2026-12-30 19:00' in Nogales. sheet: 'works', 'fails', 'never answers', 'login page', 'error' or 'no Cocina tab'.
    saved: what the phone already keeps from another visit. `t` is the running test: when it ends, the phone closes and any page error makes it fail. */
 async function open(t, { at, page = '/pedir/', kitchen = {}, soldOut = [], sheet = 'works', width = 390, height = 844, computer = false, zone = 'America/Hermosillo', saved = {} }) {
+  await start();
   const context = await browser.newContext({ viewport: { width, height }, isMobile: !computer, hasTouch: !computer, locale: 'es-MX', timezoneId: zone, serviceWorkers: 'block' });
   const tab = await context.newPage(), messages = [], problems = [], google = { mode: sheet, kitchen: { ...NORMAL, ...kitchen }, soldOut, reads: 0 };
   context.setDefaultTimeout(10e3);

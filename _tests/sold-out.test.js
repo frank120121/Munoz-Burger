@@ -1,13 +1,13 @@
 /* Sold out: what the "Disponible" tab of the Google Sheet turns off, and what happens when the sheet does not answer. */
-const { describe, test, before, after } = require('node:test'), assert = require('node:assert/strict');
-const { start, stop, open, WED } = require('./phone'), { PRICES: P } = require('./rules');
+const { describe, test, after } = require('node:test'), assert = require('node:assert/strict');
+const { stop, open, WED } = require('./phone'), { PRICES: P } = require('./rules');
 
 const DRINKS = ['Classic Lemonade', 'Strawberry Lemonade', 'Blue Raspberry Lemonade', 'Blackberry Lemonade', 'Cold Brew Iced Tea', 'Pink Lemonade', '50/50', 'Coca-Cola', 'Coca Zero'];
 const visit = (t, ...soldOut) => open(t, { at: WED + ' 19:00', soldOut });
 const drinksLeft = p => p.tab.locator('#d0 option:not([disabled])').allTextContents().then(l => l.slice(1));
 const fries = p => p.tab.locator('[data-n="0"] [data-f=f]').evaluateAll(l => l.map(e => e.closest('label').innerText.split('\n')[0].trim() + (e.disabled ? ' OFF' : '')));
 
-before(start); after(stop);
+after(stop);
 
 describe('Sold out', { concurrency: 4 }, () => {
   test('nothing is sold out: every drink, the most ordered first', async t => { const p = await visit(t); await p.add('Combo Muñoz'); assert.deepEqual(await drinksLeft(p), DRINKS); assert.deepEqual(await fries(p), ['Sí, Con Todo', 'No, sencillas', 'Mejor Cheese Fries']); });
