@@ -66,18 +66,18 @@ function judge({ number, steps }, seen, wrong, met) {
   let chosen = null, everPicked = false, shownBefore = null, asking = null;   // chosen: the time the customer picked. shownBefore: the one the page put by itself. asking: the day it started asking for a time, and if it was because of the kitchen
   steps.forEach(({ t, kitchen }, i) => {
     const s = seen[i], d = today(t, kitchen), hit = what => { met[what] = (met[what] || 0) + 1; };
-    const tell = (rule, expected) => (wrong[rule] = wrong[rule] || []).push(`Visit ${number}, step ${i + 1}: ${say(t)}. The kitchen has ${Object.keys(kitchen).map(c => sheetText(c, kitchen[c])).join(', ')}.
-      The customer's time is ${chosen === null ? 'not picked' : chosen === 'soon' ? 'as soon as possible' : say(chosen)}. The page shows "${s.time}"${s.why && `, "${s.why}"`}.${expected === undefined ? '' : `\n      It should be: ${JSON.stringify(expected)}`}`);
+    const tell = (rule, expected, found) => (wrong[rule] = wrong[rule] || []).push(`Visit ${number}, step ${i + 1}: ${say(t)}. The kitchen has ${Object.keys(kitchen).map(c => sheetText(c, kitchen[c])).join(', ')}.
+      The customer's time is ${chosen === null ? 'not picked' : chosen === 'soon' ? 'as soon as possible' : say(chosen)}. The page shows "${s.time}"${s.why && `, "${s.why}"`}.${found === undefined ? '' : `\n      It says: ${JSON.stringify(found)}`}${expected === undefined ? '' : `\n      It should be: ${JSON.stringify(expected)}`}`);
 
-    if (s.header !== header(t, kitchen)) tell('the header is wrong: ' + s.header, header(t, kitchen));
-    if (s.notice !== notice(t, kitchen)) tell('the notice at the top is wrong: ' + s.notice, notice(t, kitchen));
+    if (s.header !== header(t, kitchen)) tell('the header is wrong', header(t, kitchen), s.header);
+    if (s.notice !== notice(t, kitchen)) tell('the notice at the top is wrong', notice(t, kitchen), s.notice);
     if (d.works && d.paused && d.resumes) { hit('pause with a time to come back'); if (!/^Lo antes posible/.test(times(moment(d.day, d.pausedUntil), kitchen)[0]) && d.pausedUntil >= 690) tell('says to come back at a time when it still cannot take the order'); }
     if (d.works && d.early) hit('closing early'); if (d.normalDay && !d.works) hit('closed for today'); if (d.most > 30) hit('longer wait');
     if (s.time === undefined) return;                     // no order yet, so the time is not on the screen
 
-    const list = times(t, kitchen), offered = s.times.split('|').filter(x => x !== ASK), own = offered.filter(x => !list.includes(x));
-    if (offered.filter(x => list.includes(x)).join() !== list.join()) tell('the list of times is wrong', list.slice(0, 3).concat('...', list.slice(-1)));
-    if (own.length > 1 || (own.length && own[0] !== s.time)) tell('the list has times that do not belong: ' + own.join());
+    const list = times(t, kitchen), short = l => l.length > 4 ? l.slice(0, 3).concat('...', l.slice(-1)) : l, offered = s.times.split('|').filter(x => x !== ASK), own = offered.filter(x => !list.includes(x));
+    if (offered.filter(x => list.includes(x)).join() !== list.join()) tell('the list of times is wrong', short(list), short(offered));
+    if (own.length > 1 || (own.length && own[0] !== s.time)) tell('the list has times that do not belong', undefined, own);
     const asks = s.time === ASK, shown = asks ? null : meaning(s.time, t);
     if (!asks && (shown === null || !possible(shown, t, kitchen))) tell('shows a time the kitchen cannot make');
     if (s.why !== (asks ? explanation(t, kitchen) : '')) tell('the red text under the time is wrong', asks ? explanation(t, kitchen) : '');
@@ -113,7 +113,7 @@ async function compare(from, howMany, kitchenChanges, mustMeet) {
     await context.close();
   }));
   const report = Object.entries(wrong).map(([rule, examples]) => `\n  ${rule}\n    ${examples.length} times. For example:\n      ${examples[0]}`).join('\n');
-  assert.equal(report, '', 'The page and the rules do not agree:\n' + report + '\n');
+  assert.ok(!report, `The page and the rules do not agree:\n${report}\n\n  To see one of these visits step by step: VISIT=(its number) npm test --prefix _tests\n`);
   if (!only && more >= 1) for (const what of mustMeet) assert.ok(met[what] >= 30, `The test itself is not working: it met "${what}" only ${met[what] || 0} times.`);
 }
 
